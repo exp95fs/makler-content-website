@@ -24,7 +24,7 @@ export function LogoSektion() {
 
         <ul className="qb-kunden">
           {images.logos.map((l, i) => (
-            <li key={l.src} data-reveal data-delay={Math.min(i * 0.08, 0.3)}>
+            <li key={l.src} className="qb-kunde" data-reveal data-delay={Math.min(i * 0.08, 0.3)}>
               <img src={l.src} alt={l.alt} loading="lazy" decoding="async" width="420" height="180" />
             </li>
           ))}

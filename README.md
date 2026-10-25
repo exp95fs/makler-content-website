@@ -102,7 +102,7 @@ enthalten nie personenbezogene Daten oder Freitext.
 
 | Event | Auslöser | Props |
 |---|---|---|
-| `anfrage_gesendet` | Anfrageformular der Startseite, erst nach erfolgreicher Übertragung | `anliegen` (einzeln, regelmaessig, sonstiges), `objektklasse` (wohnung, einfamilienhaus, mehrfamilienhaus, besonders, unklar, keine), `rueckruf` (ja, nein) |
+| `anfrage_gesendet` | Anfrageformular der Startseite, erst nach erfolgreicher Übertragung | `anliegen` (einzeln, regelmaessig, sonstiges), `objektklasse` (wohnung, einfamilienhaus, mehrfamilienhaus, besonders, unklar, keine), `ergaenzungen` (z. B. `drohne,kurzvideo` oder `keine`), `rueckruf` (ja, nein) |
 | `bestandskunde_anfrage_gesendet` | Konfigurator auf `/objekt-anfragen/`, erst nach erfolgreicher Übertragung | `objektklasse` (wohnung, einfamilienhaus, mehrfamilienhaus), `ergaenzungen` (z. B. `drohne,kurzvideo` oder `keine`) |
 | `cta_klick` | Klick auf einen Anfrage-Button mit `data-cta` | `ort` (hero, navigation, preise, ablauf, zusammenarbeit) |
 | `preiskachel_anfrage` | Klick auf „Für dieses Objekt anfragen“ in einer Preiskachel | `klasse` (wohnung, einfamilienhaus, mehrfamilienhaus) |

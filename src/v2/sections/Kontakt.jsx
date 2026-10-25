@@ -3,7 +3,7 @@ import { Split } from '../fx.jsx';
 import { Arrow, InstagramGlyph } from '../ui.jsx';
 import { track } from '../tracking.js';
 import { sendeFormular, emailGueltig } from '../formular.js';
-import { kontakt, fotoklassen } from '../../content/site.js';
+import { kontakt, fotoklassen, ergaenzungen } from '../../content/site.js';
 
 /**
  * Anfrageformular der Startseite: der eine Anfrageweg für Neukunden.
@@ -11,6 +11,9 @@ import { kontakt, fotoklassen } from '../../content/site.js';
  * Erfolg nur nach bestätigter Serverantwort, Fehler mit erhaltenen
  * Eingaben und erneutem Senden, kein Doppelversand. Formular- und
  * Feldnamen entsprechen dem statischen Formular "kontakt" in index.html.
+ *
+ * Ergänzende Leistungen (Drohne, Kurzvideo) kommen aus site.js, damit
+ * eine Anfrage alle Angaben für die Kalkulation enthält.
  *
  * Vorauswahl: Links mit `data-klasse` (Preiskacheln) bzw. `data-anliegen`
  * (Zusammenarbeit) setzen beim Klick Objektklasse bzw. Anliegen. Der Link
@@ -35,7 +38,7 @@ const ERREICHBAR = ['Vormittags', 'Nachmittags', 'Egal'];
 
 const LEER = {
   name: '', firma: '', email: '', telefon: '',
-  anliegen: '', objektklasse: '', rueckruf: false, erreichbarkeit: 'Egal', nachricht: '',
+  anliegen: '', objektklasse: '', ergaenzungen: [], rueckruf: false, erreichbarkeit: 'Egal', nachricht: '',
 };
 
 const labelZu = (liste, key) => liste.find((x) => x.key === key)?.label || '';
@@ -77,6 +80,12 @@ export function Kontakt() {
     const wert = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
     setDaten((d) => ({ ...d, [feld]: wert }));
   };
+  const umschaltenErgaenzung = (key) => () => setDaten((d) => ({
+    ...d,
+    ergaenzungen: d.ergaenzungen.includes(key) ? d.ergaenzungen.filter((k) => k !== key) : [...d.ergaenzungen, key],
+  }));
+  // In der Reihenfolge aus site.js, unabhängig von der Klickfolge
+  const gewaehlteErgaenzungen = ergaenzungen.filter((e) => daten.ergaenzungen.includes(e.key));
 
   async function senden(e) {
     e.preventDefault();
@@ -98,6 +107,7 @@ export function Kontakt() {
       telefon: daten.telefon,
       anliegen: labelZu(ANLIEGEN, daten.anliegen),
       objektklasse: labelZu(OBJEKTKLASSEN, daten.objektklasse),
+      ergaenzungen: gewaehlteErgaenzungen.map((e) => e.name).join(', ') || 'keine',
       rueckruf: daten.rueckruf ? 'ja' : 'nein',
       erreichbarkeit: daten.rueckruf ? daten.erreichbarkeit : '',
       nachricht: daten.nachricht,
@@ -107,6 +117,7 @@ export function Kontakt() {
       track('anfrage_gesendet', {
         anliegen: daten.anliegen,
         objektklasse: daten.objektklasse || 'keine',
+        ergaenzungen: gewaehlteErgaenzungen.map((e) => e.key).join(',') || 'keine',
         rueckruf: daten.rueckruf ? 'ja' : 'nein',
       });
       setDaten(LEER); setVersucht(false);
@@ -207,6 +218,18 @@ export function Kontakt() {
                     {OBJEKTKLASSEN.map((k) => <option key={k.key} value={k.key}>{k.label}</option>)}
                   </select>
                 </div>
+                <fieldset className="v2-field v2-wahl">
+                  <legend>Ergänzende Leistungen anfragen</legend>
+                  <div className="optionen">
+                    {ergaenzungen.map((e) => (
+                      <label key={e.key}>
+                        <input type="checkbox" name="ergaenzungen" value={e.name}
+                               checked={daten.ergaenzungen.includes(e.key)} onChange={umschaltenErgaenzung(e.key)} />
+                        {e.name}
+                      </label>
+                    ))}
+                  </div>
+                </fieldset>
                 <div className="v2-field v2-check">
                   <input type="checkbox" id="k-rueckruf" name="rueckruf" value="ja"
                          checked={daten.rueckruf} onChange={setFeld('rueckruf')} />

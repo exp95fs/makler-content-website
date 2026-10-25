@@ -1251,14 +1251,28 @@ button.v2-link-inline {
 /* Flex statt Grid: eine unvollständige letzte Reihe steht mittig. Fünf
    Logos in einer Reihe, darunter drei bzw. zwei je Reihe. Die Umbrüche
    halten jede Box höchstens ca. 260 px breit, damit die Logodateien auch
-   auf 2x-Displays nicht hochskaliert werden. */
+   auf 2x-Displays nicht hochskaliert werden.
+   Am Desktop sind Abstand und Innenrand knapper und die Reihe breiter:
+   das Logo-Canvas wird dort bis 208 px breit. Grenze ist die kleinste
+   Logodatei (420 px Canvas, Arkade): 420 / 208 = 2x. Größer erst, wenn
+   dafür eine höher aufgelöste Datei vorliegt. */
 .qb-kunden {
   --spalten: 5;
+  --luecke: clamp(14px, 1.8vw, 24px);
   list-style: none; margin: clamp(38px, 4.6vw, 62px) auto 0; padding: 0;
   display: flex; flex-wrap: wrap; justify-content: center;
-  gap: clamp(14px, 1.8vw, 24px); max-width: 1160px;
+  gap: var(--luecke); max-width: 1160px;
 }
-.qb-kunden > li { flex: 0 0 calc((100% - (var(--spalten) - 1) * clamp(14px, 1.8vw, 24px)) / var(--spalten)); }
+.qb-kunden > li {
+  flex: 0 0 calc((100% - (var(--spalten) - 1) * var(--luecke)) / var(--spalten));
+  /* Canvas höchstens 210 px (2x der 420-px-Dateien), auch kurz vor den Umbrüchen */
+  max-width: calc(210px + 2 * clamp(6px, 0.8vw, 12px));
+}
+@media (min-width: 900px) {
+  /* 5 × (208 + 2 × 8) + 4 × 18 = 1192 */
+  .qb-kunden { --luecke: 18px; max-width: 1192px; }
+  .qb-kunden > li.qb-kunde { padding: 8px; }
+}
 @media (max-width: 899px) { .qb-kunden { --spalten: 3; } }
 @media (max-width: 599px) { .qb-kunden { --spalten: 2; } }
 /* Feste, gleich große Box je Logo. Die Logos selbst haben sehr
@@ -2864,7 +2878,7 @@ main section[tabindex="-1"]:focus { outline: none; }
   outline: 2px solid var(--terra-deep); outline-offset: 2px;
 }
 /* Checkbox und Optionen: native Elemente in Markenfarbe, volle Tastaturbedienung */
-.v2-check { display: flex; align-items: center; gap: 12px; margin-top: 4px; }
+.v2-check { display: flex; align-items: center; gap: 9px; margin-top: 4px; }
 .v2-check input, .v2-wahl input { width: 20px; height: 20px; margin: 0; flex: none; accent-color: var(--terra-deep); cursor: pointer; }
 .v2-check label {
   margin: 0; cursor: pointer;
