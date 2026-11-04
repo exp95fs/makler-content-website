@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { Split } from '../fx.jsx';
-import { fotoklassen, ergaenzungen, preisVoll } from '../../content/site.js';
+import { fotoklassen, ergaenzungen, zusatzaufwand, preisNetto, preisVoll } from '../../content/site.js';
 
 /**
  * Häufige Fragen als semantisches HTML (Button + Region). Kein FAQ-Schema.
@@ -22,7 +22,7 @@ const kurzvideo = ergaenzungen.find((e) => e.key === 'kurzvideo');
 export const FRAGEN_START = {
   produktion: {
     q: 'Was kostet die Produktion?',
-    a: `Der Preis richtet sich nach der Objektklasse und steht vor dem Termin fest: ${preisVoll(wohnung.foto)} für eine Wohnung, ${preisVoll(efh.foto)} für ein Einfamilienhaus, ${preisVoll(mfh.foto)} für ein Mehrfamilienhaus. Drohnenaufnahmen lassen sich für ${preisVoll(drohne.preis)} ergänzen, ein Objekt-Kurzvideo für ${preisVoll(kurzvideo.preis)}. Für größere oder besondere Objekte erhalten Sie nach einer kurzen Prüfung einen verbindlichen Festpreis. Keine Abrechnung nach Stunden.`,
+    a: `Der Preis richtet sich nach dem Objekttyp und steht vor dem Termin fest: ${preisVoll(wohnung.foto)} für eine Wohnung, ${preisVoll(efh.foto)} für ein Einfamilienhaus (inklusive Doppelhaushälfte und Reihenhaus), ${preisVoll(mfh.foto)} für Mehrparteienhäuser und große Objekte. Drohnenaufnahmen lassen sich für ${preisVoll(drohne.preis)} ergänzen, ein Objekt-Kurzvideo für ${preisVoll(kurzvideo.preis)}. Gewerbe- und Sonderobjekte auf Anfrage. Die Anfahrt ist im Umkreis von ${zusatzaufwand.anfahrtKm} km um Bühl inklusive, darüber kostet jeder weitere Kilometer ${preisNetto(zusatzaufwand.anfahrtJeKm)} (einfache Strecke). Erweiterte Retusche und zusätzliche Zeit vor Ort berechnen wir mit ${preisNetto(zusatzaufwand.jeStunde)} pro Stunde, mindestens ${preisNetto(zusatzaufwand.mindestens)}.`,
   },
   zeit: {
     q: 'Wie viel Zeit kostet mich das?',

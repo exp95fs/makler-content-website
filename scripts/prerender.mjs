@@ -48,6 +48,9 @@ for (const [key, seite] of Object.entries(SEITEN)) {
   if (seite.index !== false) sitemap.push(`${SITE_URL}${seite.pfad}`);
 }
 
+// Statische Seiten aus public/, die in die Sitemap gehören.
+sitemap.push(`${SITE_URL}/agb/`);
+
 writeFileSync(resolve('dist/sitemap.xml'), [
   '<?xml version="1.0" encoding="UTF-8"?>',
   '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',

@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import { Magnetic, gsap, prefersReducedMotion } from '../fx.jsx';
 import { Arrow, Bild } from '../ui.jsx';
-import { images } from '../../content/site.js';
+import { images, preisAb, preisNetto } from '../../content/site.js';
 
 /**
  * Hero des Onepagers. Gestaltung und Texte wie im bisherigen Onepager.
@@ -42,6 +42,7 @@ export function Hero() {
           Anfragen bringt, Ihre Objekte schneller vermittelt und Ihre Marke
           sichtbar macht.
         </p>
+        <p className="v2-hero-preis">ab {preisNetto(preisAb)}</p>
         <div className="v2-hero-ctas">
           <Magnetic>
             <a className="v2-btn" href="#kontakt" data-cta="hero">

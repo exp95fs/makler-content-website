@@ -91,6 +91,19 @@ ausführen; die Bilder des Listings verschwinden dabei aus `public/`.
 Die statischen Gegenstücke beider Formulare stehen in `index.html`; Feldnamen
 müssen exakt mit den React-Formularen übereinstimmen.
 
+## AGB
+
+`public/agb/index.html` (Stil wie Impressum und Datenschutz, in der Sitemap).
+Der Konfigurator verlangt zwei Bestätigungen und sendet `unternehmer`,
+`agb_akzeptiert` und `agb_version`. Bei einer neuen Fassung:
+
+1. Text und Stand in `public/agb/index.html` ändern.
+2. `AGB_VERSION` in `src/v2/sections/Booking.jsx` und `agb_version` in
+   `index.html` erhöhen.
+3. `public/agb/quadratblick-agb.pdf` neu erzeugen: `npm run build`,
+   `npm run preview`, dann die Seite mit Edge drucken:
+   `msedge --headless=new --no-pdf-header-footer --print-to-pdf=public/agb/quadratblick-agb.pdf http://localhost:4173/agb/`
+
 ## Tracking
 
 `track(name, props)` in `src/v2/tracking.js` spricht ein cookieloses

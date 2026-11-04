@@ -155,6 +155,7 @@ function Footer({ start }) {
           <nav className="v2-footer-links" aria-label="Rechtliches">
             <a href="/impressum.html">Impressum</a>
             <a href="/datenschutz.html">Datenschutz</a>
+            <a href="/agb/">AGB</a>
           </nav>
         </div>
         <p className="v2-footer-preis">{preishinweisVoll}</p>

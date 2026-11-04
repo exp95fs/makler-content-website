@@ -30,7 +30,7 @@ export const ANLIEGEN = [
 
 export const OBJEKTKLASSEN = [
   ...fotoklassen.map((k) => ({ key: k.key, label: k.name })),
-  { key: 'besonders', label: 'Größeres oder besonderes Objekt' },
+  { key: 'besonders', label: 'Gewerbe- oder Sonderobjekt' },
   { key: 'unklar', label: 'Weiß ich noch nicht' },
 ];
 
@@ -267,6 +267,11 @@ export function Kontakt() {
                   {status === 'sendet' ? 'Wird gesendet …' : status === 'fehler' ? 'Erneut senden' : 'Unverbindlich anfragen'}
                   {status !== 'sendet' && <Arrow />}
                 </button>
+                <p className="v2-form-note">
+                  Unsere Leistungen richten sich ausschließlich an Unternehmen. Ein Auftrag kommt erst
+                  mit unserem Angebot und Ihrer Bestätigung zustande; es gelten
+                  unsere <a href="/agb/" target="_blank" rel="noopener">AGB</a>.
+                </p>
                 <p className="v2-form-note">
                   Ihre Angaben werden ausschließlich zur Bearbeitung Ihrer Anfrage genutzt. Mehr dazu in der{' '}
                   <a href="/datenschutz.html">Datenschutzerklärung</a>.

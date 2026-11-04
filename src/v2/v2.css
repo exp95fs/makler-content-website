@@ -2867,6 +2867,22 @@ main section[tabindex="-1"]:focus { outline: none; }
   .qb-bsp .bilder img, .qb-bsp .bilder button:hover img { transition: none; transform: none; }
 }
 
+/* ---------- Preise: Preisanker, Richtwert, Hinweis, Zusatzaufwand ---------- */
+.v2-hero-preis { margin: 18px 0 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.05rem, 1.5vw, 1.25rem); letter-spacing: -0.01em; color: var(--linen); }
+.v2-hero-preis + .v2-hero-ctas { margin-top: 26px; }
+.qb-paket .richtwert { margin: 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--text); }
+.qb-pakete-hinweis { margin: clamp(16px, 2vw, 22px) 0 0; max-width: 78ch; font-size: 13.5px; line-height: 1.65; color: var(--text-soft); }
+.qb-ergaenzung .zusatz { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: 13.5px; line-height: 1.6; color: var(--text-soft); }
+.qb-ergaenzung .zusatz b { color: var(--text); font-weight: 700; }
+
+/* ---------- Konfigurator: Pflicht-Bestätigungen vor dem Absenden ---------- */
+.qb-zustimmung { display: grid; gap: 12px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--line-dark); }
+.qb-zustimmung label { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 11px; align-items: start; cursor: pointer; font-size: 14px; line-height: 1.55; color: var(--linen); }
+.qb-zustimmung input { width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--terra-soft); cursor: pointer; }
+.qb-zustimmung input:focus-visible { outline: 2px solid var(--terra-soft); outline-offset: 2px; }
+.qb-zustimmung input[aria-invalid="true"] { outline: 2px solid var(--terra-soft); outline-offset: 1px; }
+.qb-zustimmung a { color: var(--linen); }
+
 /* ---------- Anfrageformular: Paare, Auswahl, Rückruf ---------- */
 .v2-form-pflicht { margin: 0 0 16px; font-size: 12px; color: var(--text-soft); }
 .v2-field-reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 0 22px; }

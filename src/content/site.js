@@ -85,12 +85,17 @@ export const kennzahlenQuelle = 'Quellen: NAR, Redfin/VHT, Branchenstudien (übe
  * schützt den Produktionsaufwand, nicht die Bildqualität. Keine Trennung
  * in Basis- und Premiumqualität.
  *
+ * Eingeordnet wird nach Objekttyp. `richtwert` dient nur der groben
+ * Orientierung. Preise, Hero, Konfigurator, FAQ und strukturierte Daten
+ * lesen alle von hier.
+ *
  * `stunden` steuert nur die Terminplanung im Buchungsworkflow.
  * ------------------------------------------------------------------ */
 export const fotoklassen = [
   {
     key: 'wohnung',
     name: 'Wohnung',
+    richtwert: 'bis ca. 120 m²',
     beschreibung: 'Eine Wohnung innerhalb eines Mehrparteiengebäudes.',
     bilder: 'ca. 15 bis 20 Bilder',
     foto: 350,
@@ -101,7 +106,8 @@ export const fotoklassen = [
   {
     key: 'einfamilienhaus',
     name: 'Einfamilienhaus',
-    beschreibung: 'Eigenständiges Wohngebäude mit einer Wohneinheit und den üblichen Außenbereichen.',
+    richtwert: 'ca. 120–250 m²',
+    beschreibung: 'Inklusive Doppelhaushälfte und Reihenhaus.',
     bilder: 'ca. 20 bis 30 Bilder',
     foto: 450,
     stunden: 3,
@@ -111,15 +117,18 @@ export const fotoklassen = [
     key: 'mehrfamilienhaus',
     // Schlüssel dieser Klasse im Referenz-Manifest (Beispiel-Inserate)
     manifestKlasse: 'mehrparteienhaus',
-    name: 'Mehrfamilienhaus',
-    kurz: 'Mehrfamilienhaus',
-    beschreibung: 'Typischerweise zwei bis drei Wohneinheiten mit Gemeinschafts- und Außenbereichen.',
+    name: 'Mehrparteienhaus & große Objekte',
+    richtwert: 'ab ca. 250 m² oder mehrere Wohneinheiten',
+    beschreibung: 'Zum Beispiel Mehrfamilienhaus, Villa oder Haus mit Einliegerwohnung.',
     bilder: 'ca. 30 bis 45 Bilder',
     foto: 550,
     stunden: 4,
     beispiel: 'mehrparteienhaus-buehlertal',
   },
 ];
+
+/** Kleinster Fotopreis, Preisanker im Hero. */
+export const preisAb = Math.min(...fotoklassen.map((k) => k.foto));
 
 /**
  * Der Ablauf einer Produktion in sechs Schritten, wie im bisherigen
@@ -145,18 +154,14 @@ export const ablauf = [
 /* ------------------------------------------------------------------ *
  * Zusatzleistungen
  *
- * Im Anfrage-Wizard direkt wählbar: Drohnenaufnahmen (130 € netto) und
- * das Objekt-Kurzvideo (390 € netto), Preise nach Vorgabe von Fabian.
+ * Im Anfrage-Wizard direkt wählbar, Preise nach Vorgabe von Fabian.
  * `note` ist der Text hinter dem Infobutton.
- *
- * KONFLIKT zur Knowledge Base: dort steht der Arbeitspreis für
- * Drohnenfotos bei +170 €. Hier 130 € nach ausdrücklicher Vorgabe.
  * ------------------------------------------------------------------ */
 export const ergaenzungen = [
   {
     key: 'drohne',
     name: 'Drohnenaufnahmen',
-    preis: 130,
+    preis: 150,
     stunden: 1,
     kurz: 'Luftaufnahmen von Objekt, Grundstück und Umgebung, sofern am Objekt zulässig und witterungsbedingt möglich.',
     note: 'Luftaufnahmen von Immobilie, Grundstück und Umgebung. Möglich, sofern am Objekt '
@@ -174,6 +179,17 @@ export const ergaenzungen = [
 ];
 
 /* ------------------------------------------------------------------ *
+ * Zusatzaufwand (Preisbereich und FAQ). Das sind Beträge, auf die die AGB
+ * als Preis- und Leistungsliste verweisen.
+ * ------------------------------------------------------------------ */
+export const zusatzaufwand = {
+  anfahrtKm: 25,
+  anfahrtJeKm: 0.5,
+  jeStunde: 120,
+  mindestens: 60,
+};
+
+/* ------------------------------------------------------------------ *
  * Kontakt
  * ------------------------------------------------------------------ */
 export const kontakt = {
@@ -188,12 +204,9 @@ export const kontakt = {
 /* ------------------------------------------------------------------ *
  * Preisangaben
  *
- * Kalkuliert wird netto; "350 € netto" ist die Hauptangabe. Weil sich das
- * Angebot nicht mehr ausschließlich an Unternehmer richtet, sondern auch
- * an Privatpersonen (etwa beim Verkauf ohne Makler), steht zu jedem Preis
- * auch der Bruttopreis inkl. 19 % USt. (Preisangabenverordnung: gegenüber
- * Verbrauchern ist der Gesamtpreis anzugeben).
- * TODO: Darstellung vor dem Live-Gang rechtlich prüfen lassen.
+ * Kalkuliert wird netto; "350 € netto" ist die Hauptangabe. Die Leistungen
+ * richten sich ausschließlich an Unternehmen (AGB § 1). Der Bruttopreis
+ * inkl. 19 % USt. steht weiterhin zusätzlich dabei.
  * ------------------------------------------------------------------ */
 
 /** Umsatzsteuersatz, derzeit 19 %. */

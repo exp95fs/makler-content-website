@@ -22,8 +22,9 @@ import { fotoklassen, ergaenzungen, kontakt, preis, brutto, preisVoll } from '..
  *
  * Texte und Gestaltung wie im bisherigen Onepager. Korrigiert: keine
  * Antwortzeit ("1 bis 2 Werktage"), keine Eigentümerabstimmung als
- * Standard, keine AGB-Bestätigung ohne AGB-Seite, keine Beschränkung auf
- * Unternehmer (auch Privatpersonen können anfragen). Zusatzleistungen:
+ * Standard. Vor dem Absenden bestätigt der Auftraggeber, als Unternehmer zu
+ * buchen, und akzeptiert die AGB (/agb); beides geht mit `agb_version` in
+ * die Formulardaten, damit die Zustimmung nachweisbar ist. Zusatzleistungen:
  * Drohnenaufnahmen und Objekt-Kurzvideo (Daten in site.js).
  *
  * Steht auf der nicht beworbenen Seite /objekt-anfragen für bestehende
@@ -77,6 +78,10 @@ function zeitfenster(tag, dauer) {
   return slots;
 }
 
+/** Bei einer neuen AGB-Fassung hier und im statischen Formular mitziehen. */
+const AGB_VERSION = '1.0';
+const KEINE_ZUSTIMMUNG = { unternehmer: false, agb: false };
+
 const LEER = {
   vorname: '', nachname: '', email: '', telefon: '', firma: '',
   adresse: '', eigentuemer: '', nachricht: '',
@@ -98,6 +103,7 @@ export function Booking() {
   const [offenerTag, setOffenerTag] = useState(null);
   const [daten, setDaten] = useState(LEER);
   const [versucht, setVersucht] = useState({});
+  const [zustimmung, setZustimmung] = useState(KEINE_ZUSTIMMUNG);
   const [status, setStatus] = useState('bereit'); // bereit | sendet | erfolg | fehler
   const [kandidaten, setKandidaten] = useState([]);
   const sendet = useRef(false);
@@ -184,6 +190,11 @@ export function Booking() {
     e.preventDefault();
     if (step !== 5) return;
     if (sendet.current) return;
+    if (!zustimmung.unternehmer || !zustimmung.agb) {
+      setVersucht((v) => ({ ...v, 5: true }));
+      document.getElementById(zustimmung.unternehmer ? 'wz-agb' : 'wz-unternehmer')?.focus();
+      return;
+    }
     sendet.current = true;
     setStatus('sendet');
 
@@ -196,6 +207,9 @@ export function Booking() {
       wunschtermin: slot ? slot.label : 'Individuelle Terminanfrage',
       ...daten,
       zusammenfassung: zusammenfassung(),
+      unternehmer: 'ja',
+      agb_akzeptiert: 'ja',
+      agb_version: AGB_VERSION,
     });
 
     sendet.current = false;
@@ -207,7 +221,7 @@ export function Booking() {
       setStatus('erfolg');
       // Erst jetzt zurücksetzen
       setKlasse(''); setAddons({}); terminReset(); setDaten(LEER);
-      setVersucht({}); setStep(1); setMaxStep(1);
+      setVersucht({}); setStep(1); setMaxStep(1); setZustimmung(KEINE_ZUSTIMMUNG);
     } else {
       setStatus('fehler');
     }
@@ -278,6 +292,7 @@ export function Booking() {
                   aria-busy={status === 'sendet'}>
               <input type="hidden" name="form-name" value="terminanfrage" />
               <input type="hidden" name="quelle" value="bestandskunden-seite" />
+              <input type="hidden" name="agb_version" value={AGB_VERSION} />
               <p className="qb-hp" aria-hidden="true">
                 <label>Nicht ausfüllen <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" /></label>
               </p>
@@ -297,7 +312,7 @@ export function Booking() {
                                onChange={() => { setKlasse(k.key); terminReset(); }} />
                         <span className="t">{k.name}</span>
                         <span className="pr"><PreisNetto n={k.foto} brutto /></span>
-                        <span className="p">{k.beschreibung}</span>
+                        <span className="p">Richtwert: {k.richtwert}. {k.beschreibung}</span>
                       </label>
                     ))}
                   </div>
@@ -432,6 +447,34 @@ export function Booking() {
                     {daten.eigentuemer && <Zeile label="Eigentümerkontakt" wert={daten.eigentuemer} />}
                     <Zeile label="Festpreis" wert={preisVoll(summe)} />
                   </dl>
+                  <div className="qb-zustimmung">
+                    <label htmlFor="wz-unternehmer">
+                      <input id="wz-unternehmer" type="checkbox" name="unternehmer" value="ja" required
+                             checked={zustimmung.unternehmer}
+                             aria-invalid={versucht[5] && !zustimmung.unternehmer ? 'true' : undefined}
+                             onChange={(e) => { const an = e.target.checked; setZustimmung((z) => ({ ...z, unternehmer: an })); }} />
+                      <span>
+                        Ich buche als Unternehmer im Sinne von § 14 BGB (z. B. Maklerbüro,
+                        Immobilienabteilung). Quadratblick bietet seine Leistungen ausschließlich
+                        Unternehmen an.
+                      </span>
+                    </label>
+                    <label htmlFor="wz-agb">
+                      <input id="wz-agb" type="checkbox" name="agb_akzeptiert" value="ja" required
+                             checked={zustimmung.agb}
+                             aria-invalid={versucht[5] && !zustimmung.agb ? 'true' : undefined}
+                             onChange={(e) => { const an = e.target.checked; setZustimmung((z) => ({ ...z, agb: an })); }} />
+                      <span>
+                        Ich habe die <a href="/agb/" target="_blank" rel="noopener">AGB</a> gelesen
+                        und akzeptiere sie.
+                      </span>
+                    </label>
+                    {versucht[5] && (!zustimmung.unternehmer || !zustimmung.agb) && (
+                      <p className="qb-cfg-book-hint" role="alert">
+                        Bitte bestätigen Sie beide Punkte, um die Anfrage zu senden.
+                      </p>
+                    )}
+                  </div>
                   <p className="qb-cfg-book-note">
                     Informationen zur Verarbeitung Ihrer Angaben finden Sie in der{' '}
                     <a href="/datenschutz.html">Datenschutzerklärung</a>.

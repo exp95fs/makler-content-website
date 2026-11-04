@@ -1,7 +1,7 @@
 import { Split, Magnetic } from '../fx.jsx';
 import { Arrow, PreisNetto } from '../ui.jsx';
 import { track } from '../tracking.js';
-import { fotoklassen, ergaenzungen, preis, brutto, preisNetto, preisBrutto } from '../../content/site.js';
+import { fotoklassen, ergaenzungen, zusatzaufwand, preis, brutto, preisNetto, preisBrutto } from '../../content/site.js';
 import { beispielFuerPreisklasse, anker } from '../../content/beispiele.js';
 import { oeffneBeispiel } from './Referenzen.jsx';
 
@@ -31,8 +31,8 @@ export function Preise() {
           </Split>
           <p className="v2-lead" data-reveal>
             Jedes Paket enthält alle Bilder, die Sie für eine erfolgreiche Vermarktung
-            brauchen. Die Preise unterscheiden sich allein nach Größe des Objekts und
-            damit nach der Anzahl der Bilder.
+            brauchen. Die Preise unterscheiden sich allein nach Objekttyp und damit
+            nach der Anzahl der Bilder.
           </p>
         </div>
 
@@ -42,6 +42,7 @@ export function Preise() {
               <div className="kopf">
                 <h3>{k.name}</h3>
                 <p className="was">{k.beschreibung}</p>
+                <p className="richtwert">{k.richtwert}</p>
               </div>
               <p className="preis">
                 <b><PreisNetto n={k.foto} /></b>
@@ -56,6 +57,11 @@ export function Preise() {
             </article>
           ))}
         </div>
+
+        <p className="qb-pakete-hinweis" data-reveal>
+          Die Einordnung erfolgt nach Objekttyp. Die Quadratmeterangaben dienen nur der groben
+          Orientierung. Gewerbe- und Sonderobjekte auf Anfrage. Alle Preise zzgl. gesetzlicher USt.
+        </p>
 
         <div className="qb-pakete-fuss" data-reveal>
           <Magnetic strength={0.18}>
@@ -74,6 +80,16 @@ export function Preise() {
               lassen sich zu jeder Objektklasse ergänzen. Was für Ihr Objekt sinnvoll ist,
               stimmen wir nach Ihrer Anfrage kurz mit Ihnen ab.
             </p>
+            <ul className="zusatz">
+              <li>
+                <b>Anfahrt:</b> im Umkreis von {zusatzaufwand.anfahrtKm} km um Bühl inklusive,
+                darüber {preisNetto(zusatzaufwand.anfahrtJeKm)} je weiterem Kilometer (einfache Strecke).
+              </li>
+              <li>
+                <b>Erweiterte Retusche und zusätzliche Zeit vor Ort:</b>{' '}
+                {preisNetto(zusatzaufwand.jeStunde)} pro Stunde, mindestens {preisNetto(zusatzaufwand.mindestens)}.
+              </li>
+            </ul>
           </div>
           <ul className="liste">
             {ergaenzungen.map((e) => (

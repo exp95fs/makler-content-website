@@ -96,7 +96,7 @@ function graph(key) {
         itemListElement: fotoklassen.map((k) => ({
           '@type': 'Offer',
           name: `Immobilienfotografie ${k.name}`,
-          description: `${k.beschreibung} ${k.bilder}.`,
+          description: `${k.beschreibung} Richtwert: ${k.richtwert}. ${k.bilder}.`,
           price: k.foto,
           priceCurrency: 'EUR',
           priceSpecification: netto(k.foto),
