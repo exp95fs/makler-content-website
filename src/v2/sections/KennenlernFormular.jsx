@@ -34,7 +34,7 @@ const wachsen = (el) => {
   el.style.height = `${el.scrollHeight + 2}px`;
 };
 
-export function KennenlernFormular({ welle }) {
+export function KennenlernFormular({ welle, titelId }) {
   const [daten, setDaten] = useState(LEER);
   const [monate, setMonate] = useState([]);
   const [versucht, setVersucht] = useState(false);
@@ -104,8 +104,7 @@ export function KennenlernFormular({ welle }) {
 
   return (
     <form className="v2-form qb-kl-form" id="anfrage-formular" name="kennenlernpaket" onSubmit={senden}
-          noValidate aria-busy={status === 'sendet'} aria-labelledby="kl-formular-titel">
-      <h3 id="kl-formular-titel">Kennenlernpaket anfragen</h3>
+          noValidate aria-busy={status === 'sendet'} aria-labelledby={titelId}>
       <input type="hidden" name="form-name" value="kennenlernpaket" />
       <input type="hidden" name="welle" value={welle} />
       <p className="qb-hp" aria-hidden="true">
@@ -156,7 +155,6 @@ export function KennenlernFormular({ welle }) {
         {status === 'sendet' ? 'Wird gesendet …' : status === 'fehler' ? 'Erneut senden' : 'Unverbindlich anfragen'}
         {status !== 'sendet' && <Arrow />}
       </button>
-      <p className="qb-kl-rueckruf">Ich rufe Sie innerhalb eines Werktags zurück.</p>
       <p className="v2-form-note">
         Ihre Angaben verwende ich nur zur Bearbeitung Ihrer Anfrage. Mehr dazu in
         der <a href="/datenschutz.html">Datenschutzerklärung</a>.

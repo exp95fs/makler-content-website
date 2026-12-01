@@ -1,74 +1,74 @@
 {
- "vorher-1": {
-  "basis": "/images/opt/kennenlernen-vorher-1",
+ "paar-1-nachher": {
+  "basis": "/images/beispiele/wohnung-baden-baden-altbau-02",
   "breiten": [
+   320,
    640,
    960,
-   1440,
-   1920
+   1600
   ],
-  "fallback": 1440,
-  "width": 2400,
-  "height": 1600
+  "fallback": 960,
+  "width": 7040,
+  "height": 4692
  },
- "nachher-1": {
-  "basis": "/images/opt/kennenlernen-nachher-1",
+ "paar-1-vorher": {
+  "basis": "/images/opt/kennenlernen-paar-1-vorschau-vorher",
   "breiten": [
+   320,
    640,
    960,
-   1440,
-   1920
+   1600
   ],
-  "fallback": 1440,
-  "width": 2400,
-  "height": 1600
+  "fallback": 960,
+  "width": 1600,
+  "height": 1066
  },
- "vorher-2": {
-  "basis": "/images/opt/kennenlernen-vorher-2",
+ "paar-2-nachher": {
+  "basis": "/images/beispiele/wohnung-baden-baden-dg-03",
   "breiten": [
+   320,
    640,
    960,
-   1440,
-   1920
+   1600
   ],
-  "fallback": 1440,
-  "width": 2400,
-  "height": 1600
+  "fallback": 960,
+  "width": 7040,
+  "height": 4692
  },
- "nachher-2": {
-  "basis": "/images/opt/kennenlernen-nachher-2",
+ "paar-2-vorher": {
+  "basis": "/images/opt/kennenlernen-paar-2-vorschau-vorher",
   "breiten": [
+   320,
    640,
    960,
-   1440,
-   1920
+   1600
   ],
-  "fallback": 1440,
-  "width": 2400,
-  "height": 1600
+  "fallback": 960,
+  "width": 1600,
+  "height": 1066
  },
- "vorher-3": {
-  "basis": "/images/opt/kennenlernen-vorher-3",
+ "paar-3-nachher": {
+  "basis": "/images/beispiele/wohnung-lauf-18",
   "breiten": [
+   320,
    640,
    960,
-   1440,
-   1920
+   1600
   ],
-  "fallback": 1440,
-  "width": 2400,
-  "height": 1600
+  "fallback": 960,
+  "width": 3000,
+  "height": 2000
  },
- "nachher-3": {
-  "basis": "/images/opt/kennenlernen-nachher-3",
+ "paar-3-vorher": {
+  "basis": "/images/opt/kennenlernen-paar-3-vorschau-vorher",
   "breiten": [
+   320,
    640,
    960,
-   1440,
-   1920
+   1600
   ],
-  "fallback": 1440,
-  "width": 2400,
-  "height": 1600
+  "fallback": 960,
+  "width": 1600,
+  "height": 1067
  }
 }

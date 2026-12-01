@@ -66,7 +66,8 @@ const datum = (iso) => {
 
 /**
  * Kurze Google-Zeile: "5,0", Sterne, "5 Bewertungen bei Google", als Ganzes
- * auf `profilLink` verlinkt (/kennenlernen/).
+ * auf `profilLink` verlinkt (/kennenlernen/). Ohne Link steht die Zeile
+ * ohne Verweis und ohne Platzhaltertext da.
  */
 export function BewertungsKurz({ className = '' }) {
   const inhalt = (
@@ -81,20 +82,15 @@ export function BewertungsKurz({ className = '' }) {
     <p className={`qb-bew-kurz ${className}`.trim()}>
       {daten.profilLink
         ? <a href={daten.profilLink} target="_blank" rel="noopener noreferrer">{inhalt}</a>
-        : <>{inhalt} <span className="qb-platzhalter">[Link zum Google-Unternehmensprofil]</span></>}
+        : inhalt}
     </p>
   );
 }
 
-/**
- * Bewertungskarten in der Reihenfolge der Datei. `reihe`: kompakte,
- * waagerecht wischbare Reihe (fokussierbar, damit sie auch per Tastatur
- * scrollt).
- */
-export function BewertungsKarten({ anzahl = daten.liste.length, reihe = false }) {
-  const reiheProps = reihe ? { tabIndex: 0, 'aria-label': 'Kundenbewertungen, seitlich wischen für weitere' } : {};
+/** Bewertungskarten in der Reihenfolge der Datei. */
+export function BewertungsKarten({ anzahl = daten.liste.length, className = '' }) {
   return (
-    <ul className={`qb-bew-karten ${reihe ? 'ist-reihe' : ''}`.trim()} {...reiheProps}>
+    <ul className={`qb-bew-karten ${className}`.trim()}>
       {daten.liste.slice(0, anzahl).map((b) => (
         <li key={b.name}>
           <figure>

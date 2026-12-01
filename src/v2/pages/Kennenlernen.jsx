@@ -1,47 +1,63 @@
 import { useEffect, useRef, useState } from 'react';
 import { useSmoothScroll, springeZu } from '../fx.jsx';
-import { Arrow } from '../ui.jsx';
+import { Arrow, Bild } from '../ui.jsx';
 import { track, useKlickTracking } from '../tracking.js';
-import { VorherNachherBuehne } from '../sections/VorherNachher.jsx';
+import { VorherNachher } from '../sections/VorherNachher.jsx';
 import { KennenlernFormular } from '../sections/KennenlernFormular.jsx';
 import { BewertungsKurz, BewertungsKarten } from '../sections/Bewertungen.jsx';
 import logoWhite from '../../assets/logo/quadratblick-logo-weiss-400.png';
 import k from '../../content/kennenlernen.json';
 import bilder from '../../content/kennenlernen-bilder.json';
+import beispiele from '../../content/beispiele.json';
 import { preis, preisAb } from '../../content/site.js';
 
 /**
  * Kampagnen-Landingpage /kennenlernen für die postalische Akquise (QR-Code
  * auf der Karte). Eine Handlung: das Kennenlernpaket anfragen.
  *
- * Aufbau nach Briefing Version 3 (01.12.2026), genau drei Abschnitte:
- *   1. Einstieg mit Vorher-Nachher-Bühne
- *   2. Vertrauen (Video, Logos, Google, Bewertungen)
- *   3. Angebot mit Gegenüberstellung und Formular
+ * Aufbau nach Briefing Version 4.1 (01.12.2026), fünf Abschnitte im
+ * Erscheinungsbild der Hauptseite:
+ *   1. Einstieg (dunkel) mit Hintergrundbild und drei Vorher-Nachher-Slidern
+ *   2. Kurz vorgestellt (hell, Video)
+ *   3. Vertrauen (hell, Logos und Bewertungen)
+ *   4. Kennenlernpaket (dunkel, Gegenüberstellung)
+ *   5. Anfrage (hell, Text links, Formular rechts)
+ * Ein Raster (.v2-wrap), gleicher Innenabstand je Abschnitt, genau eine H2
+ * je Abschnitt im selben Stil, zwei Kartenstile (hell, dunkel).
  *
  * Ohne Navigation und ohne Links in die übrige Website, außer Impressum und
- * Datenschutz. noindex, nofollow, nicht in der Sitemap (seiten.js). Alle
- * veränderlichen Werte stehen in src/content/kennenlernen.json, die
- * Bewertungen in src/content/bewertungen.json.
+ * Datenschutz. noindex, nofollow, nicht in der Sitemap (seiten.js). Werte in
+ * src/content/kennenlernen.json, Bewertungen in src/content/bewertungen.json.
  */
 
 const telHref = `tel:${k.telefon.replace(/[^\d+]/g, '')}`;
 const gesamt = k.wertpositionen.reduce((s, w) => s + (w.wert || 0), 0);
 const vorteil = gesamt - k.preisPaket;
 const plaetze = `${k.plaetzeProMonat} ${k.plaetzeProMonat === 1 ? 'Platz' : 'Plätze'}`;
+const kapazitaet = `Nur ${plaetze} pro Monat · Nächster freier Platz: ${k.naechsterFreierPlatz}`;
 
 const PAARE = k.bildpaare.map((p) => ({
   label: p.label,
   vorher: { meta: bilder[p.vorher], alt: p.altVorher },
   nachher: { meta: bilder[p.nachher], alt: p.altNachher },
 }));
-const BUEHNE = '(max-width: 900px) calc(100vw - 40px), 640px';
+const SLIDER = '(max-width: 760px) calc(100vw - 40px), 33vw';
+
+/** Bild eines Beispiel-Inserats, z. B. "wohnung-lauf-01". */
+const beispielBild = (kennung) => {
+  for (const l of beispiele.listings) {
+    const b = l.bilder.find((x) => x.basis.endsWith(`/${kennung}`));
+    if (b) return b;
+  }
+  return null;
+};
 
 const NUTZEN = [
   'Mehr Aufmerksamkeit und Anfragen für Ihre Inserate',
   'Weniger Besichtigungen ohne Ergebnis',
   'Ein starkes Argument im Gespräch mit Eigentümern',
 ];
+const SCHRITTE = ['Anfrage senden', 'Kurzer Rückruf von mir', 'Kennenlernen vor Ort und Shooting'];
 
 /** Kampagnenwelle aus ?welle=XX, nur kurze, unkritische Kennungen. */
 function useWelle() {
@@ -54,7 +70,7 @@ function useWelle() {
 }
 
 const Haken = () => (
-  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+  <svg className="haken" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
 );
 
 function Wert({ w }) {
@@ -63,14 +79,28 @@ function Wert({ w }) {
   return 'inklusive';
 }
 
+/**
+ * Video 16:9. Solange keine Datei da ist: Posterbild mit ruhigem
+ * Play-Symbol, ohne Funktion (kein Button, damit nichts Klickbares ins
+ * Leere führt).
+ */
 function Video({ welle }) {
   const gestartet = useRef(false);
+  const poster = beispielBild(k.video.posterBild);
   if (!k.video.vorhanden) {
-    return <div className="qb-kl-video platzhalter"><p>[Platzhalter: Datei folgt nach dem Drehtag]</p></div>;
+    return (
+      <div className="qb-kl-video">
+        {poster && <Bild meta={poster} alt={k.video.posterAlt} sizes="(max-width: 900px) calc(100vw - 40px), 50vw" />}
+        <span className="play" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+        </span>
+      </div>
+    );
   }
   return (
     <div className="qb-kl-video">
-      <video controls preload="metadata" playsInline poster={k.video.poster}
+      <video controls preload="metadata" playsInline
+             poster={poster ? `${poster.basis}-${poster.fallback}.jpg` : undefined}
              onPlay={() => { if (!gestartet.current) { gestartet.current = true; track('video_start', { welle: welle || 'keine' }); } }}>
         {k.video.webm && <source src={k.video.webm} type="video/webm" />}
         <source src={k.video.mp4} type="video/mp4" />
@@ -89,7 +119,7 @@ export function Kennenlernen() {
   useSmoothScroll();
   useKlickTracking(() => ({ welle: welleRef.current || 'keine' }));
 
-  // Ankerlinks weich anspringen. data-fokus: danach dieses Feld fokussieren.
+  // Ankerlinks weich anspringen
   useEffect(() => {
     const onClick = (e) => {
       if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
@@ -99,18 +129,21 @@ export function Kennenlernen() {
       if (!id || !document.getElementById(id)) return;
       e.preventDefault();
       springeZu(id);
-      if (a.dataset.fokus) document.getElementById(a.dataset.fokus)?.focus({ preventScroll: true });
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);
   }, []);
 
-  // CTA-Leiste ausblenden, sobald der Angebotsabschnitt sichtbar ist
+  // CTA-Leiste ausblenden, sobald Abschnitt 4 oder 5 sichtbar ist
   useEffect(() => {
-    const el = document.getElementById('angebot');
-    if (!el || typeof IntersectionObserver === 'undefined') return undefined;
-    const obs = new IntersectionObserver(([e]) => setLeisteZu(e.isIntersecting), { threshold: 0 });
-    obs.observe(el);
+    const ziele = ['angebot', 'anfrage'].map((id) => document.getElementById(id)).filter(Boolean);
+    if (!ziele.length || typeof IntersectionObserver === 'undefined') return undefined;
+    const sichtbar = new Set();
+    const obs = new IntersectionObserver((eintraege) => {
+      eintraege.forEach((e) => (e.isIntersecting ? sichtbar.add(e.target.id) : sichtbar.delete(e.target.id)));
+      setLeisteZu(sichtbar.size > 0);
+    }, { threshold: 0 });
+    ziele.forEach((z) => obs.observe(z));
     return () => obs.disconnect();
   }, []);
 
@@ -127,106 +160,140 @@ export function Kennenlernen() {
       </header>
 
       <main id="inhalt" tabIndex={-1} className="qb-kl">
-        {/* 1. Einstieg */}
-        <section className="qb-kl-einstieg" aria-labelledby="kl-titel">
-          <div className="v2-wrap qb-kl-einstieg-raster">
-            <div className="text">
-              <p className="v2-eyebrow on-dark no-line">Für Maklerbüros in Bühl, Baden-Baden, Achern und Umgebung</p>
-              <h1 id="kl-titel" className="v2-h-display">Die wichtigste Besichtigung findet ohne Sie statt.</h1>
-              <p className="einleitung">
-                Interessenten entscheiden heute am Bildschirm, ob sie Ihr Objekt besichtigen. Professionelle
-                Immobilienfotos sorgen dafür, dass Ihr Inserat diesen ersten Eindruck gewinnt.
-              </p>
-              <ul className="qb-kl-nutzen">
-                {NUTZEN.map((n) => <li key={n}><Haken />{n}</li>)}
-              </ul>
+        {/* 1. Einstieg (dunkel) */}
+        <section className="qb-kl-abschnitt dunkel qb-kl-einstieg" aria-labelledby="kl-titel">
+          {/* Bild nur hinter der Textzeile, läuft nach unten in den dunklen Grund aus */}
+          <div className="qb-kl-einstieg-oben">
+            <div className="qb-kl-einstieg-bild" aria-hidden="true">
+              <Bild src={k.einstiegBild} alt="" vorrang sizes="100vw" />
             </div>
-            <div className="buehne">
-              <VorherNachherBuehne paare={PAARE} sizes={BUEHNE} />
-              <p className="qb-kl-hinweis">
-                Vorher: ohne professionelle Ausrüstung und Nachbearbeitung. Nachher: Quadratblick.{' '}
-                <span className="qb-kl-platzhalter">[Platzhalter: nur echte Bildpaare desselben Raums verwenden]</span>
-              </p>
+            <div className="v2-wrap qb-kl-einstieg-text">
+              <div>
+                <p className="v2-eyebrow on-dark">Für Maklerbüros in Bühl, Baden-Baden, Achern und Umgebung</p>
+                <h1 id="kl-titel" className="v2-h-display v2-h-lg">Die wichtigste Besichtigung findet ohne Sie statt.</h1>
+                <p className="v2-lead on-dark">
+                  Interessenten entscheiden heute am Bildschirm, ob sie Ihr Objekt besichtigen. Professionelle
+                  Immobilienfotos sorgen dafür, dass Ihr Inserat diesen ersten Eindruck gewinnt.
+                </p>
+              </div>
+              <div className="qb-kl-einstieg-handlung">
+                <ul className="qb-kl-haken">
+                  {NUTZEN.map((n) => <li key={n}><Haken />{n}</li>)}
+                </ul>
+                <a className="v2-btn" href="#angebot" data-cta="einstieg">Kennenlernpaket ansehen <Arrow /></a>
+                <p className="qb-kl-preiszeile">
+                  {preis(k.preisPaket)} netto statt Gesamtwert ab {preis(gesamt)} · nur {plaetze} pro Monat
+                </p>
+              </div>
             </div>
-            <div className="cta">
-              <a className="v2-btn" href="#angebot" data-cta="einstieg">Kennenlernpaket ansehen <Arrow /></a>
-              <p className="qb-kl-zeile">
-                {preis(k.preisPaket)} netto statt Gesamtwert ab {preis(gesamt)} · nur {plaetze} pro Monat
-              </p>
+          </div>
+
+          <div className="v2-wrap">
+            <div className="qb-kl-slider">
+              {PAARE.map((p, i) => (
+                <figure key={p.label}>
+                  <VorherNachher vorher={p.vorher} nachher={p.nachher} beschriftung={p.label}
+                                 vorrang={i === 0} sizes={SLIDER} />
+                  <figcaption>{p.label}</figcaption>
+                </figure>
+              ))}
             </div>
+            <p className="qb-kl-klein on-dark">Vorher: ohne professionelle Ausrüstung und Nachbearbeitung. Nachher: Quadratblick.</p>
           </div>
         </section>
 
-        {/* 2. Vertrauen */}
-        <section className="qb-kl-vertrauen" aria-labelledby="kl-video-titel">
-          <div className="v2-wrap qb-kl-vertrauen-raster">
-            <div className="vorstellung">
-              <h2 id="kl-video-titel" className="qb-kl-klein">Kurz vorgestellt</h2>
-              <p>
+        {/* 2. Kurz vorgestellt (hell) */}
+        <section className="qb-kl-abschnitt hell qb-kl-vorstellung" aria-labelledby="kl-video-titel">
+          <div className="v2-wrap qb-kl-zwei">
+            <div className="text">
+              <h2 id="kl-video-titel" className="v2-h-display v2-h-md">Kurz vorgestellt</h2>
+              <p className="qb-kl-text">
                 Ich bin Fabian Schneebiegl, Gründer von Quadratblick. In gut einer Minute erfahren Sie, wie
                 ich mit Maklerbüros zusammenarbeite.
               </p>
-              <Video welle={welle} />
             </div>
-            <div className="belege">
-              <p className="qb-kl-vertrauen-zeile">Für diese Immobilienprofis habe ich bereits fotografiert</p>
-              <ul className="qb-kl-logos">
-                {k.logos.map((l) => (
-                  <li key={l.src}><img src={l.src} alt={l.alt} width="420" height="180" loading="lazy" decoding="async" /></li>
-                ))}
-              </ul>
-              <BewertungsKurz />
-              <BewertungsKarten reihe />
-            </div>
+            <Video welle={welle} />
           </div>
         </section>
 
-        {/* 3. Angebot und Formular */}
-        <section className="qb-kl-angebot" id="angebot" aria-labelledby="kl-angebot-titel">
+        {/* 3. Vertrauen (hell, abgesetzter Ton) */}
+        <section className="qb-kl-abschnitt hell-2 qb-kl-vertrauen" aria-labelledby="kl-vertrauen-titel">
           <div className="v2-wrap">
-            <div className="qb-kl-angebot-kopf">
-              <h2 id="kl-angebot-titel" className="v2-h-display">Ihr Kennenlernpaket</h2>
-              <p>
-                Ein Objekt Ihrer Wahl, gern auch eines, das schon länger online ist, dazu Aufnahmen Ihres
-                Teams und Ihres Büros und ein persönliches Kennenlernen vor Ort.
-              </p>
-            </div>
+            <h2 id="kl-vertrauen-titel" className="v2-h-display v2-h-md">Für diese Immobilienprofis habe ich bereits fotografiert</h2>
+            <ul className="qb-kl-logos">
+              {k.logos.map((l) => (
+                <li key={l.src}>
+                  <img src={l.src} alt={l.alt} loading="lazy" decoding="async" style={{ '--h': `${l.hoehe}px` }} />
+                </li>
+              ))}
+            </ul>
+            <BewertungsKurz />
+            <BewertungsKarten className="qb-kl-bewertungen" />
+          </div>
+        </section>
+
+        {/* 4. Kennenlernpaket (dunkel) */}
+        <section className="qb-kl-abschnitt dunkel qb-kl-paket" id="angebot" aria-labelledby="kl-angebot-titel">
+          <div className="v2-wrap">
+            <h2 id="kl-angebot-titel" className="v2-h-display v2-h-md">Ihr Kennenlernpaket</h2>
+            <p className="qb-kl-text on-dark">
+              Ein Objekt Ihrer Wahl, gern auch eines, das schon länger online ist, dazu Aufnahmen Ihres
+              Teams und Ihres Büros und ein persönliches Kennenlernen vor Ort.
+            </p>
 
             <div className="qb-kl-gegenueber">
-              <div className="qb-kl-karte einzeln">
+              <div className="qb-kl-karte dunkel">
                 <h3>Einzeln gebucht</h3>
-                <ul>
+                <ul className="zeilen">
                   {k.wertpositionen.map((w) => (
                     <li key={w.leistung}><span>{w.leistung}</span><span className="wert"><Wert w={w} /></span></li>
                   ))}
                 </ul>
-                <p className="summe">Gesamtwert ab {preis(gesamt)}</p>
+                <div className="preisbereich">
+                  <p className="gesamt">Gesamtwert ab {preis(gesamt)}</p>
+                </div>
               </div>
 
-              <div className="qb-kl-karte paket">
+              <div className="qb-kl-karte hell akzent">
                 <h3>Ihr Kennenlernpaket</h3>
-                <ul>
+                <ul className="zeilen">
                   {k.wertpositionen.map((w) => <li key={w.leistung}><Haken /><span>{w.leistung}</span></li>)}
                 </ul>
-                <div className="preiszeile">
-                  <p className="preis">{preis(k.preisPaket)}<span className="netto"> netto</span></p>
-                  <p className="abzeichen">Sie sparen ab {preis(vorteil)}*</p>
+                <div className="preisbereich">
+                  <div className="preis-reihe">
+                    <p className="preis">{preis(k.preisPaket)}<span className="netto"> netto</span></p>
+                    <p className="abzeichen">Sie sparen ab {preis(vorteil)}*</p>
+                  </div>
+                  <p className="kapazitaet">{kapazitaet}</p>
                 </div>
-                <p className="kapazitaet">Nur {plaetze} pro Monat · Nächster freier Platz: {k.naechsterFreierPlatz}</p>
-                <a className="v2-btn" href="#anfrage-formular" data-cta="angebot" data-fokus="kl-name">
-                  Jetzt Platz anfragen <Arrow />
-                </a>
               </div>
             </div>
 
-            <p className="qb-kl-fussnote">* Team- und Büroaufnahmen gibt es nur im Kennenlernpaket, nicht einzeln. Der Gegenwert ist kalkulatorisch.</p>
-            <p className="qb-kl-bedingungen">
+            <p className="qb-kl-klein on-dark">* Team- und Büroaufnahmen gibt es nur im Kennenlernpaket, nicht einzeln. Der Gegenwert ist kalkulatorisch.</p>
+            <p className="qb-kl-klein on-dark">
               Einmalig pro Maklerbüro · Objekt bis {k.radiusKm} km um Bühl · Anfrage innerhalb von 30 Tagen nach
               Erhalt Ihrer Karte · Objekt-Shooting bis 8 Wochen nach dem Kennenlernen · Danach reguläre Preise
               ab {preis(preisAb)} netto, kein Abo, keine Bindung
             </p>
+          </div>
+        </section>
 
-            <KennenlernFormular welle={welle} />
+        {/* 5. Anfrage (hell) */}
+        <section className="qb-kl-abschnitt hell-2 qb-kl-anfrage" id="anfrage" aria-labelledby="kl-anfrage-titel">
+          <div className="v2-wrap qb-kl-zwei oben">
+            <div className="text">
+              <h2 id="kl-anfrage-titel" className="v2-h-display v2-h-md">Kennenlernpaket anfragen</h2>
+              <p className="qb-kl-text">
+                Tragen Sie kurz Ihre Daten ein. Ich rufe Sie innerhalb eines Werktags zurück, und wir stimmen
+                gemeinsam ab, welches Objekt wir zuerst fotografieren.
+              </p>
+              <ol className="qb-kl-schritte">
+                {SCHRITTE.map((s) => <li key={s}>{s}</li>)}
+              </ol>
+              <p className="qb-kl-kapazitaet">{kapazitaet}</p>
+              <p className="qb-kl-direkt">Lieber direkt anrufen: <a href={telHref}>{k.telefon}</a></p>
+            </div>
+            <KennenlernFormular welle={welle} titelId="kl-anfrage-titel" />
           </div>
         </section>
       </main>
@@ -240,7 +307,7 @@ export function Kennenlernen() {
       </footer>
 
       <div className={`qb-kl-leiste ${leisteZu ? 'ist-zu' : ''}`} {...(leisteZu ? { inert: '', 'aria-hidden': 'true' } : {})}>
-        <a className="v2-btn" href="#angebot" data-cta="leiste">Kennenlernpaket ansehen <Arrow /></a>
+        <a className="v2-btn" href="#anfrage" data-cta="leiste">Kennenlernpaket anfragen <Arrow /></a>
       </div>
     </>
   );
