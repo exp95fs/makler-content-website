@@ -117,8 +117,52 @@ enthalten nie personenbezogene Daten oder Freitext.
 |---|---|---|
 | `anfrage_gesendet` | Anfrageformular der Startseite, erst nach erfolgreicher Übertragung | `anliegen` (einzeln, regelmaessig, sonstiges), `objektklasse` (wohnung, einfamilienhaus, mehrfamilienhaus, besonders, unklar, keine), `ergaenzungen` (z. B. `drohne,kurzvideo` oder `keine`), `rueckruf` (ja, nein) |
 | `bestandskunde_anfrage_gesendet` | Konfigurator auf `/objekt-anfragen/`, erst nach erfolgreicher Übertragung | `objektklasse` (wohnung, einfamilienhaus, mehrfamilienhaus), `ergaenzungen` (z. B. `drohne,kurzvideo` oder `keine`) |
-| `cta_klick` | Klick auf einen Anfrage-Button mit `data-cta` | `ort` (hero, navigation, preise, ablauf, zusammenarbeit) |
+| `cta_klick` | Klick auf einen Anfrage-Button mit `data-cta` | `ort` (hero, navigation, preise, ablauf, zusammenarbeit; auf `/kennenlernen/`: einstieg, leiste), dort zusätzlich `welle` |
 | `preiskachel_anfrage` | Klick auf „Für dieses Objekt anfragen“ in einer Preiskachel | `klasse` (wohnung, einfamilienhaus, mehrfamilienhaus) |
 | `beispiel_geoeffnet` | Galerie eines Beispiel-Inserats geöffnet | `slug`, `quelle` (karte, preiskachel, deeplink) |
-| `telefon_klick` | Klick auf einen `tel:`-Link | – |
-| `email_klick` | Klick auf einen `mailto:`-Link | – |
+| `telefon_klick` | Klick auf einen `tel:`-Link | auf `/kennenlernen/`: `welle` |
+| `email_klick` | Klick auf einen `mailto:`-Link | auf `/kennenlernen/`: `welle` |
+| `video_start` | Erster Start des Interviewvideos auf `/kennenlernen/` | `welle` |
+| `formular_gesendet` | Kennenlernpaket-Formular, erst nach erfolgreicher Übertragung | `welle` |
+
+`welle` ist die Kennung aus `?welle=XX` oder `keine`.
+
+## Kampagnenseite /kennenlernen
+
+Landingpage der Postkarten-Aktion (QR-Code auf der Karte). Nicht in
+Navigation und Sitemap, `noindex, nofollow`. Einzige Handlung: das
+Kennenlernpaket anfragen (Netlify-Formular `kennenlernpaket`, mit
+verstecktem Feld `welle` aus `?welle=XX`).
+
+**Werte ändern:** alles Veränderliche steht in
+`src/content/kennenlernen.json`. Auf GitHub die Datei öffnen, auf den Stift
+klicken, Wert ändern, speichern. Achtung: Eine Änderung auf `main` geht
+sofort live.
+
+| Feld | Bedeutung |
+|---|---|
+| `naechsterFreierPlatz` | Text, z. B. "März 2027" |
+| `plaetzeProMonat`, `lieferzeitWerktage`, `radiusKm`, `preisPaket` | Zahlen ohne Anführungszeichen |
+| `wertpositionen` | Zeilen der Wert-Karte; `art`: `regulaer` (durchgestrichen), `gegenwert` (mit *), `inklusive`. Gesamtwert und Vorteil werden berechnet. |
+| `telefon`, `email` | Kontakt auf der Seite |
+| `zeigeZitatSparkasse` | `true` zeigt `zitatSparkasse` (Text, Name, Funktion) |
+| `googleProfilUrl` | Link zum Google-Unternehmensprofil; leer = Platzhalter sichtbar |
+| `googleBewertungen` | Liste aus `{ "text": "...", "name": "...", "sterne": 5 }`, exakt wie bei Google |
+| `logos` | Logos der Vertrauensleiste (Dateien unter `public/images/logos/`) |
+| `bildpaare` | Alt-Texte der vier Vorher-Nachher-Paare (Paar 1 im Einstieg) |
+| `video` | `vorhanden: true`, sobald die Dateien liegen (Pfade unter `public/media/kennenlernen/`: MP4 H.264, optional WebM, Posterbild, VTT-Untertitel) |
+
+**Bilder tauschen:** Originale unter `public/images/kennenlernen/` mit
+gleichem Namen ersetzen (`vorher-1.jpg` bis `vorher-4.jpg`, `nachher-1.jpg`
+bis `nachher-4.jpg` im Format 3:2, `portrait-fabian.jpg` in 4:5), dann
+`python scripts/kennenlernen-bilder.py` ausführen. Nur echte Bildpaare
+desselben Raums verwenden.
+
+**QR-Codes:** `print-assets/qr/kennenlernen-welle-01.svg` bis `-05.svg`
+(Fehlerkorrektur M, Ruhezone 4 Module, nicht deployt). Weitere Wellen:
+`python scripts/qr-codes.py 6 12` (benötigt `pip install segno`).
+
+**Benachrichtigung:** Netlify > Projekt > Project configuration >
+Notifications > Emails and webhooks > Form submission notifications > Add
+notification > Email notification, Formular `kennenlernpaket`, Empfänger
+info@quadratblick.de.

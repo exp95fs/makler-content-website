@@ -4,6 +4,8 @@
  * JSON-LD lesen von hier.
  *
  * `index: false` hält eine Seite aus der Sitemap und setzt noindex.
+ * `robots` ersetzt bei nicht indexierbaren Seiten den Standard
+ * "noindex, follow".
  */
 export const SEITEN = {
   start: {
@@ -20,6 +22,16 @@ export const SEITEN = {
     title: 'Neues Objekt anfragen | Quadratblick',
     description: 'Für bestehende Kunden: Objektklasse, Ergänzungen und Wunschtermin für ein neues Objekt in einem Durchgang anfragen.',
     index: false,
+  },
+  // Kampagnenseite der Postkarten-Aktion (QR-Code). Nicht in Navigation und
+  // Sitemap, noindex, nofollow.
+  kennenlernen: {
+    pfad: '/kennenlernen/',
+    name: 'Kennenlernpaket für Maklerbüros',
+    title: 'Kennenlernpaket für Maklerbüros | Quadratblick',
+    description: 'Das Kennenlernpaket von Quadratblick für Maklerbüros in Bühl, Baden-Baden, Achern und Umgebung.',
+    index: false,
+    robots: 'noindex, nofollow',
   },
   nichtGefunden: {
     pfad: '/404.html',

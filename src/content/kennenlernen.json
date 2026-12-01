@@ -1,0 +1,43 @@
+{
+  "naechsterFreierPlatz": "Februar 2027",
+  "plaetzeProMonat": 2,
+  "lieferzeitWerktage": 3,
+  "radiusKm": 30,
+  "preisPaket": 249,
+  "wertpositionen": [
+    { "leistung": "Immobilien-Shooting für ein Objekt Ihrer Wahl", "wert": 350, "art": "regulaer" },
+    { "leistung": "2 bis 3 Team- bzw. Porträtaufnahmen", "wert": 150, "art": "gegenwert" },
+    { "leistung": "3 bis 4 Aufnahmen Ihres Büros", "wert": 100, "art": "gegenwert" },
+    { "leistung": "Persönliches Kennenlerngespräch vor Ort", "wert": null, "art": "inklusive" }
+  ],
+  "telefon": "+49 159 04692843",
+  "email": "info@quadratblick.de",
+  "zeigeZitatSparkasse": false,
+  "zitatSparkasse": {
+    "text": "[Zitat, Name und Funktion folgen nach Freigabe]",
+    "name": "",
+    "funktion": ""
+  },
+  "logos": [
+    { "src": "/images/logos/kunde-01.png", "alt": "Sparkasse Bühl ImmobilienCenter" },
+    { "src": "/images/logos/kunde-02.png", "alt": "Bemmann Immobilien" },
+    { "src": "/images/logos/kunde-04.png", "alt": "Arkade-Immobilien Baden-Baden" },
+    { "src": "/images/logos/kunde-03.png", "alt": "Kasper & Neininger Manufaktur-Haus" }
+  ],
+  "bildpaare": [
+    { "vorher": "vorher-1", "nachher": "nachher-1", "altVorher": "Platzhalter für das Vorher-Bild 1", "altNachher": "Platzhalter für das Nachher-Bild 1" },
+    { "vorher": "vorher-2", "nachher": "nachher-2", "altVorher": "Platzhalter für das Vorher-Bild 2", "altNachher": "Platzhalter für das Nachher-Bild 2" },
+    { "vorher": "vorher-3", "nachher": "nachher-3", "altVorher": "Platzhalter für das Vorher-Bild 3", "altNachher": "Platzhalter für das Nachher-Bild 3" },
+    { "vorher": "vorher-4", "nachher": "nachher-4", "altVorher": "Platzhalter für das Vorher-Bild 4", "altNachher": "Platzhalter für das Nachher-Bild 4" }
+  ],
+  "portraitAlt": "Platzhalter für das Porträt von Fabian",
+  "googleProfilUrl": "",
+  "googleBewertungen": [],
+  "video": {
+    "vorhanden": false,
+    "mp4": "/media/kennenlernen/interview.mp4",
+    "webm": "/media/kennenlernen/interview.webm",
+    "poster": "/media/kennenlernen/interview-poster.jpg",
+    "untertitel": "/media/kennenlernen/interview.de.vtt"
+  }
+}

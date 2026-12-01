@@ -24,7 +24,8 @@
        React-Formularen übereinstimmen (Booking.jsx, Kontakt.jsx), sonst
        verwirft Netlify die abweichenden Felder.
        terminanfrage: Seite /objekt-anfragen (bestehende Kunden),
-       kontakt: Anfrageformular der Startseite. -->
+       kontakt: Anfrageformular der Startseite,
+       kennenlernpaket: Kampagnenseite /kennenlernen. -->
   <form name="terminanfrage" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
     <input type="hidden" name="form-name" value="terminanfrage" />
     <input type="text" name="bot-field" />
@@ -60,6 +61,18 @@
     <input type="text" name="rueckruf" />
     <input type="text" name="erreichbarkeit" />
     <textarea name="nachricht"></textarea>
+  </form>
+
+  <form name="kennenlernpaket" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="kennenlernpaket" />
+    <input type="text" name="bot-field" />
+    <input type="hidden" name="welle" />
+    <input type="text" name="name" />
+    <input type="text" name="buero" />
+    <input type="tel" name="telefon" />
+    <input type="email" name="email" />
+    <input type="text" name="wunschmonat" />
+    <textarea name="objekt"></textarea>
   </form>
 
   <div id="root"></div>
