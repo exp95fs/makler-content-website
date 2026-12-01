@@ -10,8 +10,8 @@ import daten from '../../content/bewertungen.json';
  * Bewusst KEIN AggregateRating- oder Review-Markup in den strukturierten
  * Daten: selbst eingebundene Bewertungen sind dafür nicht vorgesehen.
  *
- * Genutzt von der Startseite (BewertungenSektion) und von /kennenlernen/
- * (BewertungsZeile, BewertungsKarten, GoogleProfilLink).
+ * Genutzt von der Kundensektion der Startseite (LogoBand.jsx: Zeile,
+ * Karten, Link) und von /kennenlernen/ (BewertungsKurz, BewertungsKarten).
  */
 
 export const bewertungen = daten;
@@ -111,27 +111,5 @@ export function BewertungsKarten({ anzahl = daten.liste.length, className = '' }
         </li>
       ))}
     </ul>
-  );
-}
-
-/**
- * Eigener, ruhiger Block auf der Startseite, direkt nach den
- * Beispiel-Inseraten: erst die Arbeit, dann die Stimmen der Kunden dazu.
- */
-export function BewertungenSektion() {
-  return (
-    <section className="v2-sec tight bg-linen qb-bew" id="bewertungen" aria-labelledby="bewertungen-titel">
-      <div className="v2-wrap">
-        <div className="v2-sec-head center">
-          <p className="v2-eyebrow" data-reveal>Bewertungen</p>
-          <h2 id="bewertungen-titel" className="v2-h-display v2-h-lg" data-reveal>Das sagen Kunden</h2>
-          <BewertungsZeile className="center" />
-        </div>
-        <BewertungsKarten />
-        <p className="qb-bew-alle">
-          <GoogleProfilLink>Alle Bewertungen bei Google ansehen</GoogleProfilLink>
-        </p>
-      </div>
-    </section>
   );
 }
