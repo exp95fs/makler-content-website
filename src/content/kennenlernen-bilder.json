@@ -70,40 +70,5 @@
   "fallback": 1440,
   "width": 2400,
   "height": 1600
- },
- "vorher-4": {
-  "basis": "/images/opt/kennenlernen-vorher-4",
-  "breiten": [
-   640,
-   960,
-   1440,
-   1920
-  ],
-  "fallback": 1440,
-  "width": 2400,
-  "height": 1600
- },
- "nachher-4": {
-  "basis": "/images/opt/kennenlernen-nachher-4",
-  "breiten": [
-   640,
-   960,
-   1440,
-   1920
-  ],
-  "fallback": 1440,
-  "width": 2400,
-  "height": 1600
- },
- "portrait-fabian": {
-  "basis": "/images/opt/kennenlernen-portrait-fabian",
-  "breiten": [
-   480,
-   800,
-   1200
-  ],
-  "fallback": 800,
-  "width": 1200,
-  "height": 1500
  }
 }

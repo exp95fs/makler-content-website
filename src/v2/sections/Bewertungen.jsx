@@ -64,10 +64,37 @@ const datum = (iso) => {
   return Number.isNaN(d.getTime()) ? iso : d.toLocaleDateString('de-DE', { month: 'long', year: 'numeric' });
 };
 
-/** Bewertungskarten in der Reihenfolge der Datei. */
-export function BewertungsKarten({ anzahl = daten.liste.length }) {
+/**
+ * Kurze Google-Zeile: "5,0", Sterne, "5 Bewertungen bei Google", als Ganzes
+ * auf `profilLink` verlinkt (/kennenlernen/).
+ */
+export function BewertungsKurz({ className = '' }) {
+  const inhalt = (
+    <>
+      <b className="wert">{zahl(daten.gesamt)}</b>
+      <span className="qb-sr"> von 5 Sternen,</span>
+      <Sterne wert={daten.gesamt} />
+      <span>{daten.anzahl} {daten.anzahl === 1 ? 'Bewertung' : 'Bewertungen'} bei Google</span>
+    </>
+  );
   return (
-    <ul className="qb-bew-karten">
+    <p className={`qb-bew-kurz ${className}`.trim()}>
+      {daten.profilLink
+        ? <a href={daten.profilLink} target="_blank" rel="noopener noreferrer">{inhalt}</a>
+        : <>{inhalt} <span className="qb-platzhalter">[Link zum Google-Unternehmensprofil]</span></>}
+    </p>
+  );
+}
+
+/**
+ * Bewertungskarten in der Reihenfolge der Datei. `reihe`: kompakte,
+ * waagerecht wischbare Reihe (fokussierbar, damit sie auch per Tastatur
+ * scrollt).
+ */
+export function BewertungsKarten({ anzahl = daten.liste.length, reihe = false }) {
+  const reiheProps = reihe ? { tabIndex: 0, 'aria-label': 'Kundenbewertungen, seitlich wischen für weitere' } : {};
+  return (
+    <ul className={`qb-bew-karten ${reihe ? 'ist-reihe' : ''}`.trim()} {...reiheProps}>
       {daten.liste.slice(0, anzahl).map((b) => (
         <li key={b.name}>
           <figure>

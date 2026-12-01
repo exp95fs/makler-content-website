@@ -140,7 +140,7 @@ enthalten nie personenbezogene Daten oder Freitext. Ist das Gerät über
 |---|---|---|
 | `anfrage_gesendet` | Anfrageformular der Startseite, erst nach erfolgreicher Übertragung | `anliegen` (einzeln, regelmaessig, sonstiges), `objektklasse` (wohnung, einfamilienhaus, mehrfamilienhaus, besonders, unklar, keine), `ergaenzungen` (z. B. `drohne,kurzvideo` oder `keine`), `rueckruf` (ja, nein) |
 | `bestandskunde_anfrage_gesendet` | Konfigurator auf `/objekt-anfragen/`, erst nach erfolgreicher Übertragung | `objektklasse` (wohnung, einfamilienhaus, mehrfamilienhaus), `ergaenzungen` (z. B. `drohne,kurzvideo` oder `keine`) |
-| `cta_klick` | Klick auf einen Anfrage-Button mit `data-cta` | `ort` (hero, navigation, preise, ablauf, zusammenarbeit; auf `/kennenlernen/`: einstieg, leiste), dort zusätzlich `welle` |
+| `cta_klick` | Klick auf einen Anfrage-Button mit `data-cta` | `ort` (hero, navigation, preise, ablauf, zusammenarbeit; auf `/kennenlernen/`: einstieg, angebot, leiste), dort zusätzlich `welle` |
 | `preiskachel_anfrage` | Klick auf „Für dieses Objekt anfragen“ in einer Preiskachel | `klasse` (wohnung, einfamilienhaus, mehrfamilienhaus) |
 | `beispiel_geoeffnet` | Galerie eines Beispiel-Inserats geöffnet | `slug`, `quelle` (karte, preiskachel, deeplink) |
 | `telefon_klick` | Klick auf einen `tel:`-Link | auf `/kennenlernen/`: `welle` |
@@ -154,8 +154,15 @@ enthalten nie personenbezogene Daten oder Freitext. Ist das Gerät über
 
 Landingpage der Postkarten-Aktion (QR-Code auf der Karte). Nicht in
 Navigation und Sitemap, `noindex, nofollow`. Einzige Handlung: das
-Kennenlernpaket anfragen (Netlify-Formular `kennenlernpaket`, mit
-verstecktem Feld `welle` aus `?welle=XX`).
+Kennenlernpaket anfragen (Netlify-Formular `kennenlernpaket` mit Name,
+Maklerbüro, Telefon, Wunschmonat, Objekt oder Nachricht und verstecktem Feld
+`welle` aus `?welle=XX`, ohne E-Mail).
+
+Aufbau seit Version 3 (01.12.2026), genau drei Abschnitte: Einstieg mit
+Vorher-Nachher-Bühne (drei Bildpaare zum Umschalten), Vertrauen (Video,
+Logos, Google, Bewertungen) und Angebot mit Gegenüberstellung und Formular.
+Ziel mobil (375 × 812): höchstens etwa 5 Bildschirmhöhen, Angebot nach
+spätestens etwa 3. Neue Inhalte daran messen.
 
 **Werte ändern:** alles Veränderliche steht in
 `src/content/kennenlernen.json`. Auf GitHub die Datei öffnen, auf den Stift
@@ -165,20 +172,19 @@ sofort live.
 | Feld | Bedeutung |
 |---|---|
 | `naechsterFreierPlatz` | Text, z. B. "März 2027" |
-| `plaetzeProMonat`, `lieferzeitWerktage`, `radiusKm`, `preisPaket` | Zahlen ohne Anführungszeichen |
-| `wertpositionen` | Zeilen der Wert-Karte; `art`: `regulaer` (durchgestrichen), `gegenwert` (mit *), `inklusive`. Gesamtwert und Vorteil werden berechnet. |
-| `telefon`, `email` | Kontakt auf der Seite |
-| `zeigeZitatSparkasse` | `true` zeigt `zitatSparkasse` (Text, Name, Funktion) |
-| `logos` | Logos der Vertrauensleiste (Dateien unter `public/images/logos/`) |
-| `bildpaare` | Alt-Texte der vier Vorher-Nachher-Paare (Paar 1 im Einstieg) |
+| `plaetzeProMonat`, `radiusKm`, `preisPaket` | Zahlen ohne Anführungszeichen |
+| `wertpositionen` | Zeilen der Karte „Einzeln gebucht“ und Häkchen der Paketkarte; `art`: `regulaer` („ab …“ durchgestrichen), `gegenwert` (mit *), `inklusive`. Gesamtwert und Ersparnis werden berechnet. |
+| `telefon` | Telefonnummer im Kopf |
+| `logos` | Logos im Vertrauensblock (Dateien unter `public/images/logos/`) |
+| `bildpaare` | Die drei Paare der Bühne: `label` (Umschalter), Dateinamen, Alt-Texte |
 | `video` | `vorhanden: true`, sobald die Dateien liegen (Pfade unter `public/media/kennenlernen/`: MP4 H.264, optional WebM, Posterbild, VTT-Untertitel) |
 
 Google-Gesamtwert, Bewertungen und Profil-Link kommen aus
 `src/content/bewertungen.json` (wie auf der Startseite, siehe unten).
 
 **Bilder tauschen:** Originale unter `public/images/kennenlernen/` mit
-gleichem Namen ersetzen (`vorher-1.jpg` bis `vorher-4.jpg`, `nachher-1.jpg`
-bis `nachher-4.jpg` im Format 3:2, `portrait-fabian.jpg` in 4:5), dann
+gleichem Namen ersetzen (`vorher-1.jpg` bis `vorher-3.jpg`, `nachher-1.jpg`
+bis `nachher-3.jpg` im Format 3:2), dann
 `python scripts/kennenlernen-bilder.py` ausführen. Nur echte Bildpaare
 desselben Raums verwenden.
 

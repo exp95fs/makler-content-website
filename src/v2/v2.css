@@ -2933,161 +2933,6 @@ main section[tabindex="-1"]:focus { outline: none; }
 .qb-neu-hinweis { margin: 10px 0 22px; }
 .qb-cfg-sent .tipp { margin: -8px 0 22px; font-size: 14px; color: var(--linen); }
 
-/* ===================================================================
-   Kampagnenseite /kennenlernen. Mobile first, nur bestehende Tokens.
-   =================================================================== */
-
-/* Kopf und Fuß: nur Logo, Telefon und Rechtliches */
-.qb-kl-kopf {
-  position: absolute; top: 0; left: 0; right: 0; z-index: 20;
-  display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  padding: 18px var(--pad);
-}
-.qb-kl-kopf img { height: 26px; width: auto; display: block; }
-.qb-kl-tel {
-  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px;
-  font-weight: 600; font-size: 14.5px; color: var(--linen); text-decoration: none;
-}
-.qb-kl-tel:hover { color: var(--terra-soft); }
-.qb-kl-tel:focus-visible, .qb-kl-fuss a:focus-visible, .qb-kl-kontakt a:focus-visible { outline: 2px solid var(--terra-soft); outline-offset: 3px; border-radius: 2px; }
-.qb-kl-fuss {
-  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px;
-  padding: 28px var(--pad); background: var(--ink); color: rgba(243, 238, 229, 0.72); font-size: 13px;
-}
-.qb-kl-fuss nav { display: flex; gap: 20px; }
-.qb-kl-fuss a { color: var(--linen); font-size: 14px; }
-.qb-kl-fuss p { margin: 0; }
-
-/* Allgemein */
-.qb-kl h2.v2-h-display { margin: 0; }
-.qb-kl-schmal { max-width: 900px; }
-.qb-kl-platzhalter { margin: 14px 0 0; font-size: 13.5px; font-style: italic; color: var(--text-soft); }
-.qb-kl-platzhalter.on-dark { color: rgba(243, 238, 229, 0.78); }
-
-/* 1. Einstieg */
-.qb-kl-einstieg { padding-top: clamp(104px, 13vw, 150px); }
-.qb-kl-einstieg h1 { margin: 18px 0 0; color: var(--linen); max-width: 18ch; }
-.qb-kl-einstieg .v2-lead { margin-top: 18px; max-width: 60ch; color: rgba(243, 238, 229, 0.84); }
-.qb-kl-einstieg-bild { margin: clamp(26px, 4vw, 44px) 0 26px; max-width: 1040px; }
-.qb-kl-zeile { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: rgba(243, 238, 229, 0.84); }
-
-/* Vorher-Nachher-Slider */
-.qb-vn {
-  position: relative; aspect-ratio: 3 / 2; overflow: hidden;
-  border-radius: 8px; background: var(--ink-2);
-}
-.qb-vn-bild { position: absolute; inset: 0; }
-.qb-vn-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
-.qb-vn-vorher { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
-.qb-vn-linie {
-  position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px;
-  background: var(--linen); pointer-events: none;
-}
-.qb-vn-linie .griff {
-  position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%);
-  border-radius: 50%; background: var(--linen); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
-}
-.qb-vn-linie .griff::before, .qb-vn-linie .griff::after {
-  content: ''; position: absolute; top: 50%; width: 0; height: 0; margin-top: -6px;
-  border-top: 6px solid transparent; border-bottom: 6px solid transparent;
-}
-.qb-vn-linie .griff::before { left: 11px; border-right: 7px solid var(--ink); }
-.qb-vn-linie .griff::after { right: 11px; border-left: 7px solid var(--ink); }
-.qb-vn-label {
-  position: absolute; top: 12px; padding: 5px 11px; border-radius: 999px; pointer-events: none;
-  font-size: 11px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
-  color: var(--linen); background: rgba(23, 20, 17, 0.7);
-}
-.qb-vn-label.links { left: 12px; }
-.qb-vn-label.rechts { right: 12px; }
-.qb-vn input[type="range"] {
-  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
-  opacity: 0; cursor: ew-resize; touch-action: pan-y; -webkit-appearance: none; appearance: none;
-}
-.qb-vn:has(input:focus-visible) { outline: 3px solid var(--terra-soft); outline-offset: 3px; }
-
-/* 2. Video */
-.qb-kl-vorstellung .v2-lead { margin-top: 16px; }
-.qb-kl-video { margin-top: 28px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--ink); }
-.qb-kl-video video { width: 100%; height: 100%; display: block; background: var(--ink); }
-.qb-kl-video.platzhalter { display: grid; place-items: center; padding: 20px; text-align: center; border: 1px dashed var(--taupe); }
-.qb-kl-video.platzhalter p { margin: 0; font-size: 14.5px; color: var(--linen); }
-
-/* 3. Vertrauensleiste */
-.qb-kl-vertrauen { text-align: center; }
-.qb-kl-vertrauen-zeile { margin: 0; font-weight: 600; font-size: 15px; color: var(--text); }
-.qb-kl-logos {
-  list-style: none; margin: 20px auto 0; padding: 0;
-  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 22px;
-}
-.qb-kl-logos img {
-  height: clamp(60px, 7vw, 76px); width: auto; display: block;
-  filter: grayscale(1); opacity: 0.8; transition: filter 0.35s var(--ease-soft), opacity 0.35s var(--ease-soft);
-}
-.qb-kl-logos li:hover img { filter: none; opacity: 1; }
-.qb-kl-google { margin: 16px 0 0; justify-content: center; }
-.qb-kl-alle a { color: var(--text); }
-
-/* 4. Drei Vorteile */
-.qb-kl-karten {
-  list-style: none; margin: clamp(28px, 4vw, 44px) 0 0; padding: 0;
-  display: grid; gap: clamp(12px, 1.6vw, 20px);
-}
-.qb-kl-karten li {
-  background: #EBE3D5; border: 1px solid var(--taupe); border-radius: 10px;
-  padding: clamp(20px, 2.4vw, 28px);
-}
-.qb-kl-karten h3 { margin: 0 0 10px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.1rem, 1.6vw, 1.25rem); letter-spacing: -0.015em; color: var(--text); }
-.qb-kl-karten p { margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--text-soft); }
-@media (min-width: 860px) { .qb-kl-karten { grid-template-columns: repeat(3, 1fr); } }
-
-/* 5. Vorher-Nachher */
-.qb-kl-vergleiche h2 { color: var(--linen); }
-.qb-kl-paare { display: grid; gap: 28px; margin-top: clamp(24px, 3.4vw, 40px); }
-.qb-kl-paare figure { margin: 0; }
-.qb-kl-paare figcaption { margin: 10px 0 0; font-size: 14px; color: rgba(243, 238, 229, 0.86); }
-@media (min-width: 900px) { .qb-kl-paare { grid-template-columns: repeat(3, 1fr); gap: 20px; } }
-.qb-kl-hinweis { margin: 24px 0 0; font-size: 13px; line-height: 1.6; color: rgba(243, 238, 229, 0.74); }
-
-/* 6. So arbeite ich und Vergleich */
-.qb-kl-schritte {
-  list-style: none; counter-reset: schritt; margin: clamp(28px, 4vw, 44px) 0 0; padding: 0;
-  display: grid; gap: 4px clamp(20px, 3vw, 40px);
-}
-.qb-kl-schritte li { counter-increment: schritt; padding: 18px 0; border-top: 1px solid var(--line); }
-.qb-kl-schritte li::before {
-  content: counter(schritt, decimal-leading-zero); display: block; margin-bottom: 8px;
-  font-family: var(--font-display); font-size: 12px; letter-spacing: 0.16em; color: var(--terra-deep);
-}
-.qb-kl-schritte h3 { margin: 0 0 8px; font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; color: var(--text); }
-.qb-kl-schritte p { margin: 0; font-size: 14.5px; line-height: 1.7; color: var(--text-soft); }
-@media (min-width: 860px) { .qb-kl-schritte { grid-template-columns: repeat(3, 1fr); } }
-.qb-kl-vergleich-titel { margin: clamp(40px, 5vw, 64px) 0 16px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 2.1vw, 1.6rem); letter-spacing: -0.02em; color: var(--text); }
-.qb-kl-tabelle { display: none; width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.55; }
-.qb-kl-tabelle th, .qb-kl-tabelle td { padding: 14px 14px; text-align: left; vertical-align: top; border-bottom: 1px solid var(--line); }
-.qb-kl-tabelle thead th { font-family: var(--font-display); font-weight: 600; font-size: 1rem; color: var(--text); }
-.qb-kl-tabelle tbody th { width: 22%; font-weight: 700; color: var(--text); }
-.qb-kl-tabelle td { color: var(--text-soft); }
-.qb-kl-tabelle td:last-child, .qb-kl-tabelle thead th:last-child { background: rgba(188, 107, 73, 0.08); color: var(--text); }
-.qb-kl-vergleich-karten { display: grid; gap: 14px; }
-.qb-kl-vergleich-karten .karte { background: var(--linen); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
-.qb-kl-vergleich-karten .karte.qb { border-color: var(--terra-soft); }
-.qb-kl-vergleich-karten h4 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; color: var(--text); }
-.qb-kl-vergleich-karten dl { margin: 0; }
-.qb-kl-vergleich-karten dl div { padding: 10px 0; border-top: 1px solid var(--line); }
-.qb-kl-vergleich-karten dt { font-size: 11px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-soft); }
-.qb-kl-vergleich-karten dd { margin: 4px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--text); }
-@media (min-width: 760px) {
-  .qb-kl-tabelle { display: table; }
-  .qb-kl-vergleich-karten { display: none; }
-}
-
-/* 7. Stimmen */
-.qb-kl-zitat { margin: 24px 0 0; padding: 0 0 0 20px; border-left: 3px solid var(--terra-soft); }
-.qb-kl-zitat p { margin: 0; font-family: var(--font-display); font-size: 1.2rem; line-height: 1.5; color: var(--text); }
-.qb-kl-zitat footer { margin-top: 10px; font-size: 14px; color: var(--text-soft); }
-.qb-kl-alle { margin: 18px 0 0; font-size: 14.5px; }
-
 /* ------------------------------------------------------------------ *
  * Google-Bewertungen (Startseite und /kennenlernen/), Daten aus
  * src/content/bewertungen.json, ohne Google-Einbindung
@@ -3141,44 +2986,211 @@ main section[tabindex="-1"]:focus { outline: none; }
 .qb-intern-knoepfe .v2-btn[disabled] { opacity: 0.45; pointer-events: none; }
 .qb-intern-hinweis { margin: 22px 0 0; font-size: 14px; line-height: 1.65; color: var(--text-soft); }
 
-/* 8. Angebot und Formular */
-.qb-kl-angebot h2 { color: var(--linen); }
-.qb-kl-angebot .v2-lead { margin-top: 18px; color: rgba(243, 238, 229, 0.84); }
-.qb-kl-angebot-raster { display: grid; gap: clamp(32px, 5vw, 64px); align-items: start; }
-@media (min-width: 980px) { .qb-kl-angebot-raster { grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); } }
-.qb-kl-wert {
-  margin-top: 26px; padding: clamp(18px, 2.4vw, 26px); border-radius: 10px;
-  border: 1px solid var(--line-dark-2); background: rgba(243, 238, 229, 0.06);
+/* ===================================================================
+   Kampagnenseite /kennenlernen (Briefing Version 3): genau drei
+   Abschnitte, Einstieg, Vertrauen, Angebot. Mobile first.
+   =================================================================== */
+
+/* Kopf und Fuß: nur Logo, Telefon und Rechtliches */
+.qb-kl-kopf {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 12px var(--pad);
 }
-.qb-kl-wert table { width: 100%; border-collapse: collapse; font-size: 14.5px; line-height: 1.45; }
-.qb-kl-wert th, .qb-kl-wert td { padding: 11px 0; border-bottom: 1px solid var(--line-dark); vertical-align: baseline; }
-.qb-kl-wert th { text-align: left; font-weight: 400; color: rgba(243, 238, 229, 0.88); padding-right: 14px; }
-.qb-kl-wert td { text-align: right; white-space: nowrap; color: var(--linen); }
-.qb-kl-wert s { color: rgba(243, 238, 229, 0.76); }
-.qb-kl-wert .summe th, .qb-kl-wert .summe td { font-weight: 700; color: var(--linen); }
-.qb-kl-wert .preis th { font-weight: 700; color: var(--linen); }
-.qb-kl-wert .preis td { font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 2.6vw, 1.9rem); color: #EDB99B; }
-.qb-kl-wert .vorteil th, .qb-kl-wert .vorteil td { border-bottom: 0; color: #EDB99B; font-weight: 600; }
-.qb-kl-wert .fuss { margin: 12px 0 0; font-size: 12.5px; line-height: 1.55; color: rgba(243, 238, 229, 0.76); }
-.qb-kl-bedingungen { margin: 24px 0 0; padding-left: 20px; font-size: 14.5px; line-height: 1.75; color: rgba(243, 238, 229, 0.9); }
-.qb-kl-kapazitaet { margin: 18px 0 0; font-size: 14.5px; line-height: 1.7; color: rgba(243, 238, 229, 0.9); }
-.qb-kl-form { scroll-margin-top: 20px; }
-.qb-kl-form h3 { margin: 0 0 14px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.3rem, 2vw, 1.5rem); letter-spacing: -0.02em; color: var(--text); }
-.qb-kl-rueckruf { margin: 12px 0 0; text-align: center; font-size: 13.5px; color: var(--text); }
+.qb-kl-kopf img { height: 24px; width: auto; display: block; }
+.qb-kl-tel {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px;
+  font-weight: 600; font-size: 14.5px; color: var(--linen); text-decoration: none;
+}
+.qb-kl-tel:hover { color: var(--terra-soft); }
+.qb-kl-tel:focus-visible, .qb-kl-fuss a:focus-visible { outline: 2px solid var(--terra-soft); outline-offset: 3px; border-radius: 2px; }
+.qb-kl-fuss {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px;
+  padding: 22px var(--pad); background: var(--ink); color: rgba(243, 238, 229, 0.72); font-size: 13px;
+  border-top: 1px solid var(--line-dark);
+}
+.qb-kl-fuss nav { display: flex; gap: 20px; }
+.qb-kl-fuss a { color: var(--linen); font-size: 14px; }
+.qb-kl-fuss p { margin: 0; }
+
+.qb-kl h1, .qb-kl h2, .qb-kl h3 { margin: 0; }
+.qb-kl-platzhalter { font-size: 12px; font-style: italic; color: var(--text-soft); }
+
+/* 1. Einstieg ------------------------------------------------------- */
+.qb-kl-einstieg { background: var(--ink); color: var(--linen); padding: 72px 0 30px; }
+.qb-kl-einstieg-raster {
+  display: grid; gap: 20px;
+  grid-template-areas: "text" "buehne" "cta";
+}
+.qb-kl-einstieg .text { grid-area: text; }
+.qb-kl-einstieg .buehne { grid-area: buehne; }
+.qb-kl-einstieg .cta { grid-area: cta; }
+.qb-kl-einstieg .v2-eyebrow { font-size: 10.5px; letter-spacing: 0.16em; line-height: 1.5; }
+.qb-kl-einstieg h1 {
+  margin-top: 10px; color: var(--linen);
+  font-size: clamp(1.95rem, 3.5vw, 3.2rem); line-height: 1.04; letter-spacing: -0.03em;
+}
+.qb-kl-einstieg .einleitung { margin: 12px 0 0; max-width: 56ch; font-size: 15px; line-height: 1.6; color: rgba(243, 238, 229, 0.84); }
+.qb-kl-nutzen { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 7px; }
+.qb-kl-nutzen li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.4; font-weight: 600; color: var(--linen); }
+.qb-kl-nutzen svg { flex: none; margin-top: 1px; color: var(--terra-soft); }
+.qb-kl-einstieg .cta .v2-btn { width: 100%; justify-content: center; }
+.qb-kl-zeile { margin: 10px 0 0; text-align: center; font-size: 13.5px; line-height: 1.5; color: rgba(243, 238, 229, 0.86); }
+.qb-kl-hinweis { margin: 8px 0 0; font-size: 12px; line-height: 1.5; color: rgba(243, 238, 229, 0.72); }
+.qb-kl-einstieg .qb-kl-platzhalter { color: rgba(243, 238, 229, 0.62); }
+@media (min-width: 900px) {
+  .qb-kl-einstieg { padding: 92px 0 48px; }
+  .qb-kl-einstieg-raster {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    grid-template-rows: auto 1fr;
+    grid-template-areas: "text buehne" "cta buehne";
+    column-gap: clamp(32px, 4vw, 64px); row-gap: 22px; align-items: start;
+  }
+  .qb-kl-einstieg .cta .v2-btn { width: auto; }
+  .qb-kl-zeile { text-align: left; }
+}
+
+/* Vorher-Nachher-Bühne */
+.qb-vn-buehne { display: grid; gap: 10px; }
+.qb-vn-umschalter { display: flex; gap: 5px; overflow-x: auto; scrollbar-width: none; }
+.qb-vn-umschalter button {
+  flex: 1 1 auto; min-height: 40px; padding: 0 7px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--line-dark-2); background: transparent; color: rgba(243, 238, 229, 0.88);
+  font-family: var(--font-body); font-weight: 600; font-size: 12px; white-space: nowrap;
+  transition: background 0.25s var(--ease-soft), color 0.25s var(--ease-soft), border-color 0.25s var(--ease-soft);
+}
+.qb-vn-umschalter button:hover { border-color: var(--linen); }
+.qb-vn-umschalter button[aria-pressed="true"] { background: var(--linen); border-color: var(--linen); color: var(--ink); }
+.qb-vn-umschalter button:focus-visible { outline: 2px solid var(--terra-soft); outline-offset: 2px; }
+.qb-vn {
+  position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: 8px; background: var(--ink-2);
+  cursor: ew-resize; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+}
+.qb-vn-bild { position: absolute; inset: 0; }
+.qb-vn-bild img { width: 100%; height: 100%; object-fit: cover; display: block; pointer-events: none; }
+.qb-vn-vorher { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.qb-vn-linie {
+  position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px;
+  background: var(--linen); pointer-events: none;
+}
+.qb-vn-linie .griff {
+  position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%);
+  border-radius: 50%; background: var(--linen); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.qb-vn-linie .griff::before, .qb-vn-linie .griff::after {
+  content: ''; position: absolute; top: 50%; width: 0; height: 0; margin-top: -6px;
+  border-top: 6px solid transparent; border-bottom: 6px solid transparent;
+}
+.qb-vn-linie .griff::before { left: 11px; border-right: 7px solid var(--ink); }
+.qb-vn-linie .griff::after { right: 11px; border-left: 7px solid var(--ink); }
+.qb-vn-label {
+  position: absolute; top: 10px; padding: 4px 10px; border-radius: 999px; pointer-events: none;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--linen); background: rgba(23, 20, 17, 0.7);
+}
+.qb-vn-label.links { left: 10px; }
+.qb-vn-label.rechts { right: 10px; }
+/* Range nur für Tastatur und Screenreader; Zeigereingaben verarbeitet die Fläche */
+.qb-vn input[type="range"] {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+  opacity: 0; pointer-events: none; -webkit-appearance: none; appearance: none;
+}
+.qb-vn:has(input:focus-visible) { outline: 3px solid var(--terra-soft); outline-offset: 3px; }
+
+/* 2. Vertrauen ------------------------------------------------------ */
+.qb-kl-vertrauen { background: var(--linen); padding: 32px 0 34px; }
+.qb-kl-vertrauen-raster { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; }
+.qb-kl-klein { font-family: var(--font-display); font-weight: 600; font-size: 1.3rem; letter-spacing: -0.02em; color: var(--text); }
+.qb-kl-vertrauen .vorstellung p { margin: 6px 0 0; font-size: 15px; line-height: 1.6; color: var(--text-soft); }
+.qb-kl-video { margin-top: 12px; aspect-ratio: 16 / 9; border-radius: 8px; overflow: hidden; background: var(--ink); }
+.qb-kl-video video { width: 100%; height: 100%; display: block; background: var(--ink); }
+.qb-kl-video.platzhalter { display: grid; place-items: center; padding: 20px; text-align: center; }
+.qb-kl-video.platzhalter p { margin: 0; font-size: 14.5px; color: var(--linen); }
+.qb-kl-vertrauen-zeile { margin: 0; font-weight: 600; font-size: 14.5px; line-height: 1.5; color: var(--text); }
+.qb-kl-logos { list-style: none; margin: 10px 0 0; padding: 0; display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.qb-kl-logos li {
+  display: grid; place-items: center; height: 72px; padding: 6px 10px;
+  background: var(--linen-2); border: 1px solid var(--line); border-radius: 8px;
+}
+.qb-kl-logos img { display: block; max-width: 100%; max-height: 58px; width: auto; height: auto; }
+.qb-bew-kurz { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 14px 0 0; font-size: 14.5px; color: var(--text); }
+.qb-bew-kurz a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; color: var(--text); }
+.qb-bew-kurz .wert { font-family: var(--font-display); font-size: 1.2rem; }
+.qb-bew-karten.ist-reihe {
+  /* relative: Bezugsrahmen für die absolut positionierten Screenreader-Texte,
+     sonst ragen sie aus der Scrollreihe und verbreitern die Seite */
+  position: relative;
+  display: flex; gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory;
+  margin: 12px calc(-1 * var(--pad)) 0; padding: 2px var(--pad) 10px; scroll-padding-inline: var(--pad);
+}
+.qb-bew-karten.ist-reihe li { flex: 0 0 min(84%, 320px); scroll-snap-align: start; }
+.qb-bew-karten.ist-reihe figure { gap: 10px; padding: 16px 18px; }
+.qb-bew-karten.ist-reihe blockquote p { font-size: 14px; line-height: 1.6; }
+.qb-bew-karten.ist-reihe .initialen { width: 34px; height: 34px; font-size: 12px; }
+.qb-bew-karten.ist-reihe:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; }
+@media (min-width: 900px) {
+  .qb-kl-vertrauen { padding: 48px 0; }
+  .qb-kl-vertrauen-raster { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(32px, 4vw, 64px); align-items: start; }
+  .qb-bew-karten.ist-reihe { margin: 12px 0 0; padding: 2px 0 10px; scroll-padding-inline: 0; }
+  .qb-bew-karten.ist-reihe li { flex-basis: 300px; }
+}
+
+/* 3. Angebot und Formular ------------------------------------------ */
+.qb-kl-angebot { background: var(--ink); color: var(--linen); padding: 36px 0 44px; }
+.qb-kl-angebot-kopf h2 { color: var(--linen); font-size: clamp(1.9rem, 3.4vw, 2.8rem); line-height: 1.05; letter-spacing: -0.03em; }
+.qb-kl-angebot-kopf p { margin: 10px 0 0; max-width: 62ch; font-size: 15px; line-height: 1.6; color: rgba(243, 238, 229, 0.84); }
+.qb-kl-gegenueber { display: grid; gap: 14px; margin-top: 22px; }
+.qb-kl-karte { border-radius: 12px; padding: 20px; }
+.qb-kl-karte h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; letter-spacing: -0.01em; }
+.qb-kl-karte ul { list-style: none; margin: 12px 0 0; padding: 0; }
+.qb-kl-karte.einzeln { border: 1px solid var(--line-dark-2); background: rgba(243, 238, 229, 0.04); color: rgba(243, 238, 229, 0.84); }
+.qb-kl-karte.einzeln h3 { color: rgba(243, 238, 229, 0.9); }
+.qb-kl-karte.einzeln li {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 12px;
+  padding: 9px 0; border-bottom: 1px solid var(--line-dark); font-size: 14px; line-height: 1.4;
+}
+.qb-kl-karte.einzeln .wert { flex: none; text-align: right; white-space: nowrap; color: rgba(243, 238, 229, 0.92); }
+.qb-kl-karte.einzeln s { text-decoration-thickness: 1.5px; }
+.qb-kl-karte.einzeln .summe { margin: 14px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; color: rgba(243, 238, 229, 0.74); }
+.qb-kl-karte.paket {
+  position: relative; background: var(--linen-2); color: var(--text);
+  border: 2px solid var(--terra); box-shadow: 0 30px 60px -30px rgba(0, 0, 0, 0.65);
+}
+.qb-kl-karte.paket ul { display: grid; gap: 8px; }
+.qb-kl-karte.paket li { display: flex; align-items: flex-start; gap: 10px; font-size: 14.5px; line-height: 1.4; }
+.qb-kl-karte.paket li svg { flex: none; margin-top: 1px; color: var(--terra-deep); }
+.qb-kl-karte .preiszeile { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 12px; margin-top: 16px; }
+.qb-kl-karte .preis {
+  margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(2.8rem, 5vw, 3.6rem);
+  line-height: 1; letter-spacing: -0.03em; color: var(--text);
+}
+.qb-kl-karte .preis .netto { margin-left: 4px; font-family: var(--font-body); font-weight: 500; font-size: 15px; letter-spacing: 0; color: var(--text-soft); }
+.qb-kl-karte .abzeichen { margin: 0; padding: 7px 12px; border-radius: 999px; background: var(--terra-deep); color: #fff; font-weight: 700; font-size: 13.5px; }
+.qb-kl-karte .kapazitaet { margin: 12px 0 0; font-size: 13.5px; line-height: 1.5; color: var(--text-soft); }
+.qb-kl-karte.paket .v2-btn { width: 100%; justify-content: center; margin-top: 14px; }
+.qb-kl-fussnote { margin: 14px 0 0; font-size: 12px; line-height: 1.5; color: rgba(243, 238, 229, 0.74); }
+.qb-kl-bedingungen { margin: 6px 0 0; font-size: 12.5px; line-height: 1.6; color: rgba(243, 238, 229, 0.82); }
+.qb-kl-angebot .qb-kl-form { margin: 24px auto 0; max-width: 640px; padding: 22px 20px; scroll-margin-top: 16px; }
+.qb-kl-form .v2-field { margin-bottom: 14px; }
+.qb-kl-form h3 { margin: 0 0 6px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.25rem, 2vw, 1.45rem); letter-spacing: -0.02em; color: var(--text); }
+.qb-kl-form .v2-form-pflicht { margin-bottom: 12px; }
+.qb-kl-form .v2-field textarea.qb-kl-wachsend { resize: none; overflow: hidden; field-sizing: content; min-height: 0; }
+@media (min-width: 900px) { .qb-vn-umschalter button { font-size: 13px; padding: 0 12px; } }
+.qb-kl-rueckruf { margin: 10px 0 0; text-align: center; font-size: 13.5px; color: var(--text); }
+.qb-kl-form .v2-form-note { margin-top: 8px; }
 .qb-kl-danke { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.5; color: var(--text); }
 .qb-kl-danke:focus { outline: none; }
+@media (min-width: 820px) {
+  .qb-kl-gegenueber { grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 20px; align-items: center; }
+  .qb-kl-karte { padding: 24px 26px; }
+  .qb-kl-karte.paket { transform: translateY(-6px); }
+}
+@media (min-width: 900px) {
+  .qb-kl-angebot { padding: 56px 0 64px; }
+  .qb-kl-angebot .qb-kl-form { padding: 30px 32px; }
+}
 
-/* 10. Abschluss */
-.qb-kl-abschluss h2 { color: var(--linen); }
-.qb-kl-abschluss .v2-lead { margin-top: 16px; }
-.qb-kl-abschluss-raster { display: grid; gap: 28px; align-items: center; }
-.qb-kl-abschluss .bild { max-width: 260px; }
-.qb-kl-abschluss .bild img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 8px; }
-.qb-kl-kontakt { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; margin: 22px 0 0; }
-.qb-kl-kontakt a { font-family: var(--font-display); font-weight: 600; font-size: 1.15rem; color: var(--linen); }
-@media (min-width: 760px) { .qb-kl-abschluss-raster { grid-template-columns: 260px minmax(0, 1fr); gap: clamp(32px, 5vw, 64px); } }
-
-/* Fixierte CTA-Leiste (nur Mobil), weicht dem Formular */
+/* Fixierte CTA-Leiste (nur Mobil), weicht dem Angebot */
 .qb-kl-leiste { display: none; }
 @media (max-width: 760px) {
   .qb-kl-leiste {
@@ -3189,5 +3201,4 @@ main section[tabindex="-1"]:focus { outline: none; }
   }
   .qb-kl-leiste.ist-zu { transform: translateY(110%); }
   .qb-kl-leiste .v2-btn { width: 100%; justify-content: center; }
-  .qb-kl-fuss { padding-bottom: 96px; }
 }

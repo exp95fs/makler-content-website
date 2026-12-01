@@ -13,7 +13,7 @@
  *   anfrage_gesendet               anliegen, objektklasse, ergaenzungen, rueckruf (ja/nein)
  *   bestandskunde_anfrage_gesendet objektklasse, ergaenzungen
  *   cta_klick                      ort (hero, navigation, preise, ablauf, zusammenarbeit,
- *                                  einstieg, leiste); auf /kennenlernen zusätzlich welle
+ *                                  einstieg, angebot, leiste); auf /kennenlernen zusätzlich welle
  *   preiskachel_anfrage            klasse
  *   beispiel_geoeffnet             slug, quelle (karte, preiskachel, deeplink)
  *   telefon_klick                  auf /kennenlernen: welle

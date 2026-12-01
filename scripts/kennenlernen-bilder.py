@@ -4,9 +4,9 @@ Bildvarianten (AVIF, WebP, JPEG-Fallback) für die Kampagnenseite
 eigenes Manifest, damit die übrigen Bilder der Website unberührt bleiben.
 
 Originale liegen unter public/images/kennenlernen/ mit festen Namen:
-  vorher-1.jpg ... vorher-4.jpg, nachher-1.jpg ... nachher-4.jpg (3:2)
-  portrait-fabian.jpg (4:5)
-Paar 1 steht im Einstieg, die Paare 2 bis 4 im Abschnitt Vorher-Nachher.
+  vorher-1.jpg ... vorher-3.jpg, nachher-1.jpg ... nachher-3.jpg (3:2)
+Die drei Paare stehen in der Vorher-Nachher-Bühne des Einstiegs
+(Umschalter "Wenig Tageslicht", "Gerade Linien", "Außenansicht").
 Zum Austauschen die Datei mit gleichem Namen ersetzen und ausführen:
 
   python scripts/kennenlernen-bilder.py
@@ -23,8 +23,7 @@ ZIEL = 'public/images/opt'
 MANIFEST = 'src/content/kennenlernen-bilder.json'
 
 PAAR = [640, 960, 1440, 1920]
-BILDER = {f'{art}-{n}': PAAR for n in range(1, 5) for art in ('vorher', 'nachher')}
-BILDER['portrait-fabian'] = [480, 800, 1200]
+BILDER = {f'{art}-{n}': PAAR for n in range(1, 4) for art in ('vorher', 'nachher')}
 
 
 def main():

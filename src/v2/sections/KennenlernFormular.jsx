@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Arrow } from '../ui.jsx';
 import { track } from '../tracking.js';
-import { sendeFormular, emailGueltig } from '../formular.js';
+import { sendeFormular } from '../formular.js';
 
 /**
  * Anfrage des Kennenlernpakets (Netlify-Formular "kennenlernpaket").
@@ -13,6 +13,7 @@ import { sendeFormular, emailGueltig } from '../formular.js';
  * `welle` kommt aus dem URL-Parameter ?welle=XX (Kampagnenwelle der
  * Postkarte) und geht als verstecktes Feld mit. Die Wunschmonate werden
  * erst im Browser berechnet, weil sie vom heutigen Datum abhängen.
+ * Kein E-Mail-Feld: Fabian ruft zurück (Briefing Version 3).
  */
 const MONAT = ['Januar', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
 
@@ -24,7 +25,14 @@ function naechsteMonate(anzahl) {
   });
 }
 
-const LEER = { name: '', buero: '', telefon: '', email: '', wunschmonat: 'flexibel', objekt: '' };
+const LEER = { name: '', buero: '', telefon: '', wunschmonat: 'flexibel', objekt: '' };
+
+/** Einzeiliges Textfeld, das mit dem Inhalt wächst. */
+const wachsen = (el) => {
+  if (!el) return;
+  el.style.height = 'auto';
+  el.style.height = `${el.scrollHeight + 2}px`;
+};
 
 export function KennenlernFormular({ welle }) {
   const [daten, setDaten] = useState(LEER);
@@ -42,7 +50,6 @@ export function KennenlernFormular({ welle }) {
     name: daten.name.trim() ? null : 'Bitte geben Sie Ihren Namen an.',
     buero: daten.buero.trim() ? null : 'Bitte geben Sie Ihr Maklerbüro an.',
     telefon: ziffern >= 6 ? null : 'Bitte geben Sie eine Telefonnummer an, unter der ich Sie erreiche.',
-    email: !daten.email.trim() || emailGueltig(daten.email) ? null : 'Bitte prüfen Sie die E-Mail-Adresse oder lassen Sie das Feld leer.',
   };
   const offeneFehler = Object.keys(fehler).filter((k) => fehler[k]);
 
@@ -105,15 +112,17 @@ export function KennenlernFormular({ welle }) {
         <label>Nicht ausfüllen <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" /></label>
       </p>
       <p className="v2-form-pflicht">Pflichtfelder sind mit * markiert.</p>
-      <div className="v2-field">
-        <label htmlFor="kl-name">Name *</label>
-        <input type="text" autoComplete="name" required {...feldProps('name')} />
-        {fehlerText('name')}
-      </div>
-      <div className="v2-field">
-        <label htmlFor="kl-buero">Maklerbüro *</label>
-        <input type="text" autoComplete="organization" required {...feldProps('buero')} />
-        {fehlerText('buero')}
+      <div className="v2-field-reihe">
+        <div className="v2-field">
+          <label htmlFor="kl-name">Name *</label>
+          <input type="text" autoComplete="name" required {...feldProps('name')} />
+          {fehlerText('name')}
+        </div>
+        <div className="v2-field">
+          <label htmlFor="kl-buero">Maklerbüro *</label>
+          <input type="text" autoComplete="organization" required {...feldProps('buero')} />
+          {fehlerText('buero')}
+        </div>
       </div>
       <div className="v2-field-reihe">
         <div className="v2-field">
@@ -122,21 +131,17 @@ export function KennenlernFormular({ welle }) {
           {fehlerText('telefon')}
         </div>
         <div className="v2-field">
-          <label htmlFor="kl-email">E-Mail</label>
-          <input type="email" autoComplete="email" inputMode="email" {...feldProps('email')} />
-          {fehlerText('email')}
+          <label htmlFor="kl-wunschmonat">Wunschmonat</label>
+          <select {...feldProps('wunschmonat')}>
+            {monate.map((m) => <option key={m} value={m}>{m}</option>)}
+            <option value="flexibel">flexibel</option>
+          </select>
         </div>
       </div>
       <div className="v2-field">
-        <label htmlFor="kl-wunschmonat">Wunschmonat</label>
-        <select {...feldProps('wunschmonat')}>
-          {monate.map((m) => <option key={m} value={m}>{m}</option>)}
-          <option value="flexibel">flexibel</option>
-        </select>
-      </div>
-      <div className="v2-field">
-        <label htmlFor="kl-objekt">Gibt es schon ein Objekt, das Sie fotografieren lassen möchten? (z. B. Link zum Inserat)</label>
-        <textarea rows={3} {...feldProps('objekt')} />
+        <label htmlFor="kl-objekt">Objekt oder Nachricht (optional)</label>
+        <textarea rows={1} className="qb-kl-wachsend" {...feldProps('objekt')}
+                  onInput={(e) => wachsen(e.currentTarget)} />
       </div>
       <div aria-live="polite" role="status" className="v2-form-status">
         {status === 'sendet' && <p>Ihre Anfrage wird gesendet …</p>}
