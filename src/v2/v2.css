@@ -1297,10 +1297,10 @@ button.v2-link-inline {
   opacity: 0.88; transition: opacity 0.35s var(--ease-soft);
 }
 .qb-kunden li:hover img { opacity: 1; }
-.qb-kunden-note {
-  margin: clamp(26px, 3vw, 36px) auto 0; max-width: 62ch; text-align: center;
-  font-size: 14.5px; line-height: 1.7; color: var(--text-soft);
-}
+/* Bewertungen direkt unter den Logos, in derselben Sektion */
+.qb-kunden-bewertungen { margin-top: clamp(40px, 5vw, 64px); }
+.qb-kunden-bewertungen .qb-bew-zeile { margin-top: 0; }
+.qb-kunden-bewertungen .qb-bew-karten { margin-top: clamp(18px, 2.2vw, 26px); }
 
 /* ---------- Leistungsstufen ---------- */
 .qb-stufen { list-style: none; margin: clamp(40px, 5vw, 68px) 0 0; padding: 0; display: grid; gap: clamp(18px, 2.4vw, 30px); }
@@ -2741,6 +2741,8 @@ main section[tabindex="-1"]:focus { outline: none; }
 }
 @media (max-width: 1024px) { .qb-bsp-weitere ul { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .qb-bsp-weitere li { position: relative; scroll-margin-top: 84px; }
+.qb-bsp-weitere li[hidden] { display: none; }
+.qb-bsp-mehr { margin-top: clamp(22px, 2.4vw, 32px); }
 .qb-bsp-weitere .bild { display: block; aspect-ratio: 3 / 2; border-radius: 5px; overflow: clip; background: var(--ink-3); }
 .qb-bsp-weitere .bild img {
   width: 100%; height: 100%; object-fit: cover; display: block;
@@ -2932,3 +2934,284 @@ main section[tabindex="-1"]:focus { outline: none; }
 .qb-bestand .v2-lead { margin-top: 20px; max-width: 62ch; }
 .qb-neu-hinweis { margin: 10px 0 22px; }
 .qb-cfg-sent .tipp { margin: -8px 0 22px; font-size: 14px; color: var(--linen); }
+
+/* ------------------------------------------------------------------ *
+ * Google-Bewertungen (Startseite und /kennenlernen/), Daten aus
+ * src/content/bewertungen.json, ohne Google-Einbindung
+ * ------------------------------------------------------------------ */
+.qb-platzhalter { font-size: 0.92em; font-style: italic; color: var(--text-soft); }
+.qb-sterne { display: inline-flex; gap: 2px; vertical-align: -2px; }
+.qb-sterne svg { display: block; }
+.qb-sterne .voll { fill: var(--terra-deep); }
+.qb-sterne .leer { fill: none; stroke: var(--terra-deep); stroke-width: 1.5; }
+.qb-bew-zeile {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  margin: 14px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--text);
+}
+.qb-bew-zeile.center { justify-content: center; }
+.qb-bew-zeile a { color: var(--text); }
+.qb-bew-karten {
+  list-style: none; margin: clamp(24px, 3.4vw, 40px) 0 0; padding: 0;
+  display: grid; gap: clamp(12px, 1.6vw, 20px);
+  grid-template-columns: minmax(0, 1fr);
+}
+/* Drei gleich breite Spalten oder untereinander, nie 2 + 1 */
+@media (min-width: 900px) { .qb-bew-karten { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+.qb-bew-karten li { display: flex; }
+.qb-bew-karten figure {
+  margin: 0; flex: 1; display: flex; flex-direction: column; gap: 14px;
+  background: var(--linen-2); border: 1px solid var(--line); border-radius: 10px;
+  padding: clamp(18px, 2.2vw, 26px);
+}
+.qb-bew-karten .sterne-zeile { margin: 0; }
+.qb-bew-karten blockquote { margin: 0; flex: 1; }
+.qb-bew-karten blockquote p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--text); }
+.qb-bew-karten figcaption { display: flex; align-items: center; gap: 12px; }
+.qb-bew-karten .initialen {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--sage-deep); color: var(--linen-2); font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+}
+.qb-bew-karten .wer { display: flex; flex-direction: column; line-height: 1.35; }
+.qb-bew-karten .name { font-weight: 700; font-size: 14px; color: var(--text); }
+.qb-bew-karten .firma, .qb-bew-karten .datum { font-size: 13px; color: var(--text-soft); }
+.qb-bew-alle { margin: clamp(20px, 2.6vw, 28px) 0 0; text-align: center; font-size: 14.5px; }
+.qb-bew-alle a { color: var(--text); }
+
+/* /intern/ */
+.qb-intern .v2-wrap { max-width: 760px; }
+.qb-intern-status {
+  margin: 0; padding: 16px 18px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--linen-2); font-size: 15.5px; line-height: 1.55; color: var(--text);
+}
+.qb-intern-status.ist-aus { border-color: var(--sage); }
+.qb-intern-status.ist-an { border-color: var(--terra-soft); }
+.qb-intern-knoepfe { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.qb-intern-knoepfe .v2-btn[disabled] { opacity: 0.45; pointer-events: none; }
+.qb-intern-hinweis { margin: 22px 0 0; font-size: 14px; line-height: 1.65; color: var(--text-soft); }
+
+/* ===================================================================
+   Kampagnenseite /kennenlernen (Briefing Version 4.1)
+   Fünf Abschnitte im Erscheinungsbild der Hauptseite. Regeln:
+   - ein Raster: .v2-wrap wie auf der Hauptseite, linksbündig
+   - ein Rhythmus: jeder Abschnitt hat --kl-abstand oben und unten
+     (Werte wie .v2-sec.tight der Hauptseite), genau eine H2 (.v2-h-md)
+   - zwei Kartenstile: .qb-kl-karte.hell und .qb-kl-karte.dunkel, beide
+     Radius --kl-radius und 1-px-Rahmen; .akzent färbt nur den Rahmen
+   =================================================================== */
+.qb-kl {
+  --kl-abstand: clamp(64px, 8vw, 120px);
+  --kl-radius: 10px;
+  --kl-luft: clamp(28px, 3.4vw, 44px);   /* Abstand Überschrift/Text zu Inhalt */
+}
+
+/* Kopf und Fuß: nur Logo, Telefon und Rechtliches */
+.qb-kl-kopf {
+  position: absolute; top: 0; left: 0; right: 0; z-index: 20;
+  display: flex; align-items: center; justify-content: space-between; gap: 16px;
+  padding: 14px var(--pad);
+}
+.qb-kl-kopf img { height: 24px; width: auto; display: block; }
+.qb-kl-tel {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 44px; padding: 0 4px;
+  font-weight: 600; font-size: 14.5px; color: var(--linen); text-decoration: none;
+}
+.qb-kl-tel:hover { color: var(--terra-soft); }
+.qb-kl-tel:focus-visible, .qb-kl-fuss a:focus-visible, .qb-kl-direkt a:focus-visible, .qb-bew-kurz a:focus-visible {
+  outline: 2px solid var(--terra); outline-offset: 3px; border-radius: 2px;
+}
+.qb-kl-fuss {
+  display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 24px;
+  padding: 24px var(--pad); background: var(--ink); color: rgba(243, 238, 229, 0.72); font-size: 13px;
+}
+.qb-kl-fuss nav { display: flex; gap: 20px; }
+.qb-kl-fuss a { color: var(--linen); font-size: 14px; }
+.qb-kl-fuss p { margin: 0; }
+
+/* Abschnitte: Hintergrund und Rhythmus */
+.qb-kl-abschnitt { position: relative; padding: var(--kl-abstand) 0; }
+.qb-kl-abschnitt.dunkel { background: var(--ink); color: var(--linen); }
+.qb-kl-abschnitt.hell { background: var(--linen-2); color: var(--text); }
+.qb-kl-abschnitt.hell-2 { background: var(--linen); color: var(--text); }
+.qb-kl h1, .qb-kl h2, .qb-kl h3 { margin: 0; text-wrap: balance; }
+.qb-kl .dunkel h1, .qb-kl .dunkel h2 { color: var(--linen); }
+.qb-kl-text { margin: 16px 0 0; max-width: 56ch; font-size: 16.5px; line-height: 1.65; color: var(--text-soft); text-wrap: pretty; }
+.qb-kl-text.on-dark { color: rgba(243, 238, 229, 0.84); }
+.qb-kl-klein { margin: 0; max-width: 90ch; font-size: 13px; line-height: 1.6; color: var(--text-soft); }
+.qb-kl-klein.on-dark { color: rgba(243, 238, 229, 0.76); }
+.qb-kl-haken { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.qb-kl-haken li { display: flex; align-items: flex-start; gap: 10px; font-size: 15.5px; line-height: 1.45; font-weight: 600; }
+.qb-kl .haken { flex: none; margin-top: 2px; color: var(--terra-deep); }
+.qb-kl .dunkel .haken { color: var(--terra-soft); }
+
+/* Zweispaltige Abschnitte (2 und 5) */
+.qb-kl-zwei { display: grid; gap: var(--kl-luft); }
+@media (min-width: 900px) {
+  .qb-kl-zwei { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 6vw, 96px); align-items: center; }
+  .qb-kl-zwei.oben { align-items: start; }
+}
+
+/* 1. Einstieg -------------------------------------------------------- */
+.qb-kl-einstieg { padding-top: 0; overflow: hidden; }
+.qb-kl-einstieg-oben { position: relative; padding: calc(var(--kl-abstand) + 36px) 0 clamp(44px, 5vw, 64px); }
+.qb-kl-einstieg-bild { position: absolute; inset: 0; }
+.qb-kl-einstieg-bild picture, .qb-kl-einstieg-bild img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.qb-kl-einstieg-bild::after {
+  content: ''; position: absolute; inset: 0;
+  background: linear-gradient(180deg, rgba(34, 30, 25, 0.66) 0%, rgba(34, 30, 25, 0.8) 55%, var(--ink) 100%);
+}
+.qb-kl-einstieg-text { position: relative; display: grid; gap: var(--kl-luft); }
+.qb-kl-einstieg h1 { margin-top: 18px; }
+.qb-kl-einstieg .v2-lead { margin-top: 18px; max-width: 52ch; color: rgba(243, 238, 229, 0.88); }
+.qb-kl-einstieg-handlung { display: grid; justify-items: start; gap: 22px; }
+.qb-kl-einstieg .qb-kl-haken li { color: var(--linen); }
+.qb-kl-preiszeile { margin: -6px 0 0; font-size: 14px; line-height: 1.5; color: rgba(243, 238, 229, 0.86); }
+@media (min-width: 900px) {
+  .qb-kl-einstieg-text { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); column-gap: clamp(40px, 6vw, 96px); align-items: end; }
+}
+
+.qb-kl-slider { display: grid; gap: 28px; }
+.qb-kl-slider figure { margin: 0; }
+.qb-kl-slider figcaption { margin-top: 12px; font-size: 14.5px; font-weight: 600; color: var(--linen); }
+.qb-kl-einstieg .qb-kl-klein { margin-top: 24px; }
+@media (min-width: 760px) { .qb-kl-slider { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); } }
+
+/* Vorher-Nachher-Slider */
+.qb-vn {
+  position: relative; aspect-ratio: 3 / 2; overflow: hidden; border-radius: var(--kl-radius); background: var(--ink-2);
+}
+.qb-vn-bild { position: absolute; inset: 0; }
+.qb-vn-bild img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.qb-vn-vorher { clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+.qb-vn-linie {
+  position: absolute; top: 0; bottom: 0; left: var(--pos); width: 2px; margin-left: -1px;
+  background: var(--linen); pointer-events: none;
+}
+.qb-vn-linie .griff {
+  position: absolute; top: 50%; left: 50%; width: 44px; height: 44px; transform: translate(-50%, -50%);
+  border-radius: 50%; background: var(--linen); box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35);
+}
+.qb-vn-linie .griff::before, .qb-vn-linie .griff::after {
+  content: ''; position: absolute; top: 50%; width: 0; height: 0; margin-top: -6px;
+  border-top: 6px solid transparent; border-bottom: 6px solid transparent;
+}
+.qb-vn-linie .griff::before { left: 11px; border-right: 7px solid var(--ink); }
+.qb-vn-linie .griff::after { right: 11px; border-left: 7px solid var(--ink); }
+.qb-vn-label {
+  position: absolute; top: 10px; padding: 4px 10px; border-radius: 999px; pointer-events: none;
+  font-size: 10.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--linen); background: rgba(23, 20, 17, 0.72);
+}
+.qb-vn-label.links { left: 10px; }
+.qb-vn-label.rechts { right: 10px; }
+.qb-vn input[type="range"] {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+  opacity: 0; cursor: ew-resize; touch-action: pan-y; -webkit-appearance: none; appearance: none;
+}
+.qb-vn:has(input:focus-visible) { outline: 3px solid var(--terra-soft); outline-offset: 3px; }
+
+/* 2. Kurz vorgestellt ------------------------------------------------ */
+.qb-kl-video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--kl-radius); background: var(--ink); }
+.qb-kl-video picture, .qb-kl-video img, .qb-kl-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
+.qb-kl-video .play {
+  position: absolute; left: 50%; top: 50%; width: 72px; height: 72px; transform: translate(-50%, -50%);
+  display: grid; place-items: center; border-radius: 50%;
+  background: rgba(251, 248, 241, 0.92); color: var(--ink); box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+}
+.qb-kl-video .play svg { margin-left: 4px; }
+
+/* 3. Vertrauen ------------------------------------------------------- */
+.qb-kl-logos {
+  list-style: none; margin: var(--kl-luft) 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 20px; align-items: center;
+}
+.qb-kl-logos li { display: flex; align-items: center; justify-content: center; min-height: 64px; }
+.qb-kl-logos img { display: block; height: calc(var(--h) * 0.8); width: auto; max-width: 100%; object-fit: contain; }
+@media (min-width: 760px) {
+  .qb-kl-logos { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .qb-kl-logos img { height: var(--h); }
+}
+.qb-bew-kurz { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; margin: var(--kl-luft) 0 0; font-size: 15px; color: var(--text); }
+.qb-bew-kurz a { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 10px; color: var(--text); }
+.qb-bew-kurz .wert { font-family: var(--font-display); font-size: 1.3rem; }
+.qb-kl-bewertungen.qb-bew-karten { margin-top: 18px; grid-template-columns: minmax(0, 1fr); }
+@media (min-width: 900px) { .qb-kl-bewertungen.qb-bew-karten { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+/* Karten: genau zwei Stile -------------------------------------------- */
+.qb-kl-karte { border-radius: var(--kl-radius); padding: clamp(22px, 2.6vw, 32px); border: 1px solid; }
+.qb-kl-karte.hell { background: var(--linen-2); border-color: var(--line); color: var(--text); }
+.qb-kl-karte.dunkel { background: rgba(243, 238, 229, 0.05); border-color: var(--line-dark-2); color: rgba(243, 238, 229, 0.88); }
+.qb-kl-karte.akzent { border-color: var(--terra); box-shadow: inset 0 0 0 1px var(--terra); }
+/* Bewertungskarten und Formular nutzen den hellen Kartenstil */
+.qb-kl .qb-bew-karten figure { border-radius: var(--kl-radius); }
+
+/* 4. Kennenlernpaket ------------------------------------------------- */
+.qb-kl-paket .qb-kl-text { margin-bottom: 0; }
+.qb-kl-gegenueber {
+  display: grid; gap: 16px; margin-top: var(--kl-luft);
+  grid-template-columns: minmax(0, 1fr); grid-auto-rows: auto;
+}
+.qb-kl-gegenueber .qb-kl-karte { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; }
+.qb-kl-karte h3 { font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; letter-spacing: -0.015em; }
+.qb-kl-karte.dunkel h3 { color: var(--linen); }
+.qb-kl-karte .zeilen { list-style: none; margin: 14px 0 0; padding: 0; }
+.qb-kl-karte .zeilen li {
+  display: flex; align-items: flex-start; gap: 10px; min-height: 46px;
+  padding: 12px 0; border-top: 1px solid var(--line); font-size: 14.5px; line-height: 1.4;
+}
+.qb-kl-karte.dunkel .zeilen li { justify-content: space-between; gap: 16px; border-top-color: var(--line-dark); }
+.qb-kl-karte.dunkel .wert { flex: none; text-align: right; white-space: nowrap; color: var(--linen); }
+.qb-kl-karte.dunkel s { text-decoration-thickness: 1.5px; }
+.qb-kl-karte .preisbereich { align-self: start; padding-top: 18px; border-top: 1px solid var(--line); }
+.qb-kl-karte.dunkel .preisbereich { border-top-color: var(--line-dark); }
+.qb-kl-karte .gesamt { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.5rem, 2.4vw, 1.9rem); line-height: 1.2; color: rgba(243, 238, 229, 0.78); }
+.qb-kl-karte .preis-reihe { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.qb-kl-karte .preis {
+  margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(2.6rem, 4.4vw, 3.4rem);
+  line-height: 1; letter-spacing: -0.03em; color: var(--text);
+}
+.qb-kl-karte .preis .netto { margin-left: 6px; font-family: var(--font-body); font-weight: 500; font-size: 15px; letter-spacing: 0; color: var(--text-soft); }
+.qb-kl-karte .abzeichen { margin: 0; padding: 7px 13px; border-radius: 999px; background: var(--terra-deep); color: #fff; font-weight: 700; font-size: 13.5px; }
+.qb-kl-karte .kapazitaet { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--text-soft); }
+.qb-kl-paket .qb-kl-klein { margin-top: 22px; }
+.qb-kl-paket .qb-kl-klein + .qb-kl-klein { margin-top: 8px; }
+@media (min-width: 820px) {
+  .qb-kl-gegenueber { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+}
+
+/* 5. Anfrage --------------------------------------------------------- */
+.qb-kl-schritte { list-style: none; counter-reset: schritt; margin: 24px 0 0; padding: 0; display: grid; gap: 10px; }
+.qb-kl-schritte li { counter-increment: schritt; display: flex; align-items: baseline; gap: 12px; font-size: 16px; font-weight: 600; color: var(--text); }
+.qb-kl-schritte li::before {
+  content: counter(schritt) '.'; flex: none; min-width: 1.4em;
+  font-family: var(--font-display); font-size: 1.05rem; color: var(--terra-deep);
+}
+.qb-kl-kapazitaet { margin: 24px 0 0; font-size: 14.5px; line-height: 1.55; color: var(--text-soft); }
+.qb-kl-direkt { margin: 8px 0 0; font-size: 15px; color: var(--text); }
+.qb-kl-direkt a { font-weight: 700; color: var(--text); text-underline-offset: 3px; }
+.qb-kl-direkt a:hover { color: var(--terra-deep); }
+.qb-kl-anfrage .qb-kl-form {
+  margin: 0; padding: clamp(24px, 3vw, 36px); box-shadow: none;
+  background: var(--linen-2); border: 1px solid var(--line); border-radius: var(--kl-radius);
+  scroll-margin-top: 16px;
+}
+.qb-kl-form .v2-field { margin-bottom: 16px; }
+.qb-kl-form .v2-form-pflicht { margin-bottom: 14px; }
+.qb-kl-form .v2-field textarea.qb-kl-wachsend { resize: none; overflow: hidden; field-sizing: content; min-height: 0; }
+.qb-kl-form .v2-form-note { margin-top: 12px; }
+.qb-kl-danke { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.5; color: var(--text); }
+.qb-kl-danke:focus { outline: none; }
+
+/* Fixierte CTA-Leiste (nur Mobil), weicht Angebot und Anfrage */
+.qb-kl-leiste { display: none; }
+@media (max-width: 760px) {
+  .qb-kl-leiste {
+    display: block; position: fixed; left: 0; right: 0; bottom: 0; z-index: 150;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(23, 20, 17, 0.94); border-top: 1px solid var(--line-dark);
+    transition: transform 0.3s var(--ease-out);
+  }
+  .qb-kl-leiste.ist-zu { transform: translateY(110%); }
+  .qb-kl-leiste .v2-btn { width: 100%; justify-content: center; }
+  .qb-kl-fuss { padding-bottom: 92px; }
+}
+@media (prefers-reduced-motion: reduce) { .qb-kl-leiste { transition: none; } }

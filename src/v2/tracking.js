@@ -12,19 +12,33 @@
  * Ereignisse (Liste mit Auslösern auch im README):
  *   anfrage_gesendet               anliegen, objektklasse, ergaenzungen, rueckruf (ja/nein)
  *   bestandskunde_anfrage_gesendet objektklasse, ergaenzungen
- *   cta_klick                      ort (hero, navigation, preise, ablauf, zusammenarbeit)
+ *   cta_klick                      ort (hero, navigation, preise, ablauf, zusammenarbeit,
+ *                                  einstieg, leiste); auf /kennenlernen zusätzlich welle
  *   preiskachel_anfrage            klasse
  *   beispiel_geoeffnet             slug, quelle (karte, preiskachel, deeplink)
- *   telefon_klick
- *   email_klick
+ *   telefon_klick                  auf /kennenlernen: welle
+ *   email_klick                    auf /kennenlernen: welle
+ *   video_start                    welle (nur /kennenlernen)
+ *   formular_gesendet              welle (nur /kennenlernen, Kennenlernpaket)
  */
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
+
+/** Gerät über /intern/ ausgeschlossen (localStorage qb_intern = 1)? */
+function intern() {
+  try {
+    return window.localStorage.getItem('qb_intern') === '1';
+  } catch {
+    return false;
+  }
+}
 
 export function track(name, props = {}) {
   if (typeof window === 'undefined') return;
   try {
     const hatProps = Object.keys(props).length > 0;
-    if (typeof window.plausible === 'function') {
+    if (intern()) {
+      // Eigene Besuche: an kein Analyse-Tool senden.
+    } else if (typeof window.plausible === 'function') {
       window.plausible(name, hatProps ? { props } : undefined);
     } else if (typeof window.pirsch === 'function') {
       window.pirsch(name, hatProps ? { meta: props } : undefined);
@@ -37,20 +51,24 @@ export function track(name, props = {}) {
 
 /**
  * Einmal je Seite: wertet `data-cta` (cta_klick mit Ort) sowie
- * tel:/mailto:-Links aus.
+ * tel:/mailto:-Links aus. `zusatz` (optional) liefert weitere Props für
+ * diese Klicks, etwa die Kampagnenwelle auf /kennenlernen.
  */
-export function useKlickTracking() {
+export function useKlickTracking(zusatz) {
+  const zusatzRef = useRef(zusatz);
+  zusatzRef.current = zusatz;
   useEffect(() => {
     const onClick = (e) => {
       const el = e.target.closest('a, button');
       if (!el) return;
+      const extra = zusatzRef.current ? zusatzRef.current() : {};
       if (el.dataset.cta) {
-        track('cta_klick', { ort: el.dataset.cta });
+        track('cta_klick', { ort: el.dataset.cta, ...extra });
         return;
       }
       const href = el.getAttribute('href') || '';
-      if (href.startsWith('tel:')) track('telefon_klick');
-      else if (href.startsWith('mailto:')) track('email_klick');
+      if (href.startsWith('tel:')) track('telefon_klick', extra);
+      else if (href.startsWith('mailto:')) track('email_klick', extra);
     };
     document.addEventListener('click', onClick);
     return () => document.removeEventListener('click', onClick);

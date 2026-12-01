@@ -90,7 +90,7 @@ export function Faq({ fragen = Object.keys(FRAGEN_START), titel = 'Damit keine F
     <section className={`v2-sec ${bg}`} id={id} aria-labelledby={`${id}-titel`}>
       <div className="v2-wrap">
         <div className="v2-sec-head center">
-          <p className="v2-eyebrow" data-reveal>{eyebrow}</p>
+          {eyebrow && <p className="v2-eyebrow" data-reveal>{eyebrow}</p>}
           <Split as="h2" id={`${id}-titel`} className="v2-h-display v2-h-lg">{titel}</Split>
         </div>
         <div className="v2-faq" data-reveal>

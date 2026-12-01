@@ -1,10 +1,13 @@
 import { Split } from '../fx.jsx';
 import { images } from '../../content/site.js';
+import { BewertungsZeile, BewertungsKarten, GoogleProfilLink } from './Bewertungen.jsx';
 
 /**
- * Logos als eigenständige Vertrauenssektion des Onepagers, in der
- * Gestaltung des bisherigen Onepagers (Überschrift, Luft, feste Box je
- * Logo).
+ * Kunden und Bewertungen als eine Vertrauenssektion des Onepagers:
+ * Überschrift, Kundenlogos (feste Box je Logo wie im bisherigen Onepager),
+ * direkt darunter Google-Gesamtwert, Bewertungskarten und der Link zu allen
+ * Bewertungen. Die Bewertungen kommen aus src/content/bewertungen.json
+ * (ohne Google-Einbindung, siehe Bewertungen.jsx).
  *
  * Überschrift ohne "die mit uns arbeiten" bzw. "Setzen auf", weil eine
  * laufende Zusammenarbeit nicht für alle gezeigten Logos belegt ist, und
@@ -30,9 +33,13 @@ export function LogoSektion() {
           ))}
         </ul>
 
-        <p className="qb-kunden-note" data-reveal>
-          Vom institutionellen Immobilienbereich bis zum inhabergeführten Unternehmen.
-        </p>
+        <div className="qb-kunden-bewertungen" id="bewertungen">
+          <BewertungsZeile verlinkt className="center" />
+          <BewertungsKarten />
+          <p className="qb-bew-alle">
+            <GoogleProfilLink>Alle Bewertungen bei Google ansehen</GoogleProfilLink>
+          </p>
+        </div>
       </div>
     </section>
   );

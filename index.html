@@ -24,12 +24,13 @@
        React-Formularen übereinstimmen (Booking.jsx, Kontakt.jsx), sonst
        verwirft Netlify die abweichenden Felder.
        terminanfrage: Seite /objekt-anfragen (bestehende Kunden),
-       kontakt: Anfrageformular der Startseite. -->
+       kontakt: Anfrageformular der Startseite,
+       kennenlernpaket: Kampagnenseite /kennenlernen. -->
   <form name="terminanfrage" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
     <input type="hidden" name="form-name" value="terminanfrage" />
     <input type="text" name="bot-field" />
     <input type="hidden" name="quelle" value="bestandskunden-seite" />
-    <input type="hidden" name="agb_version" value="1.0" />
+    <input type="hidden" name="agb_version" value="1.1" />
     <input type="text" name="objektklasse" />
     <input type="text" name="zusatzleistung" />
     <input type="text" name="wunschtermin" />
@@ -62,9 +63,22 @@
     <textarea name="nachricht"></textarea>
   </form>
 
+  <form name="kennenlernpaket" data-netlify="true" data-netlify-honeypot="bot-field" hidden>
+    <input type="hidden" name="form-name" value="kennenlernpaket" />
+    <input type="text" name="bot-field" />
+    <input type="hidden" name="welle" />
+    <input type="text" name="name" />
+    <input type="text" name="buero" />
+    <input type="tel" name="telefon" />
+    <input type="text" name="wunschmonat" />
+    <textarea name="objekt"></textarea>
+  </form>
+
   <div id="root"></div>
   <script type="module" src="/src/main.jsx"></script>
-  <!-- Cloudflare Web Analytics (cookieless, bestehend) -->
-  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "a22d4b4b08084e9dba5bbf531b7eca43"}'></script>
+  <!-- Cloudflare Web Analytics (cookieless). Nachgeladen statt statisch, damit
+       Geräte, die über /intern/ ausgeschlossen sind (localStorage
+       qb_intern = 1), nicht gezählt werden. -->
+  <script>(function(){try{if(localStorage.getItem('qb_intern')==='1')return}catch(e){}var s=document.createElement('script');s.defer=true;s.src='https://static.cloudflareinsights.com/beacon.min.js';s.setAttribute('data-cf-beacon','{"token": "a22d4b4b08084e9dba5bbf531b7eca43"}');document.body.appendChild(s)})();</script>
 </body>
 </html>

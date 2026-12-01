@@ -82,9 +82,9 @@ function Nav({ start }) {
     <>
       <header className={`v2-nav ${solid ? 'is-solid' : ''} ${hidden ? 'is-hidden' : ''} ${open ? 'menu-open' : ''}`}>
         <div className="v2-nav-inner">
-          <a href={start ? '#top' : '/'} className="v2-nav-logo"
-             aria-label={start ? 'Quadratblick, zum Seitenanfang' : 'Quadratblick, zur Startseite'}>
-            <img src={logo} alt="" width="400" height="94" />
+          <a href={start ? '#top' : '/'} className="v2-nav-logo">
+            {/* Verlinktes Logo: Alt-Text beschreibt das Linkziel */}
+            <img src={logo} alt={start ? 'Quadratblick, zum Seitenanfang' : 'Quadratblick Startseite'} width="400" height="94" />
           </a>
           <nav className="v2-nav-links" aria-label="Hauptnavigation">
             {ANKER.map((p) => (
