@@ -61,8 +61,13 @@ function Meta({ listing }) {
   );
 }
 
+/** "Weitere Projekte": sichtbar ist zunächst nur die erste Reihe. */
+const SICHTBAR = 4;
+
 export function Referenzen() {
   const [offen, setOffen] = useState(null);
+  const [alleProjekte, setAlleProjekte] = useState(false);
+  const listeRef = useRef(null);
   const ausloeser = useRef(null);
   const gepusht = useRef(false);
   const zuletzt = useRef(null);
@@ -124,6 +129,23 @@ export function Referenzen() {
     if (el) el.focus({ preventScroll: true });
   }, [offen]);
 
+  // Wird ein eingeklapptes Projekt geöffnet (Anker, Preiskachel), die Liste
+  // aufklappen, damit Karte und Fokus-Rückgabe vorhanden sind.
+  useEffect(() => {
+    if (offen && weitereProjekte.findIndex((l) => l.slug === offen.slug) >= SICHTBAR) setAlleProjekte(true);
+  }, [offen]);
+
+  const umschalten = () => {
+    const auf = !alleProjekte;
+    setAlleProjekte(auf);
+    // Beim Aufklappen den Fokus auf das erste neu sichtbare Projekt setzen
+    if (auf) {
+      requestAnimationFrame(() => {
+        listeRef.current?.children[SICHTBAR]?.querySelector('[data-galerie]')?.focus();
+      });
+    }
+  };
+
   const klick = (slug, start = 0) => (e) => oeffnen(slug, e.currentTarget, 'karte', start);
   const listing = offen ? listingZu(offen.slug) : null;
 
@@ -146,11 +168,11 @@ export function Referenzen() {
         {weitereProjekte.length > 0 && (
           <div className="qb-bsp-weitere" data-reveal>
             <h3>Weitere Projekte</h3>
-            <ul>
-              {weitereProjekte.map((l) => {
+            <ul id="weitere-projekte-liste" ref={listeRef}>
+              {weitereProjekte.map((l, i) => {
                 const k = klasseZu(l);
                 return (
-                  <li key={l.slug} id={anker(l.slug)}>
+                  <li key={l.slug} id={anker(l.slug)} hidden={!alleProjekte && i >= SICHTBAR}>
                     <span className="bild">
                       <Bild meta={l.bilder[l.titelbild]} alt={altText(l, l.bilder[l.titelbild])} sizes={KARTE} />
                     </span>
@@ -170,6 +192,12 @@ export function Referenzen() {
                 );
               })}
             </ul>
+            {weitereProjekte.length > SICHTBAR && (
+              <button type="button" className="v2-btn ghost on-dark qb-bsp-mehr" onClick={umschalten}
+                      aria-expanded={alleProjekte} aria-controls="weitere-projekte-liste">
+                {alleProjekte ? 'Weniger Projekte anzeigen' : `${weitereProjekte.length - SICHTBAR} weitere Projekte anzeigen`}
+              </button>
+            )}
           </div>
         )}
       </div>
