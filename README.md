@@ -62,6 +62,12 @@ bevor etwas geschrieben wird. Benötigt Pillow mit AVIF (`pip install pillow`).
    für das Raster neben dem Titelbild; ohne das Feld nimmt das Skript die
    Galeriebilder 2–5 und warnt. `"auswahl_hinweis": false` blendet
    „Auswahl aus X gelieferten Bildern“ aus (X wird dann nicht ausgeliefert).
+   Optional `"raeume": { "<Eintrag aus bilder>": "Raumbezeichnung" }`, wenn
+   der Dateiname das Motiv nicht trifft (Bild vorher ansehen). Die
+   Raumbezeichnung erscheint in der Galerie und im Alt-Text.
+   Vor der Freigabe jedes Bild ansehen: keine erkennbaren Personen, lesbaren
+   Kfz-Kennzeichen, Namen, Hausnummern oder Dokumente, keine genaue Adresse
+   im Titel.
 2. `python3 scripts/referenzen.py` ausführen. Groß gezeigt wird das eine
    Listing mit `"hauptbeispiel": true` (genau eines, sonst Abbruch); alle
    übrigen erscheinen als Karten unter „Weitere Projekte“. Welches Listing
@@ -72,6 +78,16 @@ bevor etwas geschrieben wird. Benötigt Pillow mit AVIF (`pip install pillow`).
 
 Freigabe zurücknehmen: `"freigegeben": false` setzen und dieselben Schritte
 ausführen; die Bilder des Listings verschwinden dabei aus `public/`.
+
+### Alt-Texte
+
+Regel für alle Bilder der Website: Raum oder Motiv, Objektart, Ort, optional
+„Beispiel-Inserat“, höchstens etwa 120 Zeichen, natürlich formuliert.
+Beispiel-Inserate bauen ihn automatisch aus Raumbezeichnung und Titel
+(`altText` in `src/content/beispiele.js`), z. B. „Küche (Erdgeschoss),
+Einfamilienhaus in Hügelsheim, Beispiel-Inserat“. Rein dekorative Bilder
+bekommen `alt=""`, ein verlinktes Logo beschreibt das Linkziel
+(„Quadratblick Startseite“), Kundenlogos heißen „Logo Firmenname“.
 
 ---
 
@@ -101,8 +117,13 @@ Der Konfigurator verlangt zwei Bestätigungen und sendet `unternehmer`,
 2. `AGB_VERSION` in `src/v2/sections/Booking.jsx` und `agb_version` in
    `index.html` erhöhen.
 3. `public/agb/quadratblick-agb.pdf` neu erzeugen: `npm run build`,
-   `npm run preview`, dann die Seite mit Edge drucken:
-   `msedge --headless=new --no-pdf-header-footer --print-to-pdf=public/agb/quadratblick-agb.pdf http://localhost:4173/agb/`
+   `npm run preview`, dann die Seite mit Edge drucken (`--headless`, nicht
+   `--headless=new`; die Datei erscheint erst einige Sekunden nach dem
+   Befehl):
+   `msedge --headless --no-pdf-header-footer --print-to-pdf=public/agb/quadratblick-agb.pdf http://localhost:4173/agb/`
+
+Aktuell: Version 1.1 (Dezember 2026). Ein Versicherungshinweis kommt später
+als § 11 Abs. 7 dazu, sobald der Versicherungsschein vorliegt.
 
 ## Tracking
 
@@ -111,7 +132,9 @@ Analyse-Tool mit Events an, sobald eines geladen ist (`window.plausible` oder
 `window.pirsch`), und tut sonst still nichts. Eingebunden ist derzeit nur
 Cloudflare Web Analytics (Seitenaufrufe, keine Events). Jedes Ereignis geht
 zusätzlich als DOM-Event `qb:track` raus (zum Prüfen im Browser). Props
-enthalten nie personenbezogene Daten oder Freitext.
+enthalten nie personenbezogene Daten oder Freitext. Ist das Gerät über
+`/intern/` ausgeschlossen (`localStorage` `qb_intern` = `1`), lädt
+`index.html` das Cloudflare-Skript nicht und `track()` sendet an kein Tool.
 
 | Event | Auslöser | Props |
 |---|---|---|
@@ -146,11 +169,12 @@ sofort live.
 | `wertpositionen` | Zeilen der Wert-Karte; `art`: `regulaer` (durchgestrichen), `gegenwert` (mit *), `inklusive`. Gesamtwert und Vorteil werden berechnet. |
 | `telefon`, `email` | Kontakt auf der Seite |
 | `zeigeZitatSparkasse` | `true` zeigt `zitatSparkasse` (Text, Name, Funktion) |
-| `googleProfilUrl` | Link zum Google-Unternehmensprofil; leer = Platzhalter sichtbar |
-| `googleBewertungen` | Liste aus `{ "text": "...", "name": "...", "sterne": 5 }`, exakt wie bei Google |
 | `logos` | Logos der Vertrauensleiste (Dateien unter `public/images/logos/`) |
 | `bildpaare` | Alt-Texte der vier Vorher-Nachher-Paare (Paar 1 im Einstieg) |
 | `video` | `vorhanden: true`, sobald die Dateien liegen (Pfade unter `public/media/kennenlernen/`: MP4 H.264, optional WebM, Posterbild, VTT-Untertitel) |
+
+Google-Gesamtwert, Bewertungen und Profil-Link kommen aus
+`src/content/bewertungen.json` (wie auf der Startseite, siehe unten).
 
 **Bilder tauschen:** Originale unter `public/images/kennenlernen/` mit
 gleichem Namen ersetzen (`vorher-1.jpg` bis `vorher-4.jpg`, `nachher-1.jpg`

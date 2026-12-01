@@ -28,7 +28,7 @@ export function Hero() {
         {/* Querformat: Wohnbereich; Hochformat (Handy): Wohnhaus wie bisher */}
         <Bild src={images.hero} vorrang sizes="100vw" data-parallax="14"
               alternativ={{ src: images.heroHochformat, media: '(orientation: portrait)' }}
-              alt="Immobilienaufnahme von Quadratblick" />
+              alt="Heller Wohnbereich mit Balkontür, im Hochformat Wohnhaus mit Holzfassade, Aufnahmen von Quadratblick" />
       </div>
       <div className="v2-hero-scrim" />
       <div className="v2-hero-content">

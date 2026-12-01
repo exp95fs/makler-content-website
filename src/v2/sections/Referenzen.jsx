@@ -152,7 +152,7 @@ export function Referenzen() {
                 return (
                   <li key={l.slug} id={anker(l.slug)}>
                     <span className="bild">
-                      <Bild meta={l.bilder[l.titelbild]} alt="" sizes={KARTE} />
+                      <Bild meta={l.bilder[l.titelbild]} alt={altText(l, l.bilder[l.titelbild])} sizes={KARTE} />
                     </span>
                     {/* Die Schaltfläche im Titel deckt per ::after die ganze Karte ab */}
                     <h4>

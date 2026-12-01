@@ -4,6 +4,7 @@ import { StatBar } from '../sections/StatBar.jsx';
 import { LeistungenVorschau } from '../sections/LeistungenVorschau.jsx';
 import { LogoSektion } from '../sections/LogoBand.jsx';
 import { Referenzen } from '../sections/Referenzen.jsx';
+import { BewertungenSektion } from '../sections/Bewertungen.jsx';
 import { WarumQuadratblick } from '../sections/WarumQuadratblick.jsx';
 import { Preise } from '../sections/Preise.jsx';
 import { Ablauf } from '../sections/Ablauf.jsx';
@@ -26,6 +27,7 @@ export function Startseite() {
       <LeistungenVorschau />
       <LogoSektion />
       <Referenzen />
+      <BewertungenSektion />
       <WarumQuadratblick />
       <Preise />
       <Ablauf />

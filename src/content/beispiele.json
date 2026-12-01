@@ -34,7 +34,7 @@
    "bilder": [
     {
      "basis": "/images/beispiele/wohnung-lauf-01",
-     "raum": "Wohnbereich",
+     "raum": "Wohnbereich mit Essplatz und offener Küche",
      "breiten": [
       320,
       640,
@@ -164,7 +164,7 @@
     },
     {
      "basis": "/images/beispiele/wohnung-lauf-11",
-     "raum": "Balkon",
+     "raum": "Essplatz mit Zugang zum Balkon",
      "breiten": [
       320,
       640,
@@ -278,6 +278,915 @@
      "fallback": 960,
      "width": 3000,
      "height": 2000
+    }
+   ]
+  },
+  {
+   "slug": "haus-sinzheim",
+   "klasse": "mehrparteienhaus",
+   "titel": "Haus mit Einliegerwohnung · Sinzheim",
+   "untertitel": null,
+   "bilder_geliefert": 52,
+   "hinweis_nebenraeume": false,
+   "extras": [
+    "Drohnenaufnahmen"
+   ],
+   "titelbild": 7,
+   "vorschau": [
+    31,
+    14,
+    0,
+    41
+   ],
+   "bilder": [
+    {
+     "basis": "/images/beispiele/haus-sinzheim-01",
+     "raum": "Luftaufnahme",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 2661,
+     "height": 1497
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-02",
+     "raum": "Luftaufnahme",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 3127,
+     "height": 1759
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-03",
+     "raum": "Luftaufnahme mit Ausblick über den Ort",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 3611,
+     "height": 2031
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-04",
+     "raum": "Hauszugang",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4693
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-05",
+     "raum": "Hauszugang",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4693
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-06",
+     "raum": "Eingangsbereich (Erdgeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-07",
+     "raum": "Eingangsbereich (Erdgeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-08",
+     "raum": "Wohnbereich (Erdgeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-09",
+     "raum": "Wohnbereich mit Kamin (Erdgeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 6880,
+     "height": 4585
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-10",
+     "raum": "Wohnbereich (Erdgeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-11",
+     "raum": "Wohnbereich mit Kamin (Erdgeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-12",
+     "raum": "Wohnbereich (Erdgeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-13",
+     "raum": "Wohnbereich (Erdgeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-14",
+     "raum": "Wintergarten (Erdgeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-15",
+     "raum": "Küche (Erdgeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4689
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-16",
+     "raum": "Küche (Erdgeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-17",
+     "raum": "Gästezimmer (Erdgeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-18",
+     "raum": "WC (Erdgeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-19",
+     "raum": "Flur (Obergeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-20",
+     "raum": "Schlafzimmer (Obergeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-21",
+     "raum": "Schlafzimmer (Obergeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-22",
+     "raum": "Schlafzimmer (Obergeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-23",
+     "raum": "Schlafzimmer (Obergeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 6826,
+     "height": 4549
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-24",
+     "raum": "Ankleide (Obergeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-25",
+     "raum": "Bad 1 (Obergeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-26",
+     "raum": "Bad 2 (Obergeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-27",
+     "raum": "Bad 2 (Obergeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-28",
+     "raum": "Zimmer (Obergeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4689
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-29",
+     "raum": "Zimmer mit freistehender Badewanne (Obergeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4689
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-30",
+     "raum": "Zimmer mit freistehender Badewanne (Obergeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-31",
+     "raum": "Freistehende Badewanne (Obergeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4689
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-32",
+     "raum": "Freistehende Badewanne (Obergeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-33",
+     "raum": "Balkon (Obergeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4693
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-34",
+     "raum": "Ausblick vom Balkon (Obergeschoss)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4693
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-35",
+     "raum": "Garten",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-36",
+     "raum": "Garten",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7101,
+     "height": 4734
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-37",
+     "raum": "Garten",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 6532,
+     "height": 4354
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-38",
+     "raum": "Garten",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4693
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-39",
+     "raum": "Eingangsbereich (Einliegerwohnung)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-40",
+     "raum": "Flur (Einliegerwohnung)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-41",
+     "raum": "Wohnbereich mit Kachelofen (Einliegerwohnung)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-42",
+     "raum": "Wohnbereich mit Kachelofen (Einliegerwohnung)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-43",
+     "raum": "Wohnbereich mit Kachelofen (Einliegerwohnung)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-44",
+     "raum": "Küche (Einliegerwohnung)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-45",
+     "raum": "Schlafzimmer (Einliegerwohnung)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-46",
+     "raum": "Gästezimmer (Einliegerwohnung)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-47",
+     "raum": "Bad (Einliegerwohnung)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-48",
+     "raum": "WC (Einliegerwohnung)",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-49",
+     "raum": "Kellerraum",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-50",
+     "raum": "Heizungskeller",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/haus-sinzheim-51",
+     "raum": "Waschkeller",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    }
+   ]
+  },
+  {
+   "slug": "wohnung-baden-baden-altbau",
+   "klasse": "wohnung",
+   "titel": "Altbauwohnung · Baden-Baden",
+   "untertitel": null,
+   "bilder_geliefert": 21,
+   "hinweis_nebenraeume": false,
+   "extras": [],
+   "titelbild": 0,
+   "vorschau": [
+    2,
+    8,
+    11,
+    14
+   ],
+   "bilder": [
+    {
+     "basis": "/images/beispiele/wohnung-baden-baden-altbau-01",
+     "raum": "Wohnbereich mit Fensterfront",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/wohnung-baden-baden-altbau-02",
+     "raum": "Wohnbereich mit Klinkerwand",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/wohnung-baden-baden-altbau-03",
+     "raum": "Wohnbereich mit Klinkerwand",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/wohnung-baden-baden-altbau-04",
+     "raum": "Wohnbereich mit Glastüren",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/wohnung-baden-baden-altbau-05",
+     "raum": "Fensterflur mit Klinkerwand",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/wohnung-baden-baden-altbau-06",
+     "raum": "Fensterflur mit Klinkerwand",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/wohnung-baden-baden-altbau-07",
+     "raum": "Ausblick aus dem Fenster",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/wohnung-baden-baden-altbau-08",
+     "raum": "Küche",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/wohnung-baden-baden-altbau-09",
+     "raum": "Küche",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/wohnung-baden-baden-altbau-10",
+     "raum": "Wohnungseingang",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/wohnung-baden-baden-altbau-11",
+     "raum": "Flur",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/wohnung-baden-baden-altbau-12",
+     "raum": "Bad",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/wohnung-baden-baden-altbau-13",
+     "raum": "Gäste-WC",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4689
+    },
+    {
+     "basis": "/images/beispiele/wohnung-baden-baden-altbau-14",
+     "raum": "Laubengang am Innenhof",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
+    },
+    {
+     "basis": "/images/beispiele/wohnung-baden-baden-altbau-15",
+     "raum": "Innenhof",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4699
+    },
+    {
+     "basis": "/images/beispiele/wohnung-baden-baden-altbau-16",
+     "raum": "Innenhof",
+     "breiten": [
+      320,
+      640,
+      960,
+      1600
+     ],
+     "fallback": 960,
+     "width": 7040,
+     "height": 4692
     }
    ]
   },
@@ -876,7 +1785,7 @@
     },
     {
      "basis": "/images/beispiele/wohnung-baden-baden-04",
-     "raum": "Wohnbereich",
+     "raum": "Wohnbereich mit offener Küche",
      "breiten": [
       320,
       640,
@@ -1037,7 +1946,7 @@
     },
     {
      "basis": "/images/beispiele/wohnung-baden-baden-dg-02",
-     "raum": "Wohnbereich",
+     "raum": "Wohnbereich mit offenem Dachstuhl",
      "breiten": [
       320,
       640,
@@ -1050,7 +1959,7 @@
     },
     {
      "basis": "/images/beispiele/wohnung-baden-baden-dg-03",
-     "raum": "Wohnbereich",
+     "raum": "Wohnbereich mit offenem Dachstuhl",
      "breiten": [
       320,
       640,
@@ -1063,7 +1972,7 @@
     },
     {
      "basis": "/images/beispiele/wohnung-baden-baden-dg-04",
-     "raum": "Wohnbereich",
+     "raum": "Wohnbereich mit offenem Dachstuhl",
      "breiten": [
       320,
       640,
@@ -1076,7 +1985,7 @@
     },
     {
      "basis": "/images/beispiele/wohnung-baden-baden-dg-05",
-     "raum": "Wohnbereich",
+     "raum": "Wohnbereich mit offener Küche",
      "breiten": [
       320,
       640,
@@ -1141,7 +2050,7 @@
     },
     {
      "basis": "/images/beispiele/wohnung-baden-baden-dg-10",
-     "raum": "Balkon",
+     "raum": "Zugang zum Balkon",
      "breiten": [
       320,
       640,
@@ -1154,7 +2063,7 @@
     },
     {
      "basis": "/images/beispiele/wohnung-baden-baden-dg-11",
-     "raum": "Balkon",
+     "raum": "Balkon mit Ausblick",
      "breiten": [
       320,
       640,
@@ -1393,7 +2302,7 @@
     },
     {
      "basis": "/images/beispiele/einfamilienhaus-huegelsheim-15",
-     "raum": "Flur (Obergeschoss)",
+     "raum": "Galerie (Obergeschoss)",
      "breiten": [
       320,
       640,
@@ -1536,7 +2445,7 @@
     },
     {
      "basis": "/images/beispiele/einfamilienhaus-huegelsheim-26",
-     "raum": "Garten",
+     "raum": "Garten mit Pool",
      "breiten": [
       320,
       640,
@@ -1549,7 +2458,7 @@
     },
     {
      "basis": "/images/beispiele/einfamilienhaus-huegelsheim-27",
-     "raum": "Garten",
+     "raum": "Garten mit Pool",
      "breiten": [
       320,
       640,
@@ -1562,7 +2471,7 @@
     },
     {
      "basis": "/images/beispiele/einfamilienhaus-huegelsheim-28",
-     "raum": "Garten",
+     "raum": "Garten mit Pool",
      "breiten": [
       320,
       640,

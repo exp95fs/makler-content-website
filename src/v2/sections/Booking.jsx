@@ -79,7 +79,7 @@ function zeitfenster(tag, dauer) {
 }
 
 /** Bei einer neuen AGB-Fassung hier und im statischen Formular mitziehen. */
-const AGB_VERSION = '1.0';
+const AGB_VERSION = '1.1';
 const KEINE_ZUSTIMMUNG = { unternehmer: false, agb: false };
 
 const LEER = {

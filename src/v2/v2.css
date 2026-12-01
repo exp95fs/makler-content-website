@@ -3025,9 +3025,8 @@ main section[tabindex="-1"]:focus { outline: none; }
   filter: grayscale(1); opacity: 0.8; transition: filter 0.35s var(--ease-soft), opacity 0.35s var(--ease-soft);
 }
 .qb-kl-logos li:hover img { filter: none; opacity: 1; }
-.qb-kl-google { margin: 16px 0 0; font-size: 14.5px; color: var(--text); }
-.qb-kl-google .sterne, .qb-kl-bewertungen .sterne { color: var(--terra-deep); letter-spacing: 0.08em; }
-.qb-kl-google a, .qb-kl-alle a { color: var(--text); }
+.qb-kl-google { margin: 16px 0 0; justify-content: center; }
+.qb-kl-alle a { color: var(--text); }
 
 /* 4. Drei Vorteile */
 .qb-kl-karten {
@@ -3087,11 +3086,60 @@ main section[tabindex="-1"]:focus { outline: none; }
 .qb-kl-zitat { margin: 24px 0 0; padding: 0 0 0 20px; border-left: 3px solid var(--terra-soft); }
 .qb-kl-zitat p { margin: 0; font-family: var(--font-display); font-size: 1.2rem; line-height: 1.5; color: var(--text); }
 .qb-kl-zitat footer { margin-top: 10px; font-size: 14px; color: var(--text-soft); }
-.qb-kl-bewertungen { list-style: none; margin: 24px 0 0; padding: 0; display: grid; gap: 14px; }
-.qb-kl-bewertungen li { background: var(--linen-2); border: 1px solid var(--line); border-radius: 10px; padding: 18px 20px; }
-.qb-kl-bewertungen p { margin: 0 0 8px; font-size: 14.5px; line-height: 1.65; color: var(--text); }
-.qb-kl-bewertungen .name { margin: 0; font-weight: 700; font-size: 13.5px; }
 .qb-kl-alle { margin: 18px 0 0; font-size: 14.5px; }
+
+/* ------------------------------------------------------------------ *
+ * Google-Bewertungen (Startseite und /kennenlernen/), Daten aus
+ * src/content/bewertungen.json, ohne Google-Einbindung
+ * ------------------------------------------------------------------ */
+.qb-platzhalter { font-size: 0.92em; font-style: italic; color: var(--text-soft); }
+.qb-sterne { display: inline-flex; gap: 2px; vertical-align: -2px; }
+.qb-sterne svg { display: block; }
+.qb-sterne .voll { fill: var(--terra-deep); }
+.qb-sterne .leer { fill: none; stroke: var(--terra-deep); stroke-width: 1.5; }
+.qb-bew-zeile {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px;
+  margin: 14px 0 0; font-size: 14.5px; line-height: 1.5; color: var(--text);
+}
+.qb-bew-zeile.center { justify-content: center; }
+.qb-bew-zeile a { color: var(--text); }
+.qb-bew-karten {
+  list-style: none; margin: clamp(24px, 3.4vw, 40px) 0 0; padding: 0;
+  display: grid; gap: clamp(12px, 1.6vw, 20px);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
+}
+.qb-bew-karten li { display: flex; }
+.qb-bew-karten figure {
+  margin: 0; flex: 1; display: flex; flex-direction: column; gap: 14px;
+  background: var(--linen-2); border: 1px solid var(--line); border-radius: 10px;
+  padding: clamp(18px, 2.2vw, 26px);
+}
+.qb-bew-karten .sterne-zeile { margin: 0; }
+.qb-bew-karten blockquote { margin: 0; flex: 1; }
+.qb-bew-karten blockquote p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--text); }
+.qb-bew-karten figcaption { display: flex; align-items: center; gap: 12px; }
+.qb-bew-karten .initialen {
+  flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center;
+  background: var(--sage-deep); color: var(--linen-2); font-size: 13px; font-weight: 700; letter-spacing: 0.04em;
+}
+.qb-bew-karten .wer { display: flex; flex-direction: column; line-height: 1.35; }
+.qb-bew-karten .name { font-weight: 700; font-size: 14px; color: var(--text); }
+.qb-bew-karten .firma, .qb-bew-karten .datum { font-size: 13px; color: var(--text-soft); }
+.qb-bew .v2-sec-head h2 { margin: 0; }
+.qb-bew-alle { margin: clamp(20px, 2.6vw, 28px) 0 0; text-align: center; font-size: 14.5px; }
+.qb-bew-alle a { color: var(--text); }
+
+/* /intern/ */
+.qb-intern .v2-wrap { max-width: 760px; }
+.qb-intern-status {
+  margin: 0; padding: 16px 18px; border-radius: 10px; border: 1px solid var(--line);
+  background: var(--linen-2); font-size: 15.5px; line-height: 1.55; color: var(--text);
+}
+.qb-intern-status.ist-aus { border-color: var(--sage); }
+.qb-intern-status.ist-an { border-color: var(--terra-soft); }
+.qb-intern-knoepfe { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.qb-intern-knoepfe .v2-btn[disabled] { opacity: 0.45; pointer-events: none; }
+.qb-intern-hinweis { margin: 22px 0 0; font-size: 14px; line-height: 1.65; color: var(--text-soft); }
 
 /* 8. Angebot und Formular */
 .qb-kl-angebot h2 { color: var(--linen); }

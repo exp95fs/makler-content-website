@@ -161,7 +161,13 @@ def pruefen(m):
             oeffentlich_pruefen(slug, l.get(feld))
         for x in l.get('extras') or []:
             oeffentlich_pruefen(slug, x)
-        raeume = [raum(p) for p in pfade]
+        # "raeume" (optional): {Eintrag aus "bilder": Raumbezeichnung}, wenn
+        # der Dateiname das Motiv nicht treffend beschreibt (Bild angesehen).
+        namen = l.get('raeume') or {}
+        unbekannt = [k for k in namen if k not in l['bilder']]
+        if unbekannt:
+            raise Fehler(f'{slug}: "raeume" nennt Dateien, die nicht in "bilder" stehen: {unbekannt}')
+        raeume = [namen.get(b) or raum(p) for b, p in zip(l['bilder'], pfade)]
         for r in raeume:
             oeffentlich_pruefen(slug, r)
         plan.append((l, pfade, pfade.index(titel), raeume, vorschau))

@@ -37,11 +37,11 @@ export const images = {
   // Original (Header-PNG der Website, 474 px Logobreite) ohne Skalierung
   // übernommen ist. Nicht mit den Beispiel-Inseraten verknüpfen.
   logos: [
-    { src: '/images/logos/kunde-01.png', alt: 'Sparkasse Bühl ImmobilienCenter' },
-    { src: '/images/logos/kunde-02.png', alt: 'Bemmann Immobilien' },
-    { src: '/images/logos/kunde-03.png', alt: 'Kasper & Neininger Manufaktur-Haus' },
-    { src: '/images/logos/kunde-04.png', alt: 'Arkade-Immobilien Baden-Baden' },
-    { src: '/images/logos/kunde-05.png', alt: 'Schwarzwaldschick' },
+    { src: '/images/logos/kunde-01.png', alt: 'Logo Sparkasse Bühl ImmobilienCenter' },
+    { src: '/images/logos/kunde-02.png', alt: 'Logo Bemmann Immobilien' },
+    { src: '/images/logos/kunde-03.png', alt: 'Logo Kasper & Neininger Manufaktur-Haus' },
+    { src: '/images/logos/kunde-04.png', alt: 'Logo Arkade-Immobilien Baden-Baden' },
+    { src: '/images/logos/kunde-05.png', alt: 'Logo Schwarzwaldschick' },
   ],
   // Bildstrecke im Leistungsversprechen: ein Hauptbild und zwei kleinere,
   // versetzt darüber gelegt, von Fabian gewählt (Bild 1 groß, Bild 2
@@ -49,9 +49,9 @@ export const images = {
   strecke: {
     label: 'Beispiel-Bildstrecke',
     bilder: [
-      { src: '/images/referenzen/ref-23.jpg', alt: 'Essplatz mit Eckbank, Wurzelholzkonsole und Balkontür' },
-      { src: '/images/referenzen/ref-17.jpg', alt: 'Schlafzimmer mit Einbauschrank und Holzwand' },
-      { src: '/images/referenzen/ref-16.jpg', alt: 'Küche mit grünen Fronten und Holzverkleidung' },
+      { src: '/images/referenzen/ref-23.jpg', alt: 'Essplatz mit Eckbank und Balkontür, Wohnung in Lauf (Bühl), Beispiel-Inserat' },
+      { src: '/images/referenzen/ref-17.jpg', alt: 'Schlafzimmer mit Einbauschrank, Wohnung in Lauf (Bühl), Beispiel-Inserat' },
+      { src: '/images/referenzen/ref-16.jpg', alt: 'Küche mit grünen Fronten, Wohnung in Lauf (Bühl), Beispiel-Inserat' },
     ],
   },
 };

@@ -23,11 +23,22 @@
  */
 import { useEffect, useRef } from 'react';
 
+/** Gerät über /intern/ ausgeschlossen (localStorage qb_intern = 1)? */
+function intern() {
+  try {
+    return window.localStorage.getItem('qb_intern') === '1';
+  } catch {
+    return false;
+  }
+}
+
 export function track(name, props = {}) {
   if (typeof window === 'undefined') return;
   try {
     const hatProps = Object.keys(props).length > 0;
-    if (typeof window.plausible === 'function') {
+    if (intern()) {
+      // Eigene Besuche: an kein Analyse-Tool senden.
+    } else if (typeof window.plausible === 'function') {
       window.plausible(name, hatProps ? { props } : undefined);
     } else if (typeof window.pirsch === 'function') {
       window.pirsch(name, hatProps ? { meta: props } : undefined);

@@ -60,9 +60,19 @@ export function slugAusAnker(hash) {
   return m && nachSlug.has(m[1]) ? m[1] : null;
 }
 
-/** Alt-Text: Raum + Listing-Titel. */
+/** Objektart und Ort aus dem Titel, z. B. "Wohnung · Lauf (Bühl)" -> "Wohnung in Lauf (Bühl)". */
+const objektUndOrt = (titel) => {
+  const [art, ort] = titel.split(' · ');
+  return ort ? `${art} in ${ort}` : art;
+};
+
+/**
+ * Alt-Text nach der Regel Raum/Motiv, Objektart, Ort, "Beispiel-Inserat",
+ * z. B. "Küche (Erdgeschoss), Einfamilienhaus in Hügelsheim, Beispiel-Inserat".
+ * Die Raumbezeichnung stammt aus dem Manifest (nach Sichtprüfung der Bilder).
+ */
 export const altText = (listing, bild) =>
-  `${bild.raum} – Beispiel-Inserat ${listing.titel.replace(' · ', ', ')}`;
+  `${bild.raum}, ${objektUndOrt(listing.titel)}, Beispiel-Inserat`;
 
 /**
  * Meta-Zeile wie auf Karte und in der Großansicht, z. B.

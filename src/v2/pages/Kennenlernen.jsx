@@ -5,6 +5,7 @@ import { track, useKlickTracking } from '../tracking.js';
 import { Faq } from '../sections/Faq.jsx';
 import { VorherNachher } from '../sections/VorherNachher.jsx';
 import { KennenlernFormular } from '../sections/KennenlernFormular.jsx';
+import { BewertungsZeile, BewertungsKarten, GoogleProfilLink } from '../sections/Bewertungen.jsx';
 import logoWhite from '../../assets/logo/quadratblick-logo-weiss-400.png';
 import k from '../../content/kennenlernen.json';
 import bilder from '../../content/kennenlernen-bilder.json';
@@ -102,13 +103,6 @@ function Video({ welle }) {
   );
 }
 
-function GoogleLink({ children }) {
-  if (k.googleProfilUrl) {
-    return <a href={k.googleProfilUrl} target="_blank" rel="noopener noreferrer">{children}</a>;
-  }
-  return <>{children} <span className="qb-kl-platzhalter">[Link zum Google-Unternehmensprofil]</span></>;
-}
-
 export function Kennenlernen() {
   const welle = useWelle();
   const welleRef = useRef(welle);
@@ -193,16 +187,13 @@ export function Kennenlernen() {
         {/* 3. Vertrauensleiste */}
         <section className="v2-sec tight bg-linen-2 qb-kl-vertrauen" aria-label="Kunden">
           <div className="v2-wrap">
-            <p className="qb-kl-vertrauen-zeile">Diese Immobilienprofis arbeiten bereits mit Quadratblick</p>
+            <p className="qb-kl-vertrauen-zeile">Für diese Immobilienprofis habe ich bereits fotografiert</p>
             <ul className="qb-kl-logos">
               {k.logos.map((l) => (
                 <li key={l.src}><img src={l.src} alt={l.alt} width="420" height="180" loading="lazy" decoding="async" /></li>
               ))}
             </ul>
-            <p className="qb-kl-google">
-              <span className="sterne" aria-hidden="true">★★★★★</span>{' '}
-              <GoogleLink>5,0 von 5 Sternen bei Google · 5 Bewertungen</GoogleLink>
-            </p>
+            <BewertungsZeile verlinkt className="qb-kl-google" />
           </div>
         </section>
 
@@ -255,7 +246,7 @@ export function Kennenlernen() {
               </li>
               <li>
                 <h3>Termin und Aufnahmen</h3>
-                <p>Ich stimme den Termin direkt mit dem Eigentümer ab und fotografiere vor Ort, auch bei wenig Licht und in schwierigen Räumen.</p>
+                <p>Auf Wunsch stimme ich den Termin direkt mit dem Eigentümer ab und fotografiere vor Ort, auch bei wenig Licht und in schwierigen Räumen.</p>
               </li>
               <li>
                 <h3>Fertige Bilder</h3>
@@ -301,20 +292,8 @@ export function Kennenlernen() {
                 )}
               </blockquote>
             )}
-            {k.googleBewertungen.length > 0 ? (
-              <ul className="qb-kl-bewertungen">
-                {k.googleBewertungen.map((b) => (
-                  <li key={b.name + b.text.slice(0, 20)}>
-                    <p className="sterne" aria-label={`${b.sterne} von 5 Sternen`}>{'★'.repeat(b.sterne)}</p>
-                    <p>{b.text}</p>
-                    <p className="name">{b.name}</p>
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="qb-kl-platzhalter">[Platzhalter: Text, Vorname bzw. Name und Sterne exakt wie bei Google, liefert Fabian]</p>
-            )}
-            <p className="qb-kl-alle"><GoogleLink>Alle Bewertungen bei Google</GoogleLink></p>
+            <BewertungsKarten />
+            <p className="qb-kl-alle"><GoogleProfilLink>Alle Bewertungen bei Google</GoogleProfilLink></p>
           </div>
         </section>
 

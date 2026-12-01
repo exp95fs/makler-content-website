@@ -33,6 +33,16 @@ export const SEITEN = {
     index: false,
     robots: 'noindex, nofollow',
   },
+  // Eigene Besuche von der Zählung ausnehmen (localStorage qb_intern). Nicht
+  // verlinkt, nicht in der Sitemap, noindex, nofollow.
+  intern: {
+    pfad: '/intern/',
+    name: 'Intern',
+    title: 'Intern | Quadratblick',
+    description: 'Interne Einstellung für Quadratblick.',
+    index: false,
+    robots: 'noindex, nofollow',
+  },
   nichtGefunden: {
     pfad: '/404.html',
     name: 'Seite nicht gefunden',

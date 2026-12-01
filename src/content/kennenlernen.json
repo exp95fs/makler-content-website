@@ -2,7 +2,7 @@
   "naechsterFreierPlatz": "Februar 2027",
   "plaetzeProMonat": 2,
   "lieferzeitWerktage": 3,
-  "radiusKm": 30,
+  "radiusKm": 25,
   "preisPaket": 249,
   "wertpositionen": [
     { "leistung": "Immobilien-Shooting für ein Objekt Ihrer Wahl", "wert": 350, "art": "regulaer" },
@@ -19,10 +19,10 @@
     "funktion": ""
   },
   "logos": [
-    { "src": "/images/logos/kunde-01.png", "alt": "Sparkasse Bühl ImmobilienCenter" },
-    { "src": "/images/logos/kunde-02.png", "alt": "Bemmann Immobilien" },
-    { "src": "/images/logos/kunde-04.png", "alt": "Arkade-Immobilien Baden-Baden" },
-    { "src": "/images/logos/kunde-03.png", "alt": "Kasper & Neininger Manufaktur-Haus" }
+    { "src": "/images/logos/kunde-01.png", "alt": "Logo Sparkasse Bühl ImmobilienCenter" },
+    { "src": "/images/logos/kunde-02.png", "alt": "Logo Bemmann Immobilien" },
+    { "src": "/images/logos/kunde-04.png", "alt": "Logo Arkade-Immobilien Baden-Baden" },
+    { "src": "/images/logos/kunde-03.png", "alt": "Logo Kasper & Neininger Manufaktur-Haus" }
   ],
   "bildpaare": [
     { "vorher": "vorher-1", "nachher": "nachher-1", "altVorher": "Platzhalter für das Vorher-Bild 1", "altNachher": "Platzhalter für das Nachher-Bild 1" },
@@ -31,8 +31,6 @@
     { "vorher": "vorher-4", "nachher": "nachher-4", "altVorher": "Platzhalter für das Vorher-Bild 4", "altNachher": "Platzhalter für das Nachher-Bild 4" }
   ],
   "portraitAlt": "Platzhalter für das Porträt von Fabian",
-  "googleProfilUrl": "",
-  "googleBewertungen": [],
   "video": {
     "vorhanden": false,
     "mp4": "/media/kennenlernen/interview.mp4",
