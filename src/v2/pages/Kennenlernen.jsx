@@ -15,13 +15,14 @@ import { preis, preisAb } from '../../content/site.js';
  * Kampagnen-Landingpage /kennenlernen für die postalische Akquise (QR-Code
  * auf der Karte). Eine Handlung: das Kennenlernpaket anfragen.
  *
- * Aufbau nach Briefing Version 4.1 (01.12.2026), fünf Abschnitte im
- * Erscheinungsbild der Hauptseite:
+ * Aufbau nach Briefing Version 4.1 (01.12.2026), ergänzt um die Dramaturgie
+ * Problem vor Lösung (08.12.2026), sechs Abschnitte:
  *   1. Einstieg (dunkel) mit Hintergrundbild und drei Vorher-Nachher-Slidern
- *   2. Kurz vorgestellt (hell, Video)
- *   3. Vertrauen (hell, Logos und Bewertungen)
- *   4. Kennenlernpaket (dunkel, Gegenüberstellung)
- *   5. Anfrage (hell, Text links, Formular rechts)
+ *   2. Markt und verpasste Chance (hell, Kennzahlen mit Quellen, Feldversuch)
+ *   3. Kurz vorgestellt (hell, Video)
+ *   4. Vertrauen (hell, Logos und Bewertungen)
+ *   5. Kennenlernpaket (dunkel, Gegenüberstellung, Rechenbeispiel)
+ *   6. Anfrage (hell, Text links, Formular rechts)
  * Ein Raster (.v2-wrap), gleicher Innenabstand je Abschnitt, genau eine H2
  * je Abschnitt im selben Stil, zwei Kartenstile (hell, dunkel).
  *
@@ -33,8 +34,6 @@ import { preis, preisAb } from '../../content/site.js';
 const telHref = `tel:${k.telefon.replace(/[^\d+]/g, '')}`;
 const gesamt = k.wertpositionen.reduce((s, w) => s + (w.wert || 0), 0);
 const vorteil = gesamt - k.preisPaket;
-const plaetze = `${k.plaetzeProMonat} ${k.plaetzeProMonat === 1 ? 'Platz' : 'Plätze'}`;
-const kapazitaet = `Nur ${plaetze} pro Monat · Nächster freier Platz: ${k.naechsterFreierPlatz}`;
 
 const PAARE = k.bildpaare.map((p) => ({
   label: p.label,
@@ -42,6 +41,17 @@ const PAARE = k.bildpaare.map((p) => ({
   nachher: { meta: bilder[p.nachher], alt: p.altNachher },
 }));
 const SLIDER = '(max-width: 760px) calc(100vw - 40px), 33vw';
+
+// Rechenbeispiel Provision (Abschnitt 5), ausdrücklich nur illustrativ
+const bsp = k.beispielRechnung;
+const provision = Math.round((bsp.kaufpreis * bsp.provisionProzent) / 100);
+const anteil = ((k.preisPaket / provision) * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 });
+const fv = k.markt.feldversuch;
+const zahl = (n) => n.toLocaleString('de-DE');
+const plus = Math.round((fv.profi / fv.amateur - 1) * 100);
+
+/** Hochgestellte Fußnotennummer. */
+const Fn = ({ n }) => <sup className="qb-kl-fn">{n}</sup>;
 
 /** Bild eines Beispiel-Inserats, z. B. "wohnung-lauf-01". */
 const beispielBild = (kennung) => {
@@ -172,8 +182,8 @@ export function Kennenlernen() {
                 <p className="v2-eyebrow on-dark">Für Maklerbüros in Bühl, Baden-Baden, Achern und Umgebung</p>
                 <h1 id="kl-titel" className="v2-h-display v2-h-lg">Die wichtigste Besichtigung findet ohne Sie statt.</h1>
                 <p className="v2-lead on-dark">
-                  Interessenten entscheiden heute am Bildschirm, ob sie Ihr Objekt besichtigen. Professionelle
-                  Immobilienfotos sorgen dafür, dass Ihr Inserat diesen ersten Eindruck gewinnt.
+                  Ob ein Interessent Ihr Objekt besichtigt, entscheidet er heute am Bildschirm, oft schon in
+                  der Ergebnisliste. Professionelle Fotos geben Ihrem Inserat dort die bessere Chance.
                 </p>
               </div>
               <div className="qb-kl-einstieg-handlung">
@@ -182,7 +192,7 @@ export function Kennenlernen() {
                 </ul>
                 <a className="v2-btn" href="#angebot" data-cta="einstieg">Kennenlernpaket ansehen <Arrow /></a>
                 <p className="qb-kl-preiszeile">
-                  {preis(k.preisPaket)} netto statt Gesamtwert ab {preis(gesamt)} · nur {plaetze} pro Monat
+                  {preis(k.preisPaket)} netto statt Gesamtwert ab {preis(gesamt)}
                 </p>
               </div>
             </div>
@@ -191,18 +201,79 @@ export function Kennenlernen() {
           <div className="v2-wrap">
             <div className="qb-kl-slider">
               {PAARE.map((p, i) => (
-                <figure key={p.label}>
+                <div key={p.label}>
                   <VorherNachher vorher={p.vorher} nachher={p.nachher} beschriftung={p.label}
                                  vorrang={i === 0} sizes={SLIDER} />
-                  <figcaption>{p.label}</figcaption>
-                </figure>
+                </div>
               ))}
             </div>
-            <p className="qb-kl-klein on-dark">Vorher: ohne professionelle Ausrüstung und Nachbearbeitung. Nachher: Quadratblick.</p>
+            <p className="qb-kl-slider-text">
+              {k.vorschauBilder
+                ? 'Beispiel: Die Vorher-Ansichten sind nachgestellt. Nachher: Quadratblick.'
+                : 'Alle drei Objekte waren bereits inseriert. Links das bisherige Inseratsbild, eine einfache Handyaufnahme. Rechts die Neuaufnahme desselben Raums mit professioneller Kamera.'}
+            </p>
           </div>
         </section>
 
-        {/* 2. Kurz vorgestellt (hell) */}
+        {/* 2. Erster Eindruck in Zahlen (hell) */}
+        <section className="qb-kl-abschnitt hell-2 qb-kl-markt" aria-labelledby="kl-markt-titel">
+          <div className="v2-wrap">
+            <p className="v2-eyebrow">Der erste Eindruck in Zahlen</p>
+            <h2 id="kl-markt-titel" className="v2-h-display v2-h-md">
+              Der richtige Käufer sollte nicht einfach an Ihrem Inserat vorbeiscrollen.
+            </h2>
+            <p className="qb-kl-text">
+              Die Suche filtert nach Ort, Größe und Preis. Welches der passenden Inserate geöffnet wird,
+              entscheidet dann oft das erste Bild.
+            </p>
+
+            <figure className="qb-kl-karte dunkel qb-kl-beweis">
+              <figcaption>
+                <span className="marke">Feldversuch: dieselbe Wohnung, nur andere Fotos<Fn n={1} /></span>
+                <span className="titel">Fast doppelt so viele Aufrufe</span>
+              </figcaption>
+              <dl className="balken">
+                <div style={{ '--anteil': 1 }}>
+                  <dt>Mit Profifotos</dt>
+                  <dd><span className="balken-fill" aria-hidden="true" /><span className="zahl">{zahl(fv.profi)}</span></dd>
+                </div>
+                <div style={{ '--anteil': fv.amateur / fv.profi }}>
+                  <dt>Mit Amateurfotos</dt>
+                  <dd><span className="balken-fill" aria-hidden="true" /><span className="zahl">{zahl(fv.amateur)}</span></dd>
+                </div>
+              </dl>
+              <p className="fuss">
+                <span className="abzeichen">+{plus} % Aufrufe</span>
+                <span>Derselbe Text, dieselbe Plattform, jeweils elf Tage online. <strong>Was nicht geklickt wird, wird nicht besichtigt.</strong></span>
+              </p>
+            </figure>
+
+            <h3 className="qb-kl-zwischen">Gleichzeitig wird die Ergebnisliste voller</h3>
+            <ul className="qb-kl-kennzahlen">
+              {k.markt.kennzahlen.map((z) => (
+                <li key={z.wert}>
+                  <p className="wert">{z.wert}</p>
+                  <p className="text">{z.text}<Fn n={z.fn} /></p>
+                </li>
+              ))}
+            </ul>
+
+            <p className="qb-kl-schluss">
+              <span>Den Markt können Sie nicht ändern.</span>
+              <span>Die Aufmerksamkeit, die Ihr Inserat erhält, schon.</span>
+            </p>
+
+            <p className="qb-kl-fussnoten">
+              {k.markt.fussnoten.map((f) => (
+                <span key={f.nr}>
+                  <sup>{f.nr}</sup> <a href={f.link} target="_blank" rel="noopener noreferrer">{f.name}</a>: {f.text}{' '}
+                </span>
+              ))}
+            </p>
+          </div>
+        </section>
+
+        {/* 3. Kurz vorgestellt (hell) */}
         <section className="qb-kl-abschnitt hell qb-kl-vorstellung" aria-labelledby="kl-video-titel">
           <div className="v2-wrap qb-kl-zwei">
             <div className="text">
@@ -237,8 +308,8 @@ export function Kennenlernen() {
           <div className="v2-wrap">
             <h2 id="kl-angebot-titel" className="v2-h-display v2-h-md">Ihr Kennenlernpaket</h2>
             <p className="qb-kl-text on-dark">
-              Ein Objekt Ihrer Wahl, gern auch eines, das schon länger online ist, dazu Aufnahmen Ihres
-              Teams und Ihres Büros und ein persönliches Kennenlernen vor Ort.
+              Testen Sie den Unterschied an einem eigenen Objekt, gern an einem, das schon länger online
+              ist. Dazu Aufnahmen Ihres Teams und Ihres Büros und ein persönliches Kennenlernen vor Ort.
             </p>
 
             <div className="qb-kl-gegenueber">
@@ -264,16 +335,21 @@ export function Kennenlernen() {
                     <p className="preis">{preis(k.preisPaket)}<span className="netto"> netto</span></p>
                     <p className="abzeichen">Sie sparen ab {preis(vorteil)}*</p>
                   </div>
-                  <p className="kapazitaet">{kapazitaet}</p>
+                  <p className="relation">
+                    <span className="anteil">≈ {anteil}{' '}%</span>
+                    <span>einer Nettoprovision von {preis(provision)}<br />
+                      (Beispiel: {preis(bsp.kaufpreis)} Kaufpreis, {bsp.provisionProzent}{' '}%)**</span>
+                  </p>
                 </div>
               </div>
             </div>
 
-            <p className="qb-kl-klein on-dark">* Team- und Büroaufnahmen gibt es nur im Kennenlernpaket, nicht einzeln. Der Gegenwert ist kalkulatorisch.</p>
-            <p className="qb-kl-klein on-dark">
+            <p className="qb-kl-fussnoten on-dark">
               Einmalig pro Maklerbüro · Objekt bis {k.radiusKm} km um Bühl · Anfrage innerhalb von 30 Tagen nach
-              Erhalt Ihrer Karte · Objekt-Shooting bis 8 Wochen nach dem Kennenlernen · Danach reguläre Preise
-              ab {preis(preisAb)} netto, kein Abo, keine Bindung
+              Erhalt Ihrer Karte · Shooting bis 8 Wochen nach dem Kennenlernen · Danach reguläre Preise
+              ab {preis(preisAb)} netto, kein Abo, keine Bindung.{' '}
+              <span>* Team- und Büroaufnahmen gibt es nur im Kennenlernpaket, der Gegenwert ist kalkulatorisch.</span>{' '}
+              <span>** Rechenbeispiel mit angenommenen Werten, keine Aussage über Ihre Provision oder einen Verkaufserfolg.</span>
             </p>
           </div>
         </section>
@@ -290,7 +366,6 @@ export function Kennenlernen() {
               <ol className="qb-kl-schritte">
                 {SCHRITTE.map((s) => <li key={s}>{s}</li>)}
               </ol>
-              <p className="qb-kl-kapazitaet">{kapazitaet}</p>
               <p className="qb-kl-direkt">Lieber direkt anrufen: <a href={telHref}>{k.telefon}</a></p>
             </div>
             <KennenlernFormular welle={welle} titelId="kl-anfrage-titel" />
