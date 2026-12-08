@@ -9,6 +9,32 @@
     { "leistung": "3 bis 4 Aufnahmen Ihres Büros", "wert": 100, "art": "gegenwert" },
     { "leistung": "Persönliches Kennenlernen vor Ort", "wert": null, "art": "inklusive" }
   ],
+  "beispielRechnung": { "kaufpreis": 400000, "provisionProzent": 3 },
+  "markt": {
+    "kennzahlen": [
+      { "wert": "+19,7 %", "text": "Angebote auf ImmoScout24", "fn": 2 },
+      { "wert": "−1,4 %", "text": "Nutzer im selben Zeitraum", "fn": 2 },
+      { "wert": "95 Tage", "text": "Vermarktungsdauer Einfamilienhaus", "fn": 3 }
+    ],
+    "feldversuch": { "profi": 1333, "amateur": 680 },
+    "fussnoten": [
+      {
+        "nr": 1, "name": "Hofpointner 2017, FH Kufstein Tirol",
+        "text": "Kaufwohnung in Salzburg, Online-Besuche der Anzeige; ein Objekt, drei Zeiträume Dez. 2016 bis Apr. 2017, kein zeitgleicher Test, keine Prognose für Ihr Objekt.",
+        "link": "https://www.immomotion.at/wp-content/uploads/2019/01/Wahrnehmung-und-Wirkung-von-Immobilien-Bildern.pdf"
+      },
+      {
+        "nr": 2, "name": "Scout24, Quartalsmitteilung Q3/2026",
+        "text": "Listings in Deutschland (alle Objektarten inkl. Miete) und Website-Nutzer, Q3/2026 gegenüber Q3/2025.",
+        "link": "https://www.scout24.com/media/scout24/Investor_Relations/Berichte_und_Praesentationen/2026/261104_Scout24_Bericht_Q3_2026_DE.pdf"
+      },
+      {
+        "nr": 3, "name": "GREIX Q3/2026, Kiel Institut",
+        "text": "Dauer bis zur Deaktivierung des Inserats, vierter Anstieg in Folge, Durchschnitt der erfassten Städte; nicht Verkaufsdauer, keine Auswertung für Mittelbaden.",
+        "link": "https://www.kielinstitut.de/de/publikationen/greix-kaufpreisindex-q3-2026-immobilienmarkt-kuehlt-weiter-ab-20408/"
+      }
+    ]
+  },
   "telefon": "+49 159 04692843",
   "einstiegBild": "/images/hero/hero-wohnbereich.jpg",
   "logos": [
@@ -17,25 +43,22 @@
     { "quelle": "/images/logos/kunde-04.png", "src": "/images/logos/kunde-04-zuschnitt.png", "alt": "Logo Arkade-Immobilien Baden-Baden", "hoehe": 46 },
     { "quelle": "/images/logos/kunde-03.png", "src": "/images/logos/kunde-03-zuschnitt.png", "alt": "Logo Kasper & Neininger Manufaktur-Haus", "hoehe": 44 }
   ],
-  "vorschauBilder": true,
+  "vorschauBilder": false,
   "bildpaare": [
     {
-      "label": "Wenig Tageslicht", "vorher": "paar-1-vorher", "nachher": "paar-1-nachher",
-      "vorschauQuelle": "wohnung-baden-baden-altbau-02",
-      "altVorher": "Simulierte Vorher-Ansicht: Wohnbereich mit Klinkerwand, dunkel und flau",
-      "altNachher": "Nachher: heller Wohnbereich mit Klinkerwand, Altbauwohnung in Baden-Baden"
+      "label": "Vergleich 1: Wohnzimmer mit Kamin", "vorher": "paar-1-vorher", "nachher": "paar-1-nachher",
+      "altVorher": "Vorher: Bild aus dem bisherigen Inserat, Wohnzimmer mit Kamin und Fensterfront",
+      "altNachher": "Nachher: Neuaufnahme von Quadratblick, Wohnzimmer mit Kamin und Fensterfront"
     },
     {
-      "label": "Gerade Linien", "vorher": "paar-2-vorher", "nachher": "paar-2-nachher",
-      "vorschauQuelle": "wohnung-baden-baden-dg-03",
-      "altVorher": "Simulierte Vorher-Ansicht: Wohnbereich mit offenem Dachstuhl, dunkel und flau",
-      "altNachher": "Nachher: Wohnbereich mit offenem Dachstuhl, Dachgeschosswohnung in Baden-Baden"
+      "label": "Vergleich 2: Wohnraum im Dachgeschoss", "vorher": "paar-2-vorher", "nachher": "paar-2-nachher",
+      "altVorher": "Vorher: Bild aus dem bisherigen Inserat, Wohnraum im Dachgeschoss mit Holzdecke",
+      "altNachher": "Nachher: Neuaufnahme von Quadratblick, Wohnraum im Dachgeschoss mit Holzdecke"
     },
     {
-      "label": "Außenansicht", "vorher": "paar-3-vorher", "nachher": "paar-3-nachher",
-      "vorschauQuelle": "wohnung-lauf-18",
-      "altVorher": "Simulierte Vorher-Ansicht: Außenansicht mit Holzfassade, dunkel und flau",
-      "altNachher": "Nachher: Außenansicht mit Holzfassade, Wohnung in Lauf (Bühl)"
+      "label": "Vergleich 3: Wohnzimmer mit Balkontür", "vorher": "paar-3-vorher", "nachher": "paar-3-nachher",
+      "altVorher": "Vorher: Bild aus dem bisherigen Inserat, Wohnzimmer mit Fernsehwand und Balkontür",
+      "altNachher": "Nachher: Neuaufnahme von Quadratblick, Wohnzimmer mit Fernsehwand und Balkontür"
     }
   ],
   "video": {

@@ -1,74 +1,69 @@
 {
  "paar-1-nachher": {
-  "basis": "/images/beispiele/wohnung-baden-baden-altbau-02",
+  "basis": "/images/opt/kennenlernen-paar-1-nachher",
   "breiten": [
-   320,
    640,
    960,
-   1600
+   1440,
+   1920
   ],
-  "fallback": 960,
-  "width": 7040,
+  "fallback": 1440,
+  "width": 7038,
   "height": 4692
  },
  "paar-1-vorher": {
-  "basis": "/images/opt/kennenlernen-paar-1-vorschau-vorher",
+  "basis": "/images/opt/kennenlernen-paar-1-vorher",
   "breiten": [
-   320,
    640,
-   960,
-   1600
+   960
   ],
   "fallback": 960,
-  "width": 1600,
-  "height": 1066
+  "width": 1184,
+  "height": 788
  },
  "paar-2-nachher": {
-  "basis": "/images/beispiele/wohnung-baden-baden-dg-03",
+  "basis": "/images/opt/kennenlernen-paar-2-nachher",
   "breiten": [
-   320,
    640,
    960,
-   1600
+   1440,
+   1920
   ],
-  "fallback": 960,
-  "width": 7040,
+  "fallback": 1440,
+  "width": 7038,
   "height": 4692
  },
  "paar-2-vorher": {
-  "basis": "/images/opt/kennenlernen-paar-2-vorschau-vorher",
+  "basis": "/images/opt/kennenlernen-paar-2-vorher",
   "breiten": [
-   320,
    640,
    960,
-   1600
+   1440,
+   1920
   ],
-  "fallback": 960,
-  "width": 1600,
-  "height": 1066
+  "fallback": 1440,
+  "width": 2048,
+  "height": 1364
  },
  "paar-3-nachher": {
-  "basis": "/images/beispiele/wohnung-lauf-18",
+  "basis": "/images/opt/kennenlernen-paar-3-nachher",
   "breiten": [
-   320,
    640,
    960,
-   1600
+   1440,
+   1920
   ],
-  "fallback": 960,
-  "width": 3000,
-  "height": 2000
+  "fallback": 1440,
+  "width": 2998,
+  "height": 1998
  },
  "paar-3-vorher": {
-  "basis": "/images/opt/kennenlernen-paar-3-vorschau-vorher",
+  "basis": "/images/opt/kennenlernen-paar-3-vorher",
   "breiten": [
-   320,
-   640,
-   960,
-   1600
+   640
   ],
-  "fallback": 960,
-  "width": 1600,
-  "height": 1067
+  "fallback": 640,
+  "width": 832,
+  "height": 554
  }
 }

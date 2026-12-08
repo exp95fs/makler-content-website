@@ -3109,7 +3109,89 @@ main section[tabindex="-1"]:focus { outline: none; }
 }
 .qb-vn:has(input:focus-visible) { outline: 3px solid var(--terra-soft); outline-offset: 3px; }
 
-/* 2. Kurz vorgestellt ------------------------------------------------ */
+/* 2. Erster Eindruck in Zahlen ---------------------------------------- */
+.qb-kl-markt h2 { margin-top: 14px; max-width: 24ch; }
+.qb-kl-fn { margin-left: 1px; font-size: 0.68em; font-weight: 600; line-height: 0; vertical-align: super; color: inherit; opacity: 0.75; }
+
+/* Hervorgehobener Balkenvergleich (dunkle Karte auf hellem Grund) */
+.qb-kl-karte.dunkel.qb-kl-beweis { margin: var(--kl-luft) 0 0; background: var(--ink); border-color: var(--ink); padding: clamp(24px, 3.4vw, 44px); }
+.qb-kl-beweis figcaption { display: grid; gap: 8px; }
+.qb-kl-beweis .marke {
+  font-size: 11.5px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--terra-soft);
+}
+.qb-kl-beweis .titel {
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 3.4vw, 2.6rem);
+  line-height: 1.1; letter-spacing: -0.025em; color: var(--linen);
+}
+.qb-kl-beweis .balken { margin: clamp(22px, 3vw, 34px) 0 0; display: grid; gap: clamp(16px, 2vw, 22px); }
+.qb-kl-beweis .balken dt { font-size: 14.5px; font-weight: 600; color: rgba(243, 238, 229, 0.86); }
+.qb-kl-beweis .balken dd { margin: 8px 0 0; display: flex; align-items: center; gap: 14px; }
+.qb-kl-beweis .balken-fill {
+  display: block; height: clamp(22px, 3vw, 34px); border-radius: 0 6px 6px 0;
+  width: calc((100% - 5.2em) * var(--anteil)); background: var(--terra);
+  transform-origin: left center;
+}
+.qb-kl-beweis .balken div + div .balken-fill { background: rgba(243, 238, 229, 0.32); }
+.qb-kl-beweis .zahl {
+  flex: none; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.4rem, 2.6vw, 2rem);
+  line-height: 1; color: var(--linen); font-variant-numeric: tabular-nums;
+}
+.qb-kl-beweis .balken div + div .zahl { color: rgba(243, 238, 229, 0.7); }
+.qb-kl-beweis .fuss {
+  margin: clamp(20px, 2.6vw, 28px) 0 0; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 16px;
+  font-size: 14.5px; line-height: 1.5; color: rgba(243, 238, 229, 0.8);
+}
+.qb-kl-beweis .abzeichen {
+  flex: none; padding: 7px 13px; border-radius: 999px; background: var(--terra-deep); color: #fff; font-weight: 700; font-size: 13.5px;
+}
+@media (prefers-reduced-motion: no-preference) {
+  .qb-kl-beweis .balken-fill { animation: qb-balken 0.9s var(--ease-out) both; animation-timeline: view(); animation-range: entry 10% cover 35%; }
+}
+@keyframes qb-balken { from { transform: scaleX(0.04); } to { transform: scaleX(1); } }
+
+/* Marktzahlen als ruhige Zeile, ohne Karten */
+.qb-kl-zwischen {
+  margin-top: clamp(32px, 4vw, 48px) !important; font-size: 13px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-soft);
+}
+.qb-kl-kennzahlen {
+  list-style: none; margin: 14px 0 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  border-top: 1px solid var(--line); border-bottom: 1px solid var(--line);
+}
+.qb-kl-kennzahlen li { padding: 16px 12px 16px 0; }
+.qb-kl-kennzahlen li + li { padding-left: clamp(12px, 2vw, 24px); border-left: 1px solid var(--line); }
+.qb-kl-kennzahlen .wert {
+  margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.3rem, 3vw, 2.1rem);
+  line-height: 1.05; letter-spacing: -0.02em; color: var(--terra-deep); font-variant-numeric: tabular-nums; white-space: nowrap;
+}
+.qb-kl-kennzahlen .text { margin: 6px 0 0; font-size: clamp(12.5px, 1.4vw, 14.5px); line-height: 1.4; color: var(--text); }
+
+.qb-kl-schluss {
+  margin: clamp(40px, 5vw, 64px) 0 0; max-width: none;
+  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.6rem, 3.6vw, 2.75rem);
+  line-height: 1.18; letter-spacing: -0.025em; color: var(--text);
+}
+.qb-kl-schluss span { display: block; text-wrap: balance; }
+.qb-kl-schluss span + span { margin-top: 0.1em; color: var(--terra); }
+.qb-kl-beweis .fuss strong { color: var(--linen-2); font-weight: 600; }
+
+/* Fußnoten: ein Absatz über die volle Breite */
+.qb-kl-fussnoten { margin: 22px 0 0; font-size: 12px; line-height: 1.55; color: var(--text-soft); max-width: none; }
+.qb-kl-fussnoten sup { font-size: 0.8em; }
+.qb-kl-fussnoten a { color: inherit; text-underline-offset: 2px; }
+.qb-kl-fussnoten a:hover { color: var(--terra-deep); }
+.qb-kl-fussnoten a:focus-visible { outline: 2px solid var(--terra); outline-offset: 2px; border-radius: 2px; }
+.qb-kl-fussnoten.on-dark { color: rgba(243, 238, 229, 0.7); }
+
+/* Slider: ein Satz statt Bildunterschriften */
+.qb-kl-slider-text { margin: 22px 0 0; max-width: 80ch; font-size: 14.5px; line-height: 1.6; color: rgba(243, 238, 229, 0.82); }
+
+/* 5. Anteil an einer Beispielprovision (in der Paketkarte) */
+.qb-kl-karte .relation { margin: 14px 0 0; display: flex; align-items: center; gap: 12px; font-size: 13.5px; line-height: 1.45; color: var(--text-soft); }
+.qb-kl-karte .relation .anteil { flex: none; font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; color: var(--terra-deep); }
+
+/* 3. Kurz vorgestellt ------------------------------------------------ */
 .qb-kl-video { position: relative; aspect-ratio: 16 / 9; overflow: hidden; border-radius: var(--kl-radius); background: var(--ink); }
 .qb-kl-video picture, .qb-kl-video img, .qb-kl-video video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .qb-kl-video .play {
