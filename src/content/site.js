@@ -43,40 +43,18 @@ export const images = {
     { src: '/images/logos/kunde-04.png', alt: 'Logo Arkade-Immobilien Baden-Baden' },
     { src: '/images/logos/kunde-05.png', alt: 'Logo Schwarzwaldschick' },
   ],
-  // Bildstrecke im Leistungsversprechen: ein Hauptbild und zwei kleinere,
-  // versetzt darüber gelegt, von Fabian gewählt (Bild 1 groß, Bild 2
-  // rechts, Bild 3 unten). 3:2, 1800 px.
-  strecke: {
-    label: 'Beispiel-Bildstrecke',
-    bilder: [
-      { src: '/images/referenzen/ref-23.jpg', alt: 'Essplatz mit Eckbank und Balkontür, Wohnung in Lauf (Bühl), Beispiel-Inserat' },
-      { src: '/images/referenzen/ref-17.jpg', alt: 'Schlafzimmer mit Einbauschrank, Wohnung in Lauf (Bühl), Beispiel-Inserat' },
-      { src: '/images/referenzen/ref-16.jpg', alt: 'Küche mit grünen Fronten, Wohnung in Lauf (Bühl), Beispiel-Inserat' },
-    ],
-  },
 };
 
 // Die Beispiel-Inserate (Referenz-Sektion) kommen nicht von hier, sondern
 // aus src/content/beispiele.json, erzeugt von scripts/referenzen.py.
 
 /* ------------------------------------------------------------------ *
- * Kennzahlen unter dem Hero
- * Werte und Quellenhinweis wörtlich wie im bisherigen Onepager, auf
- * ausdrücklichen Wunsch von Fabian wieder eingesetzt. Das kurze erste
- * Label ist bewusst zweizeilig (\n), damit alle vier Zellen gleich
- * gefüllt sind und Zahl und Label in jeder Zelle mittig sitzen.
- * TODO: Angabe durch Fabian bestätigen - Primärquellen der Werte
- * dokumentieren (KB: keine Wirkungsclaims ohne verifizierbare Quelle).
+ * Kennzahlen unter dem Hero: entfernt (Dezember 2026, Phase 1).
+ * Die vier Werte (+403 %, ~32 %, 73 %, 9 %) hatten keine Einzelquelle,
+ * waren überwiegend international und betrafen meist Video. KB-Regel:
+ * Wirkungsaussagen nur mit verifizierbarer Primärquelle. Belegte Werte
+ * mit Fußnote kommen in Phase 2 aus src/content/kennenlernen.json.
  * ------------------------------------------------------------------ */
-export const kennzahlen = [
-  { wert: 403, prefix: '+', suffix: ' %', label: 'mehr Anfragen\nmit Video' },
-  { wert: 32, prefix: '~', suffix: ' %', label: 'schnellere Vermittlung mit Profi-Fotos' },
-  { wert: 73, prefix: '', suffix: ' %', label: 'der Verkäufer bevorzugen Makler, die Video nutzen' },
-  { wert: 9, prefix: 'nur ', suffix: ' %', label: 'der Makler machen objektspezifische Videos' },
-];
-
-export const kennzahlenQuelle = 'Quellen: NAR, Redfin/VHT, Branchenstudien (überwiegend international). '
-  + 'Die Größenordnung ist auf den deutschen Markt übertragbar, in dem Video noch kaum genutzt wird.';
 
 /* ------------------------------------------------------------------ *
  * Foto-Objektklassen
@@ -85,9 +63,9 @@ export const kennzahlenQuelle = 'Quellen: NAR, Redfin/VHT, Branchenstudien (übe
  * schützt den Produktionsaufwand, nicht die Bildqualität. Keine Trennung
  * in Basis- und Premiumqualität.
  *
- * Eingeordnet wird nach Objekttyp. `richtwert` dient nur der groben
- * Orientierung. Preise, Hero, Konfigurator, FAQ und strukturierte Daten
- * lesen alle von hier.
+ * Eingeordnet wird nur nach Objekttyp. Öffentliche Quadratmeterangaben
+ * sind auf Wunsch von Fabian entfallen (09.12.2026). Preise, Hero,
+ * Konfigurator, FAQ und strukturierte Daten lesen alle von hier.
  *
  * `stunden` steuert nur die Terminplanung im Buchungsworkflow.
  * ------------------------------------------------------------------ */
@@ -95,7 +73,6 @@ export const fotoklassen = [
   {
     key: 'wohnung',
     name: 'Wohnung',
-    richtwert: 'bis ca. 120 m²',
     beschreibung: 'Eine Wohnung innerhalb eines Mehrparteiengebäudes.',
     bilder: 'ca. 15 bis 20 Bilder',
     foto: 350,
@@ -106,7 +83,6 @@ export const fotoklassen = [
   {
     key: 'einfamilienhaus',
     name: 'Einfamilienhaus',
-    richtwert: 'ca. 120–250 m²',
     beschreibung: 'Inklusive Doppelhaushälfte und Reihenhaus.',
     bilder: 'ca. 20 bis 30 Bilder',
     foto: 450,
@@ -118,8 +94,7 @@ export const fotoklassen = [
     // Schlüssel dieser Klasse im Referenz-Manifest (Beispiel-Inserate)
     manifestKlasse: 'mehrparteienhaus',
     name: 'Mehrparteienhaus & große Objekte',
-    richtwert: 'ab ca. 250 m² oder mehrere Wohneinheiten',
-    beschreibung: 'Zum Beispiel Mehrfamilienhaus, Villa oder Haus mit Einliegerwohnung.',
+    beschreibung: 'Mehrere Wohneinheiten oder ein großes Objekt, zum Beispiel Mehrfamilienhaus, Villa oder Haus mit Einliegerwohnung.',
     bilder: 'ca. 30 bis 45 Bilder',
     foto: 550,
     stunden: 4,
@@ -133,9 +108,9 @@ export const preisAb = Math.min(...fotoklassen.map((k) => k.foto));
 /**
  * Der Ablauf einer Produktion in sechs Schritten, wie im bisherigen
  * Onepager. Alle Texte bewusst gleich lang (Überschrift und zwei Zeilen
- * auf dem Desktop), damit die Abstände gleich bleiben. Korrigiert: keine
- * Eigentümerkoordination als Standard (erst bei eingespielter
- * Zusammenarbeit und auf Wunsch), kein zugesagter Liefertermin.
+ * auf dem Desktop), damit die Abstände gleich bleiben. Eigentümerabstimmung
+ * nur bei eingespielter Zusammenarbeit und auf Wunsch; Lieferzeit wie in
+ * den AGB (Fotos in der Regel 3 Werktage).
  *
  * TODO: Angabe durch Fabian bestätigen - die technischen Angaben in 04
  * und 05 (Belichtungsreihen, manuelles Blending, Ausblicksoptimierung)
@@ -144,11 +119,11 @@ export const preisAb = Math.min(...fotoklassen.map((k) => k.foto));
  */
 export const ablauf = [
   { t: 'Anfrage', x: 'Sie nennen uns Objekt, Objektklasse und Ihren Wunschtermin. Wir bestätigen Umfang, Preis und Termin persönlich.' },
-  { t: 'Terminabstimmung', x: 'Den Aufnahmetermin stimmen wir mit Ihnen ab. Optional übernehmen wir die Abstimmung direkt mit dem Eigentümer.' },
+  { t: 'Terminabstimmung', x: 'Den Aufnahmetermin stimmen wir mit Ihnen ab. Ist die Zusammenarbeit eingespielt, stimmen wir auf Wunsch direkt mit dem Eigentümer ab.' },
   { t: 'Checkliste zur Vorbereitung', x: 'Vorab erhalten Sie eine verständliche Anleitung, auf Wunsch auch für den Eigentümer. So hält vor Ort nichts auf.' },
   { t: 'Aufnahmen vor Ort', x: 'Alle Räume inkl. Keller, Nebenräume und Außenanlagen. Belichtungsreihen je Raum, abgestimmt auf Licht und Ausblick.' },
   { t: 'High-End-Postproduktion', x: 'Manuelles Blending der Belichtungsreihen, Optimierung der Fensterausblicke, Farb- und Kontrastabstimmung je Bild.' },
-  { t: 'Digitale Bereitstellung', x: 'Die fertigen Aufnahmen erhalten Sie zum vereinbarten Zeitpunkt, einsatzfertig für Exposé, Portale und Ihre Kanäle.' },
+  { t: 'Digitale Bereitstellung', x: 'Die fertigen Fotos erhalten Sie in der Regel innerhalb von 3 Werktagen, einsatzfertig für Exposé, Portale und Ihre Kanäle.' },
 ];
 
 /* ------------------------------------------------------------------ *

@@ -5,11 +5,31 @@
  * Das JSON-LD ist ein @graph mit stabilen @id-Werten. Es enthält nur
  * Angaben, die auch sichtbar auf der Seite stehen: Unternehmen, Person,
  * die Leistung Immobilienfotografie mit den drei Objektklassen und den
- * Zusatzleistungen (Drohnenaufnahmen, Objekt-Kurzvideo). Keine Social-
- * oder Staging-Angebote.
+ * Zusatzleistungen (Drohnenaufnahmen, Objekt-Kurzvideo) und auf der
+ * Startseite die FAQ als FAQPage aus derselben Quelle wie die sichtbare
+ * FAQ (src/content/faq.js). Keine Social- oder Staging-Angebote.
  */
 import { SEITEN } from './seiten.js';
 import { SITE_URL, fotoklassen, ergaenzungen, kontakt } from '../content/site.js';
+import { FRAGEN_START } from '../content/faq.js';
+import { ORTE } from '../content/orte.js';
+
+/**
+ * Google-Unternehmensprofil als Knowledge-Graph-ID (aus dem Kurzlink des
+ * Profils aufgelöst, ohne Tracking-Parameter). Für `hasMap` fehlt noch die
+ * Maps-CID aus dem Unternehmensprofil.
+ */
+const GOOGLE_PROFIL = 'https://www.google.com/search?kgmid=/g/11nqwlv0gv';
+
+/** Einsatzgebiet: Kernorte plus Orte belegter Referenzprojekte. */
+const GEBIET = [
+  ...['Bühl', 'Baden-Baden', 'Achern', 'Sinzheim', 'Bühlertal', 'Hügelsheim']
+    .map((name) => ({ '@type': 'City', name })),
+  { '@type': 'AdministrativeArea', name: 'Mittelbaden' },
+];
+
+const fotopreise = fotoklassen.map((k) => k.foto);
+const PREISSPANNE = `${Math.min(...fotopreise)}–${Math.max(...fotopreise)} € netto`;
 
 const OG_BILD = `${SITE_URL}/og-immobilienfotografie-mittelbaden.jpg`;
 const ID = {
@@ -43,9 +63,12 @@ function graph(key) {
       url: `${SITE_URL}/`,
       logo: `${SITE_URL}/quadratblick-logo.png`,
       image: OG_BILD,
-      description: 'Immobilienfotografie für Makler in Bühl, Baden-Baden, Achern und Mittelbaden.',
+      description: 'Immobilienfotografie, Drohnenaufnahmen und Objektvideos für Maklerbüros in Bühl, Baden-Baden und Achern.',
+      priceRange: PREISSPANNE,
+      knowsAbout: ['Immobilienfotografie', 'Drohnenaufnahmen', 'Immobilienvideo', 'Exposé-Fotografie'],
       email: kontakt.email,
       telephone: '+49 159 0469 2843',
+      vatID: 'DE333789996',
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'Winkel 8',
@@ -55,20 +78,16 @@ function graph(key) {
         addressCountry: 'DE',
       },
       geo: { '@type': 'GeoCoordinates', latitude: 48.6959, longitude: 8.1351 },
-      areaServed: [
-        { '@type': 'City', name: 'Bühl' },
-        { '@type': 'City', name: 'Baden-Baden' },
-        { '@type': 'City', name: 'Achern' },
-        { '@type': 'AdministrativeArea', name: 'Mittelbaden' },
-      ],
+      areaServed: GEBIET,
       founder: { '@id': ID.person },
-      sameAs: [kontakt.instagram],
+      sameAs: [kontakt.instagram, GOOGLE_PROFIL],
       makesOffer: [{ '@id': `${ID.foto}-angebote` }, ...ergaenzungen.map((e) => ({ '@id': `${ID[e.key]}-angebot` }))],
     },
     {
       '@type': 'Person',
       '@id': ID.person,
       name: 'Fabian Schneebiegl',
+      jobTitle: 'Foto- und Videoproduzent für Immobilien',
       worksFor: { '@id': ID.business },
       workLocation: { '@type': 'Place', name: 'Bühl' },
     },
@@ -87,7 +106,7 @@ function graph(key) {
       serviceType: 'Immobilienfotografie',
       description: 'Innen- und Außenaufnahmen für Exposés und Immobilienportale.',
       provider: { '@id': ID.business },
-      areaServed: { '@type': 'AdministrativeArea', name: 'Mittelbaden' },
+      areaServed: GEBIET,
       url: `${SITE_URL}/`,
       hasOfferCatalog: {
         '@type': 'OfferCatalog',
@@ -96,7 +115,7 @@ function graph(key) {
         itemListElement: fotoklassen.map((k) => ({
           '@type': 'Offer',
           name: `Immobilienfotografie ${k.name}`,
-          description: `${k.beschreibung} Richtwert: ${k.richtwert}. ${k.bilder}.`,
+          description: `${k.beschreibung} ${k.bilder}.`,
           price: k.foto,
           priceCurrency: 'EUR',
           priceSpecification: netto(k.foto),
@@ -122,6 +141,24 @@ function graph(key) {
       },
     })),
   ];
+
+  // FAQPage aus derselben Quelle wie die sichtbare FAQ: Startseite aus
+  // faq.js, Ortsseiten aus orte.js
+  const fragen = seite.pfad === '/' ? FRAGEN_START : seite.ort && ORTE[seite.ort].faq;
+  if (fragen) {
+    knoten.push({
+      '@type': 'FAQPage',
+      '@id': `${SITE_URL}${seite.pfad}#faq`,
+      url: `${SITE_URL}${seite.pfad}#faq`,
+      inLanguage: 'de-DE',
+      isPartOf: { '@id': ID.website },
+      mainEntity: Object.values(fragen).map((f) => ({
+        '@type': 'Question',
+        name: f.q,
+        acceptedAnswer: { '@type': 'Answer', text: f.a },
+      })),
+    });
+  }
 
   if (seite.pfad !== '/') {
     knoten.push({

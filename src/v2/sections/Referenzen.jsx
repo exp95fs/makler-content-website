@@ -260,7 +260,7 @@ function Hauptbeispiel({ listing: l, klick }) {
 
 const WISCH = 40;
 
-function Galerie({ listing, start = 0, klasse, schliessen }) {
+export function Galerie({ listing, start = 0, klasse, schliessen }) {
   // Startet bei Bild 1 der Manifest-Reihenfolge, beim Klick auf ein Bild der
   // Zeile an genau diesem Bild.
   const [i, setI] = useState(start);

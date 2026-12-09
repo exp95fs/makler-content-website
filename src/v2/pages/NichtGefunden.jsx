@@ -7,7 +7,7 @@ const ZIELE = [
   ['/#leistungen', 'Leistungen'],
   ['/#referenzen', 'Referenzen'],
   ['/#preise', 'Preise'],
-  ['/#kontakt', 'Unverbindlich anfragen'],
+  ['/#kontakt', 'Objekt anfragen'],
 ];
 
 export function NichtGefunden() {

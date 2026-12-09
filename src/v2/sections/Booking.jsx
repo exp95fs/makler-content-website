@@ -312,7 +312,7 @@ export function Booking() {
                                onChange={() => { setKlasse(k.key); terminReset(); }} />
                         <span className="t">{k.name}</span>
                         <span className="pr"><PreisNetto n={k.foto} brutto /></span>
-                        <span className="p">Richtwert: {k.richtwert}. {k.beschreibung}</span>
+                        <span className="p">{k.beschreibung}</span>
                       </label>
                     ))}
                   </div>

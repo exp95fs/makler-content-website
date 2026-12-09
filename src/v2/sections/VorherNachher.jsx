@@ -14,7 +14,7 @@ import { Bild } from '../ui.jsx';
  * `vorher`/`nachher`: { meta, alt }. `vorrang`: sofort laden (nur der
  * erste Vergleich), sonst lazy.
  */
-export function VorherNachher({ vorher, nachher, beschriftung, vorrang = false, sizes = '100vw' }) {
+export function VorherNachher({ vorher, nachher, beschriftung, vorrang = false, sizes = '100vw', labelVorher = 'Vorher', labelNachher = 'Nachher' }) {
   const [pos, setPos] = useState(50);
   return (
     <div className="qb-vn" style={{ '--pos': `${pos}%` }}>
@@ -24,8 +24,8 @@ export function VorherNachher({ vorher, nachher, beschriftung, vorrang = false, 
       <div className="qb-vn-bild qb-vn-vorher">
         <Bild meta={vorher.meta} alt={vorher.alt} sizes={sizes} vorrang={vorrang} />
       </div>
-      <span className="qb-vn-label links" aria-hidden="true">Vorher</span>
-      <span className="qb-vn-label rechts" aria-hidden="true">Nachher</span>
+      <span className="qb-vn-label links" aria-hidden="true">{labelVorher}</span>
+      <span className="qb-vn-label rechts" aria-hidden="true">{labelNachher}</span>
       <span className="qb-vn-linie" aria-hidden="true"><span className="griff" /></span>
       <input type="range" min="0" max="100" step="1" value={pos}
              onChange={(e) => setPos(Number(e.target.value))}

@@ -10,7 +10,7 @@
  * E-Mail-Adressen, Telefonnummern, Freitexte). Nur feste Schlüssel.
  *
  * Ereignisse (Liste mit Auslösern auch im README):
- *   anfrage_gesendet               anliegen, objektklasse, ergaenzungen, rueckruf (ja/nein)
+ *   anfrage_gesendet               anliegen, objektklasse, quelle (startseite, ortsseite-…)
  *   bestandskunde_anfrage_gesendet objektklasse, ergaenzungen
  *   cta_klick                      ort (hero, navigation, preise, ablauf, zusammenarbeit,
  *                                  einstieg, leiste); auf /kennenlernen zusätzlich welle

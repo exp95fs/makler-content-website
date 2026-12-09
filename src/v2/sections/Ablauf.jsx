@@ -5,10 +5,16 @@ import { ablauf } from '../../content/site.js';
  * Der Ablauf einer Produktion als eigene Sektion, wie im bisherigen
  * Onepager. Texte der Schritte stehen in site.js (`ablauf`), dort auch die
  * Korrekturen zur Eigentümerkoordination und zur Bereitstellung.
+ *
+ * #leistungen und #warum bleiben als Anker erhalten, weil Weiterleitungen
+ * der früheren Unterseiten und alte Links dorthin zeigen.
  */
+
 export function Ablauf() {
   return (
     <section className="v2-sec bg-linen-2" id="ablauf" aria-labelledby="ablauf-titel">
+      <span id="leistungen" className="qb-alt-anker" aria-hidden="true" />
+      <span id="warum" className="qb-alt-anker" aria-hidden="true" />
       <div className="v2-wrap">
         <div className="qb-ablauf">
           <div className="kopf">
@@ -21,7 +27,7 @@ export function Ablauf() {
               den fertigen Bildern.
             </p>
             <div className="ctas" data-reveal>
-              <a className="v2-btn ghost sm" href="#kontakt" data-cta="ablauf">Unverbindlich anfragen</a>
+              <a className="v2-btn ghost sm" href="#kontakt" data-cta="ablauf">Objekt anfragen</a>
               <a className="v2-btn ghost sm" href="#kontakt">Erst kurz sprechen</a>
             </div>
           </div>

@@ -2,18 +2,32 @@ import { useEffect } from 'react';
 import { Magnetic, gsap, prefersReducedMotion } from '../fx.jsx';
 import { Arrow, Bild } from '../ui.jsx';
 import { images, preisAb, preisNetto } from '../../content/site.js';
+import { BewertungsKurz } from './Bewertungen.jsx';
 
 /**
- * Hero des Onepagers. Gestaltung und Texte wie im bisherigen Onepager.
+ * Hero des Onepagers: Optik wie im bisherigen Onepager (Hintergrundbild
+ * mit Zoom und Parallax, Leitsatz "Bilder, die Ihre Objekte herausheben.").
  *
- * Subline wie im bisherigen Onepager (auf Wunsch von Fabian), Region
- * Bühl, Baden-Baden, Achern statt Ortenau.
+ * Die H1 trägt das Suchthema (Immobilienfotografie für Maklerbüros plus
+ * Orte) und steht als Dachzeile; der Leitsatz ist optisch die große
+ * Überschrift, im HTML ein Absatz. Neu gegenüber dem alten Stand: drei
+ * Nutzenzeilen aus der Kampagnenseite und "Objekt anfragen" als
+ * einheitlicher Button. Keine Aussage "schneller vermittelt" (unbelegt).
  *
- * Eyebrow, H1, Lead und CTAs tragen bewusst KEINE
- * Reveal-Animation: sie sind im vorgerenderten HTML sofort sichtbar und
- * verzögern weder die Lesbarkeit noch den Largest Contentful Paint.
- * Das Hintergrundbild zoomt beim Laden leicht aus und läuft mit Parallax.
+ * Eyebrow, Leitsatz, Lead und CTAs tragen bewusst KEINE Reveal-Animation:
+ * sie sind im vorgerenderten HTML sofort sichtbar und verzögern weder die
+ * Lesbarkeit noch den Largest Contentful Paint.
  */
+export const NUTZEN = [
+  'Mehr Aufmerksamkeit und Anfragen für Ihre Inserate',
+  'Weniger Besichtigungen ohne Ergebnis',
+  'Ein starkes Argument im Gespräch mit Eigentümern',
+];
+
+export const Haken = () => (
+  <svg className="haken" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5" /></svg>
+);
+
 export function Hero() {
   useEffect(() => {
     if (prefersReducedMotion()) return undefined;
@@ -32,21 +46,24 @@ export function Hero() {
       </div>
       <div className="v2-hero-scrim" />
       <div className="v2-hero-content">
-        <p className="v2-eyebrow on-dark">Immobilienfotografie · Raum Bühl · Baden-Baden · Achern</p>
-        <h1 id="hero-titel" className="v2-h-display v2-h-xl v2-hero-h" style={{ marginTop: 20 }}>
-          Bilder, die Ihre Objekte herausheben.
+        <h1 id="hero-titel" className="v2-eyebrow on-dark qb-hero-dach">
+          Immobilienfotografie für Maklerbüros in Bühl, Baden-Baden und Achern
         </h1>
-        <p className="v2-lead v2-hero-lead">
-          Professionelle Immobilienfotografie für Maklerbüros im Raum Bühl,
-          Baden-Baden, Achern und Umgebung. Hochwertiger Content, der qualifizierte
-          Anfragen bringt, Ihre Objekte schneller vermittelt und Ihre Marke
-          sichtbar macht.
+        <p className="v2-h-display v2-h-xl v2-hero-h" style={{ marginTop: 20 }}>
+          Bilder, die Ihre Objekte herausheben.
         </p>
+        <p className="v2-lead v2-hero-lead">
+          Fotos, Drohnenaufnahmen und Objektvideos aus einem Termin, einsatzfertig für
+          Exposé und Portale. Zum Festpreis je Objektklasse.
+        </p>
+        <ul className="qb-kl-haken qb-hero-nutzen">
+          {NUTZEN.map((n) => <li key={n}><Haken />{n}</li>)}
+        </ul>
         <p className="v2-hero-preis">ab {preisNetto(preisAb)}</p>
         <div className="v2-hero-ctas">
           <Magnetic>
             <a className="v2-btn" href="#kontakt" data-cta="hero">
-              Unverbindlich anfragen <Arrow />
+              Objekt anfragen <Arrow />
             </a>
           </Magnetic>
           <Magnetic>
@@ -55,6 +72,7 @@ export function Hero() {
             </a>
           </Magnetic>
         </div>
+        <BewertungsKurz className="qb-start-bew on-dark" />
       </div>
       <div className="v2-hero-scroll" aria-hidden="true">
         <span>Scroll</span>

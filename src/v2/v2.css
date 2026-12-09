@@ -2872,7 +2872,6 @@ main section[tabindex="-1"]:focus { outline: none; }
 /* ---------- Preise: Preisanker, Richtwert, Hinweis, Zusatzaufwand ---------- */
 .v2-hero-preis { margin: 18px 0 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.05rem, 1.5vw, 1.25rem); letter-spacing: -0.01em; color: var(--linen); }
 .v2-hero-preis + .v2-hero-ctas { margin-top: 26px; }
-.qb-paket .richtwert { margin: 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--text); }
 .qb-pakete-hinweis { margin: clamp(16px, 2vw, 22px) 0 0; max-width: 78ch; font-size: 13.5px; line-height: 1.65; color: var(--text-soft); }
 .qb-ergaenzung .zusatz { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: 13.5px; line-height: 1.6; color: var(--text-soft); }
 .qb-ergaenzung .zusatz b { color: var(--text); font-weight: 700; }
@@ -3073,7 +3072,7 @@ main section[tabindex="-1"]:focus { outline: none; }
 .qb-kl-slider figure { margin: 0; }
 .qb-kl-slider figcaption { margin-top: 12px; font-size: 14.5px; font-weight: 600; color: var(--linen); }
 .qb-kl-einstieg .qb-kl-klein { margin-top: 24px; }
-@media (min-width: 760px) { .qb-kl-slider { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); } }
+@media (min-width: 760px) { .qb-kl-slider { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); } }
 
 /* Vorher-Nachher-Slider */
 .qb-vn {
@@ -3297,3 +3296,416 @@ main section[tabindex="-1"]:focus { outline: none; }
   .qb-kl-fuss { padding-bottom: 92px; }
 }
 @media (prefers-reduced-motion: reduce) { .qb-kl-leiste { transition: none; } }
+
+/* ===================================================================
+   Startseite nach CRO-Konzept (09.12.2026) und Ortsseiten
+   Nutzt die Bausteine der Kampagnenseite (.qb-kl-kennzahlen,
+   .qb-kl-beweis, .qb-kl-schluss, .qb-kl-slider, .qb-kl-leiste); deren
+   Variablen gelten hier über .v2-sec bzw. die eigenen Abschnitte.
+   =================================================================== */
+.v2-sec, .qb-start-hero, .qb-start-vertrauen {
+  --kl-radius: 10px;
+  --kl-luft: clamp(28px, 3.4vw, 44px);
+}
+
+/* Hero (alte Optik) mit Nutzenzeilen; H1 als Dachzeile */
+.qb-hero-dach { margin: 0; }
+.qb-hero-nutzen { margin-top: 24px; }
+.qb-hero-nutzen li { color: var(--linen); }
+.qb-hero-nutzen .haken { flex: none; margin-top: 2px; color: var(--terra-soft); }
+.qb-start-bew.on-dark, .qb-start-bew.on-dark a { color: var(--linen); }
+
+/* Abstand zwischen Abschnittskopf und Inhalt (neue Abschnitte) */
+.v2-sec-head.qb-kopf-abstand + * { margin-top: clamp(36px, 4.5vw, 60px); }
+
+/* 2. Vertrauensleiste */
+.qb-start-vertrauen { padding: clamp(40px, 5vw, 64px) 0; background: var(--linen-2); color: var(--text); border-bottom: 1px solid var(--line); }
+.qb-start-vertrauen-titel {
+  margin: 0; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
+  text-transform: uppercase; color: var(--text-soft);
+}
+.qb-start-vertrauen .qb-bew-kurz { justify-content: center; margin-top: 14px; }
+
+/* 3+4. Markt und Feldversuch */
+.qb-start-markt .qb-kl-kennzahlen { margin-top: clamp(8px, 1.5vw, 20px); }
+.qb-kl-karte { border: 1px solid var(--line); border-radius: var(--kl-radius); }
+@media (max-width: 600px) {
+  .qb-start-markt .qb-kl-kennzahlen { grid-template-columns: minmax(0, 1fr); }
+  .qb-start-markt .qb-kl-kennzahlen li + li { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+}
+
+/* 5. Vorher-Nachher */
+.qb-start-vn .v2-sec-head h2 { color: var(--linen); }
+.qb-start-vn-cta { margin-top: 28px; }
+
+/* Vier Punkte zur Zusammenarbeit (Ortsseiten) */
+.qb-start-vorteile { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(20px, 2.6vw, 32px); }
+.qb-start-vorteile h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.25; color: var(--text); }
+.qb-start-vorteile p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--text-soft); }
+.qb-start-vorteile li { padding: clamp(20px, 2.4vw, 28px); background: var(--linen); border: 1px solid var(--line); border-radius: 10px; }
+@media (min-width: 820px) {
+  .qb-start-vorteile.vier { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1200px) { .qb-start-vorteile.vier { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+
+/* 9. Preise: Rechenbeispiel Provision */
+.qb-pakete-provision { margin: 22px 0 0; font-size: 15.5px; font-weight: 600; line-height: 1.55; color: var(--text); }
+
+/* 12. Formular: Hilfetext, Vorauswahl aus der Preiskachel */
+.v2-form .hilfe { display: block; margin-top: 6px; font-size: 13px; line-height: 1.45; color: var(--text-soft); }
+.v2-form-auswahl { margin: 0 0 18px; font-size: 14px; }
+.qb-link-knopf {
+  background: none; border: 0; padding: 0; color: inherit; font: inherit; text-decoration: underline;
+  text-underline-offset: 3px; cursor: pointer;
+}
+.qb-link-knopf:focus-visible { outline: 2px solid var(--terra-soft); outline-offset: 2px; }
+
+/* Ortsseiten */
+.qb-ort-refs { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(32px, 4vw, 48px); }
+@media (min-width: 900px) { .qb-ort-refs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.qb-ort-ref .bilder { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.qb-ort-ref .bilder picture { display: block; min-width: 0; }
+.qb-ort-ref img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
+.qb-ort-ref .meta { margin: 4px 0 0; font-size: 14px; color: var(--text-soft); }
+.qb-ort-mehr { margin: 28px 0 0; }
+.qb-ort-mehr a { color: var(--terra-deep); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
+.qb-ort-stimme { margin: clamp(40px, 5vw, 64px) 0 0; max-width: 62ch; }
+.qb-ort-stimme blockquote { margin: 10px 0 0; }
+.qb-ort-stimme blockquote p { margin: 0; font-family: var(--font-display); font-size: clamp(1.15rem, 2vw, 1.4rem); line-height: 1.4; color: var(--text); }
+.qb-ort-stimme figcaption { margin-top: 10px; font-size: 14px; color: var(--text-soft); }
+.qb-ort-preise { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.qb-ort-preise li {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2px 16px; align-items: baseline;
+  padding: 16px 0; border-bottom: 1px solid var(--line);
+}
+.qb-ort-preise .name { font-weight: 700; color: var(--text); }
+.qb-ort-preise .was { grid-column: 1; font-size: 14px; color: var(--text-soft); }
+.qb-ort-preise .betrag { grid-column: 2; grid-row: 1 / span 2; font-family: var(--font-display); font-weight: 600; font-size: 1.25rem; color: var(--text); }
+.qb-ort-preise .zusatz .betrag { font-size: 1.05rem; color: var(--text-soft); }
+
+/* Mobile Anfrage-Leiste: Platz unter dem Footer */
+@media (max-width: 760px) { body:has(.qb-anfrage-leiste) .v2-footer { padding-bottom: 92px; } }
+
+/* Smartphone: kürzere Startseite (CRO-Konzept: weniger Scrollstrecke bis
+   zu Preis und Anfrage), ohne Inhalte zu streichen */
+@media (max-width: 760px) {
+  .v2-sec { padding: 64px 0; }
+  .v2-sec.tight { padding: 52px 0; }
+  .qb-start-vorteile { gap: 0; margin-top: 36px; border-top: 1px solid var(--line); }
+  .qb-start-vorteile li { padding: 16px 0; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
+  /* Bewertungen als wischbare Reihe */
+  #bewertungen .qb-bew-karten {
+    display: grid; grid-auto-flow: column; grid-auto-columns: 84%; grid-template-columns: none;
+    gap: 12px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 8px;
+    margin-right: calc(var(--pad) * -1); padding-right: var(--pad);
+  }
+  #bewertungen .qb-bew-karten > li { scroll-snap-align: start; }
+}
+
+
+/* Überarbeitung nach Durchsicht (09.12.2026) */
+.qb-kunden-kompakt { margin-top: clamp(20px, 2.4vw, 28px); }
+.qb-kunden-kompakt > li.qb-kunde { min-height: clamp(92px, 8.5vw, 120px); }
+h2 .w.zeile { display: block; }
+
+.qb-markt-raster { display: grid; gap: clamp(32px, 4vw, 48px); }
+@media (min-width: 1000px) {
+  .qb-markt-raster { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 5vw, 80px); align-items: start; }
+}
+.qb-markt-text h2 { margin: 20px 0 0; max-width: 16ch; font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.08; text-wrap: balance; }
+.qb-start-markt .qb-markt-text .qb-kl-text { margin-top: 22px; max-width: 46ch; font-size: clamp(1rem, 1.3vw, 1.18rem); line-height: 1.65; }
+.qb-start-markt .qb-kl-schluss { margin-top: clamp(28px, 3.4vw, 44px); font-size: clamp(1.45rem, 2.5vw, 2.15rem); }
+.qb-markt-zwischen {
+  margin: clamp(22px, 2.6vw, 30px) 0 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-soft);
+}
+.qb-start-markt .qb-kl-kennzahlen { margin-top: 12px; }
+.qb-start-markt .qb-kl-fussnoten { margin-top: clamp(28px, 3vw, 40px); }
+
+
+.v2-faq-spalten { max-width: 860px; margin: clamp(40px, 5vw, 64px) auto 0; }
+.v2-faq-spalten .v2-faq { margin: 0; max-width: none; }
+@media (min-width: 1000px) {
+  .v2-faq-spalten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 4vw, 64px); max-width: 1240px; align-items: start; }
+}
+@media (max-width: 999px) { .v2-faq-spalten .v2-faq + .v2-faq { border-top: 0; } }
+
+.qb-ort-kopf .v2-hero-media img { height: 100%; object-position: 50% 50%; }
+.qb-ort-kopf .v2-h-sub { margin: 20px 0 0; color: var(--linen); text-wrap: balance; }
+.v2-hero .qb-start-bew { margin-top: 26px; }
+.qb-ort-ref .bilder button {
+  display: block; min-width: 0; padding: 0; border: 0; background: none; cursor: zoom-in;
+  border-radius: 6px; overflow: hidden;
+}
+.qb-ort-ref .bilder button.gross { grid-column: 1 / -1; }
+.qb-ort-ref .bilder button img { border-radius: 0; transition: transform 0.6s var(--ease-out); }
+.qb-ort-ref .bilder button:hover img { transform: scale(1.03); }
+.qb-ort-ref .bilder button:focus-visible { outline: 2px solid var(--terra); outline-offset: 3px; }
+.qb-ort-ref .unter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 14px; }
+.qb-ort-ref .titel { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; color: var(--text); }
+.qb-ort-weitere { margin-top: clamp(28px, 3.4vw, 40px); }
+@media (prefers-reduced-motion: reduce) { .qb-ort-ref .bilder button img { transition: none; } }
+@media (max-width: 599px) {
+  .qb-kunden-kompakt { --spalten: 3; --luecke: 8px; }
+  .qb-kunden-kompakt > li.qb-kunde { min-height: 64px; padding: 4px; }
+}
+
+/* Runde 4: Logoleiste größer, Ortsseiten lebendiger */
+.qb-start-vertrauen { padding: clamp(52px, 6.5vw, 88px) 0; }
+.qb-start-vertrauen-titel { font-size: 13px; }
+.qb-kunden-kompakt { margin-top: clamp(26px, 3vw, 36px); }
+.qb-kunden-kompakt > li.qb-kunde { min-height: clamp(112px, 10.5vw, 150px); }
+.qb-start-vertrauen .qb-bew-kurz { margin-top: clamp(20px, 2.4vw, 28px); }
+@media (max-width: 599px) { .qb-kunden-kompakt > li.qb-kunde { min-height: 72px; } }
+
+.qb-ort-punkte .v2-sec-head h2 { color: var(--linen); }
+.qb-ort-punkte .qb-start-vorteile li {
+  padding: clamp(24px, 2.6vw, 32px); background: rgba(243, 238, 229, 0.05);
+  border: 1px solid var(--line-dark); border-radius: 10px; border-top: 2px solid var(--terra);
+}
+.qb-ort-punkte .qb-start-vorteile .n {
+  display: block; margin-bottom: 14px; font-family: var(--font-display); font-weight: 600;
+  font-size: 13px; letter-spacing: 0.08em; color: var(--terra-soft);
+}
+.qb-ort-punkte .qb-start-vorteile h3 { color: var(--linen); }
+.qb-ort-punkte .qb-start-vorteile p { color: rgba(243, 238, 229, 0.78); }
+.qb-ort-punkte-cta { margin-top: clamp(32px, 4vw, 48px); }
+@media (max-width: 760px) {
+  .qb-ort-punkte .qb-start-vorteile { gap: 12px; border-top: 0; }
+  .qb-ort-punkte .qb-start-vorteile li { padding: 20px; border: 1px solid var(--line-dark); border-top: 2px solid var(--terra); border-radius: 10px; background: rgba(243, 238, 229, 0.05); }
+}
+
+/* Runde 5: Statistik als 2×2-Raster */
+@media (min-width: 1000px) {
+  .qb-markt-raster { grid-template-areas: "text karte" "schluss zahlen"; row-gap: clamp(28px, 3vw, 40px); }
+  .qb-markt-text { grid-area: text; }
+  .qb-start-markt .qb-kl-beweis { grid-area: karte; }
+  .qb-markt-zahlen { grid-area: zahlen; }
+  .qb-markt-schluss { grid-area: schluss; align-self: center; }
+}
+.qb-markt-zahlen .qb-markt-zwischen { margin-top: 0; }
+.qb-start-markt .qb-kl-schluss.qb-markt-schluss { margin: 0; }
+
+/* Runde 5: Entscheidung "Selbst fotografieren oder fotografieren lassen?" */
+.qb-ent .v2-sec-head h2 { color: var(--linen); }
+.qb-ent-karten {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: repeat(var(--zeilen, 9), auto);
+  gap: 0 clamp(20px, 2.6vw, 36px);
+}
+@media (min-width: 860px) { .qb-ent-karten { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.qb-ent-karte {
+  grid-row: span var(--zeilen, 9); display: grid; grid-template-rows: subgrid; row-gap: 0;
+  padding: clamp(22px, 2.6vw, 34px); border-radius: 12px;
+  border: 1px solid var(--line-dark); background: rgba(243, 238, 229, 0.04); color: var(--linen);
+}
+@media (max-width: 859px) { .qb-ent-karte + .qb-ent-karte { margin-top: 20px; } }
+.qb-ent-karte.wir {
+  background: var(--linen); color: var(--text); border: 0; border-top: 4px solid var(--terra);
+  box-shadow: 0 40px 80px -50px rgba(0, 0, 0, 0.8);
+}
+.qb-ent-karte .kopf { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+.qb-ent-karte h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.35rem, 2.2vw, 1.75rem); letter-spacing: -0.02em; color: inherit; }
+.qb-ent-karte .abzeichen { padding: 6px 12px; border-radius: 999px; background: var(--terra-deep); color: #fff; font-weight: 700; font-size: 13px; }
+.qb-ent-karte .bild { margin: 18px 0 8px; }
+.qb-ent-karte .bild img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 8px; }
+.qb-ent-karte .bild figcaption { margin-top: 8px; font-size: 13px; opacity: 0.7; }
+.qb-ent-karte .zeile { padding: 14px 0; border-top: 1px solid var(--line-dark); }
+.qb-ent-karte.wir .zeile { border-top-color: var(--line); }
+.qb-ent-karte .k { margin: 0; font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; opacity: 0.62; }
+.qb-ent-karte .k sup { letter-spacing: 0; }
+.qb-ent-karte .v { margin: 6px 0 0; font-size: 16px; line-height: 1.5; }
+.qb-ent-karte.selbst .v { color: rgba(243, 238, 229, 0.72); }
+.qb-ent-karte.wir .v { font-weight: 600; }
+.qb-ent-karte .aufrufe { margin: 8px 0 0; display: flex; align-items: center; gap: 12px; }
+.qb-ent-karte .aufrufe .balken {
+  display: block; height: 14px; border-radius: 0 5px 5px 0; width: calc((100% - 4.5em) * var(--anteil));
+  background: rgba(243, 238, 229, 0.32);
+}
+.qb-ent-karte.wir .aufrufe .balken { background: var(--terra); }
+.qb-ent-karte .aufrufe b { font-family: var(--font-display); font-weight: 600; font-size: 1.5rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.qb-ent-karte .fuss { padding-top: 22px; }
+.qb-ent-quelle { margin-top: clamp(24px, 3vw, 36px); }
+
+/* Runde 6: Preiskarten hell und klar, Beispielbild oben, Inhalte als Liste */
+.qb-paket {
+  --p: clamp(20px, 2.2vw, 30px);
+  padding: var(--p); background: #FFFDF9; border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 1px 0 rgba(42, 42, 34, 0.04), 0 24px 50px -36px rgba(42, 42, 34, 0.35);
+}
+.qb-paket:hover { border-color: var(--terra-soft); box-shadow: 0 30px 60px -34px rgba(42, 42, 34, 0.4); }
+.qb-paket .bild {
+  position: relative; display: block; overflow: hidden;
+  margin: calc(-1 * var(--p)) calc(-1 * var(--p)) 22px; aspect-ratio: 16 / 10; background: var(--linen-3);
+}
+.qb-paket .bild.leer { aspect-ratio: auto; height: 0; margin-bottom: 0; }
+.qb-paket .bild img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.9s var(--ease-out); }
+.qb-paket .bild:hover img { transform: scale(1.04); }
+.qb-paket .bild .bsp {
+  position: absolute; left: 14px; bottom: 14px; margin: 0; display: inline-flex; align-items: center; gap: 6px;
+  padding: 8px 14px; border-radius: 999px; background: rgba(255, 253, 249, 0.94); color: var(--text);
+  font-size: 13px; font-weight: 700; text-decoration: none; box-shadow: 0 6px 18px -8px rgba(0, 0, 0, 0.35);
+}
+.qb-paket .bild:focus-visible { outline: 3px solid var(--terra); outline-offset: -3px; }
+.qb-paket h3 { font-size: clamp(1.2rem, 1.8vw, 1.4rem); }
+.qb-paket .preis { margin-top: 18px; padding-top: 18px; }
+.qb-paket .preis b { font-size: clamp(2.1rem, 3vw, 2.7rem); }
+.qb-paket .inkl { list-style: none; margin: 18px 0 0; padding: 0; display: grid; gap: 9px; align-self: start; }
+.qb-paket .inkl li { display: flex; align-items: flex-start; gap: 9px; font-size: 14.5px; line-height: 1.45; color: var(--text-soft); }
+.qb-paket .inkl .haken { flex: none; margin-top: 1px; color: var(--terra); }
+.qb-paket .inkl li.menge {
+  margin: 0; padding: 0; border: 0; border-radius: 0; background: none;
+  font-family: var(--font-body); font-size: 14.5px; font-weight: 700; color: var(--text);
+}
+.qb-paket .anfrage { justify-self: stretch; justify-content: center; margin-top: 24px; }
+@media (max-width: 900px) { .qb-paket .inkl, .qb-paket .anfrage { margin-top: 18px; } }
+
+/* Runde 6: Ergänzungen als Karten mit Symbol */
+.qb-ergaenzung { grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); }
+.qb-ergaenzung .karten { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(12px, 1.5vw, 20px); }
+@media (max-width: 560px) { .qb-ergaenzung .karten { grid-template-columns: 1fr; } }
+.qb-ergaenzung .karten li {
+  display: grid; align-content: start; gap: 6px; padding: clamp(18px, 2vw, 24px);
+  background: #FFFDF9; border: 1px solid var(--line); border-radius: 14px;
+  box-shadow: 0 20px 44px -36px rgba(42, 42, 34, 0.35);
+}
+.qb-ergaenzung .symbol {
+  display: grid; place-items: center; width: 48px; height: 48px; margin-bottom: 8px;
+  border-radius: 12px; background: rgba(188, 107, 73, 0.1); color: var(--terra-deep);
+}
+.qb-ergaenzung .symbol svg { width: 28px; height: 28px; }
+.qb-ergaenzung .karten .name { font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; color: var(--text); }
+.qb-ergaenzung .karten .betrag { font-size: 12.5px; color: var(--text-soft); }
+.qb-ergaenzung .karten .betrag b { margin-right: 6px; font-family: var(--font-display); font-size: 1.3rem; font-weight: 600; color: var(--terra-deep); }
+.qb-ergaenzung .karten .x { margin-top: 4px; font-size: 14px; line-height: 1.6; color: var(--text-soft); }
+.qb-ergaenzung .zusatz { grid-column: 1 / -1; margin-top: 4px; }
+
+/* Runde 6: Vergleich kompakt (Ortsseiten, /kennenlernen/): Bilder bleiben
+   groß, Kopf, Karten und Zeilen werden enger. */
+.qb-ent.kompakt { padding-block: clamp(56px, 7vw, 96px); }
+.qb-ent.kompakt .v2-sec-head.qb-kopf-abstand + * { margin-top: clamp(24px, 3vw, 36px); }
+.qb-ent.kompakt .v2-lead { max-width: 62ch; }
+.qb-ent.kompakt .qb-ent-karte { padding: clamp(18px, 2vw, 26px); }
+.qb-ent.kompakt .qb-ent-karte .bild { margin: 14px 0 4px; }
+.qb-ent.kompakt .qb-ent-karte .zeile { padding: 10px 0; }
+.qb-ent.kompakt .qb-ent-karte .v { margin-top: 4px; font-size: 15px; }
+.qb-ent.kompakt .qb-ent-karte .fuss { padding-top: 16px; }
+.qb-kl .qb-ent:not(.als-tabelle) .v2-sec-head h2 { color: var(--linen); }
+
+/* Runde 7: Preissektion kompakter, Symbol statt Bild in den Karten */
+.qb-preise .v2-sec-head.qb-kopf-abstand + *, .qb-preise .qb-pakete { margin-top: clamp(24px, 3vw, 36px); }
+.qb-preise .v2-lead { max-width: 60ch; }
+.qb-paket { --p: clamp(18px, 1.9vw, 26px); }
+.qb-paket .kopf { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+.qb-paket .kopf .was { grid-column: 1 / -1; margin-top: 10px; }
+.qb-paket .symbol, .qb-ergaenzung .symbol {
+  display: grid; place-items: center; width: 44px; height: 44px; margin: 0;
+  border-radius: 11px; background: rgba(188, 107, 73, 0.1); color: var(--terra-deep);
+}
+.qb-paket .symbol svg, .qb-ergaenzung .symbol svg { width: 26px; height: 26px; }
+.qb-paket .preis { margin-top: 14px; padding-top: 14px; }
+.qb-paket .preis b { font-size: clamp(1.9rem, 2.6vw, 2.4rem); }
+.qb-paket .inkl { margin-top: 14px; gap: 7px; }
+.qb-paket .inkl li { font-size: 14px; }
+.qb-paket .bsp { margin-top: 14px; }
+.qb-paket .anfrage { margin-top: 18px; }
+.qb-preise .qb-pakete-hinweis { margin-top: 14px; }
+/* Ergänzungen: niedrigere Karten, Symbol links */
+.qb-ergaenzung { margin-top: clamp(28px, 3.4vw, 44px); padding-top: clamp(22px, 2.6vw, 32px); }
+.qb-ergaenzung .text p { margin-bottom: 0; }
+.qb-ergaenzung .karten li {
+  grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 2px; padding: 16px 18px;
+}
+.qb-ergaenzung .karten .symbol { grid-row: span 2; align-self: start; }
+.qb-ergaenzung .karten .betrag b { font-size: 1.1rem; }
+.qb-ergaenzung .karten .x { grid-column: 1 / -1; margin-top: 8px; font-size: 13.5px; line-height: 1.55; }
+
+/* Runde 8: /kennenlernen/ Einstieg ohne Slider, mit mehr Luft */
+.qb-kl-einstieg { padding-bottom: 0; }
+.qb-kl-einstieg-oben {
+  display: flex; align-items: flex-end; min-height: min(88vh, 880px);
+  padding-bottom: clamp(64px, 8vw, 112px);
+}
+.qb-kl-einstieg-oben > .qb-kl-einstieg-text { width: 100%; }
+/* Vorher-Nachher als eigener Abschnitt */
+.qb-kl-vn h2 { color: var(--linen); }
+.qb-kl-vn h2 .zeile { display: block; }
+.qb-kl-vn .qb-kl-slider { margin-top: var(--kl-luft); }
+
+/* Runde 8: Vergleich als Tabelle ohne Bilder (heller Grund) */
+.qb-ent.hell .v2-sec-head h2 { color: var(--text); }
+.qb-ent-tabelle {
+  background: #FFFDF9; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+  box-shadow: 0 24px 50px -36px rgba(42, 42, 34, 0.35);
+}
+.qb-ent-tabelle table { width: 100%; border-collapse: collapse; table-layout: fixed; }
+.qb-ent-tabelle th, .qb-ent-tabelle td { padding: 16px clamp(16px, 2vw, 26px); text-align: left; vertical-align: middle; border-top: 1px solid var(--line); font-size: 15.5px; line-height: 1.5; }
+.qb-ent-tabelle thead th, .qb-ent-tabelle thead td { border-top: 0; padding-top: 20px; padding-bottom: 20px; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.05rem, 1.5vw, 1.25rem); color: var(--text); }
+.qb-ent-tabelle thead td { width: 26%; }
+.qb-ent-tabelle tbody th { font-size: 12px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--text-soft); }
+.qb-ent-tabelle tbody th sup { letter-spacing: 0; }
+.qb-ent-tabelle td.selbst { color: var(--text-soft); }
+.qb-ent-tabelle .wir { background: rgba(188, 107, 73, 0.07); }
+.qb-ent-tabelle td.wir { font-weight: 600; color: var(--text); }
+.qb-ent-tabelle thead th.wir { box-shadow: inset 0 4px 0 var(--terra); }
+.qb-ent-tabelle .abzeichen { display: inline-block; margin-left: 8px; padding: 4px 10px; border-radius: 999px; background: var(--terra-deep); color: #fff; font-family: var(--font-body); font-weight: 700; font-size: 12px; vertical-align: middle; }
+.qb-ent-tabelle .aufrufe { display: flex; align-items: center; gap: 12px; }
+.qb-ent-tabelle .aufrufe .balken { display: block; height: 12px; border-radius: 0 5px 5px 0; width: calc((100% - 4.5em) * var(--anteil)); background: var(--taupe); }
+.qb-ent-tabelle .wir .aufrufe .balken { background: var(--terra); }
+.qb-ent-tabelle .aufrufe b { font-family: var(--font-display); font-weight: 600; font-size: 1.35rem; line-height: 1; font-variant-numeric: tabular-nums; }
+.qb-ent-tabelle .fuss { display: flex; justify-content: flex-end; padding: 18px clamp(16px, 2vw, 26px); border-top: 1px solid var(--line); }
+@media (max-width: 700px) {
+  .qb-ent-tabelle thead { display: none; }
+  .qb-ent-tabelle tr { display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+  .qb-ent-tabelle tbody tr:first-child { border-top: 0; }
+  .qb-ent-tabelle tbody th { grid-column: 1 / -1; padding-bottom: 4px; border: 0; }
+  .qb-ent-tabelle td { border: 0; padding-top: 6px; font-size: 14.5px; }
+  .qb-ent-tabelle td::before { content: attr(data-l); display: block; margin-bottom: 4px; font-size: 11.5px; font-weight: 700; color: var(--text-soft); }
+  .qb-ent-tabelle td.wir::before { color: var(--terra-deep); }
+  .qb-ent-tabelle .fuss { justify-content: stretch; }
+  .qb-ent-tabelle .fuss .v2-btn { width: 100%; justify-content: center; }
+}
+
+/* Runde 9: /kennenlernen/ Kopf größer (nah an der Startseite), Markt-Überschrift
+   breiter und so groß wie der Schlusssatz */
+.qb-kl-einstieg h1.v2-h-lg { font-size: clamp(2.4rem, 5.4vw, 5rem); line-height: 1.02; }
+.qb-kl-einstieg-oben { min-height: min(92svh, 960px); }
+.qb-kl-einstieg .qb-start-bew { margin: 0; }
+.qb-kl-einstieg .qb-start-bew, .qb-kl-einstieg .qb-start-bew a { color: var(--linen); }
+.qb-kl-markt h2.v2-h-md { max-width: 36ch; font-size: clamp(1.6rem, 3.6vw, 2.75rem); line-height: 1.18; letter-spacing: -0.025em; }
+.qb-kl-markt h2 + .qb-kl-text { max-width: 72ch; }
+.qb-kl .qb-start-vertrauen .qb-bew-kurz { margin-top: 18px; }
+
+/* Runde 10: Vergleichstabelle, Button unter der Tabelle; dunkle Fassung (Startseite) */
+.qb-ent-cta { display: flex; justify-content: flex-end; margin-top: clamp(18px, 2.2vw, 26px); }
+@media (max-width: 700px) { .qb-ent-cta { justify-content: stretch; } .qb-ent-cta .v2-btn { width: 100%; justify-content: center; } }
+.qb-ent.als-tabelle .qb-ent-quelle { margin-top: clamp(16px, 2vw, 24px); }
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle {
+  background: rgba(243, 238, 229, 0.04); border-color: var(--line-dark); box-shadow: none;
+}
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle th,
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle td { border-top-color: var(--line-dark); }
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle thead th,
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle td.wir { color: var(--linen); }
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle tbody th,
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle td.selbst { color: var(--text-inv-soft); }
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle .wir { background: rgba(188, 107, 73, 0.14); }
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle .aufrufe .balken { background: rgba(243, 238, 229, 0.3); }
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle .wir .aufrufe .balken { background: var(--terra); }
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle .aufrufe b { color: var(--linen); }
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle td.wir::before { color: var(--terra-soft); }
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle td::before { color: var(--text-inv-soft); }
+@media (max-width: 700px) {
+  .qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle tr { border-top-color: var(--line-dark); }
+}
+
+/* Runde 10: /kennenlernen/ Texte nach Fabians Fassung */
+.qb-kl-markt-folge { margin-top: clamp(18px, 2.2vw, 26px); max-width: 72ch; }
+.qb-kl-vn .v2-eyebrow, .qb-kl-paket .v2-eyebrow, .qb-kl-anfrage .v2-eyebrow { margin-bottom: 14px; }
+.qb-kl-karte .gesamt-label, .qb-kl-karte .preis-label {
+  margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; opacity: 0.72;
+}
+.qb-kl-karte .gesamt { font-size: clamp(1.9rem, 3.2vw, 2.6rem); color: var(--linen); }
+.qb-kl-hinweis { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-soft); }
+.qb-kl-direkt { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.qb-kl-direkt p { margin: 0; }
+.qb-kl-direkt .frage { margin-bottom: 4px; font-weight: 700; }

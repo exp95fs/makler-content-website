@@ -1,0 +1,35 @@
+{
+  "_hinweis": "Belegte Marktzahlen für Startseite und /kennenlernen/. Geprüft am Original am 08.12.2026. Pflegeregel: Sobald Scout24 und GREIX die Werte für Q4/2026 veröffentlichen, hier aktualisieren; beide Seiten lesen von hier. Fußnoten-Nummern sind fest und gelten auf beiden Seiten.",
+  "stand": "Q3/2026",
+  "werte": {
+    "inserate": { "wert": "+19,7 %", "text": "Immobilienangebote auf ImmoScout24", "textStart": "Inserate auf ImmoScout24", "fn": 2 },
+    "nutzer": { "wert": "−1,4 %", "text": "Website-Nutzer im selben Vergleichszeitraum", "fn": 2 },
+    "jeNutzer": { "wert": "ca. +21 %", "textStart": "Inserate je Website-Nutzer", "fn": 4 },
+    "angebotsdauer": { "wert": "95 Tage", "text": "Durchschnittliche Inseratsdauer bei Einfamilienhäusern", "textStart": "Angebotsdauer bei Einfamilienhäusern, vierter Anstieg in Folge", "fn": 3 }
+  },
+  "kennenlernen": ["inserate", "nutzer", "angebotsdauer"],
+  "startseite": ["inserate", "jeNutzer", "angebotsdauer"],
+  "feldversuch": { "profi": 1333, "amateur": 680 },
+  "fussnoten": [
+    {
+      "nr": 1, "name": "Hofpointner 2017, FH Kufstein Tirol",
+      "text": "Kaufwohnung in Salzburg, Online-Besuche der Anzeige; ein Objekt, drei Zeiträume Dez. 2016 bis Apr. 2017, kein zeitgleicher Test, keine Prognose für Ihr Objekt.",
+      "link": "https://www.immomotion.at/wp-content/uploads/2019/01/Wahrnehmung-und-Wirkung-von-Immobilien-Bildern.pdf"
+    },
+    {
+      "nr": 2, "name": "Scout24, Quartalsmitteilung Q3/2026",
+      "text": "Listings in Deutschland (alle Objektarten inkl. Miete) und Website-Nutzer, Q3/2026 gegenüber Q3/2025.",
+      "link": "https://www.scout24.com/media/scout24/Investor_Relations/Berichte_und_Praesentationen/2026/261104_Scout24_Bericht_Q3_2026_DE.pdf"
+    },
+    {
+      "nr": 3, "name": "GREIX Q3/2026, Kiel Institut",
+      "text": "Dauer bis zur Deaktivierung des Inserats, vierter Anstieg in Folge, Durchschnitt der erfassten Städte; nicht Verkaufsdauer, keine Auswertung für Mittelbaden.",
+      "link": "https://www.kielinstitut.de/de/publikationen/greix-kaufpreisindex-q3-2026-immobilienmarkt-kuehlt-weiter-ab-20408/"
+    },
+    {
+      "nr": 4, "name": "Eigene Rechnung aus Fußnote 2",
+      "text": "719.204 statt 601.002 Listings bei 15,1 statt 15,3 Mio. monatlichen Website-Nutzern; gleiche Einschränkungen wie dort.",
+      "link": null
+    }
+  ]
+}
