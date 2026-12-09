@@ -13,11 +13,11 @@ import { BewertungsKurz, BewertungsKarten, GoogleProfilLink } from './Bewertunge
  * ist nicht für alle gezeigten Logos belegt. Alte Anker #kunden und
  * #bewertungen bleiben erreichbar.
  */
-export function Vertrauensleiste() {
+export function Vertrauensleiste({ titel = 'Für diese Immobilienprofis haben wir bereits fotografiert' }) {
   return (
     <section className="qb-start-vertrauen bg-linen-2" id="kunden" aria-label="Kunden und Bewertungen">
       <div className="v2-wrap">
-        <p className="qb-start-vertrauen-titel">Für diese Immobilienprofis haben wir bereits fotografiert</p>
+        <p className="qb-start-vertrauen-titel">{titel}</p>
         <ul className="qb-kunden qb-kunden-kompakt">
           {images.logos.map((l) => (
             <li key={l.src} className="qb-kunde">

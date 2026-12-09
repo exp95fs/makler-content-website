@@ -5,6 +5,7 @@ import { track, useKlickTracking } from '../tracking.js';
 import { VorherNachher } from '../sections/VorherNachher.jsx';
 import { KennenlernFormular } from '../sections/KennenlernFormular.jsx';
 import { BewertungsKurz, BewertungsKarten } from '../sections/Bewertungen.jsx';
+import { Vertrauensleiste } from '../sections/Vertrauen.jsx';
 import { Entscheidung } from '../sections/Entscheidung.jsx';
 import logoWhite from '../../assets/logo/quadratblick-logo-weiss-400.png';
 import k from '../../content/kennenlernen.json';
@@ -19,13 +20,14 @@ import { preis, preisAb } from '../../content/site.js';
  *
  * Aufbau nach Briefing Version 4.1 (01.12.2026), ergänzt um die Dramaturgie
  * Problem vor Lösung (08.12.2026), sechs Abschnitte:
- *   1. Einstieg (dunkel) mit Hintergrundbild, ohne Slider (mehr Luft)
+ *   1. Einstieg (dunkel) mit Hintergrundbild und Google-Bewertung, ohne Slider
+ *   1b. Kundenlogos (Vertrauensleiste wie auf der Startseite)
  *   2. Markt und verpasste Chance (hell, Kennzahlen mit Quellen, Feldversuch)
  *   2b. Vorher-Nachher (dunkel, zwei Slider)
  *   2c. Selbst fotografieren oder fotografieren lassen? (hell, Tabelle
  *       ohne Bilder, damit nicht zwei Bildvergleiche aufeinander folgen)
  *   3. Kurz vorgestellt (hell, Video)
- *   4. Vertrauen (hell, Logos und Bewertungen)
+ *   4. Kundenstimmen (hell, Bewertungskarten; Logos stehen jetzt in 1b)
  *   5. Kennenlernpaket (dunkel, Gegenüberstellung, Rechenbeispiel)
  *   6. Anfrage (hell, Text links, Formular rechts)
  * Ein Raster (.v2-wrap), gleicher Innenabstand je Abschnitt, genau eine H2
@@ -201,11 +203,15 @@ export function Kennenlernen() {
                 <p className="qb-kl-preiszeile">
                   {preis(k.preisPaket)} netto statt Gesamtwert ab {preis(gesamt)}
                 </p>
+                <BewertungsKurz className="qb-start-bew on-dark" />
               </div>
             </div>
           </div>
 
         </section>
+
+        {/* 1b. Kundenlogos direkt unter dem Einstieg, wie auf der Startseite */}
+        <Vertrauensleiste titel="Für diese Immobilienprofis habe ich bereits fotografiert" />
 
         {/* 2. Erster Eindruck in Zahlen (hell) */}
         <section className="qb-kl-abschnitt hell-2 qb-kl-markt" aria-labelledby="kl-markt-titel">
@@ -308,15 +314,7 @@ export function Kennenlernen() {
         {/* 6. Vertrauen (hell) */}
         <section className="qb-kl-abschnitt hell qb-kl-vertrauen" aria-labelledby="kl-vertrauen-titel">
           <div className="v2-wrap">
-            <h2 id="kl-vertrauen-titel" className="v2-h-display v2-h-md">Für diese Immobilienprofis habe ich bereits fotografiert</h2>
-            <ul className="qb-kl-logos">
-              {k.logos.map((l) => (
-                <li key={l.src}>
-                  <img src={l.src} alt={l.alt} loading="lazy" decoding="async" style={{ '--h': `${l.hoehe}px` }} />
-                </li>
-              ))}
-            </ul>
-            <BewertungsKurz />
+            <h2 id="kl-vertrauen-titel" className="v2-h-display v2-h-md">Was Maklerbüros über die Zusammenarbeit sagen</h2>
             <BewertungsKarten className="qb-kl-bewertungen" />
           </div>
         </section>

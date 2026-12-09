@@ -3664,3 +3664,13 @@ h2 .w.zeile { display: block; }
   .qb-ent-tabelle .fuss { justify-content: stretch; }
   .qb-ent-tabelle .fuss .v2-btn { width: 100%; justify-content: center; }
 }
+
+/* Runde 9: /kennenlernen/ Kopf größer (nah an der Startseite), Markt-Überschrift
+   breiter und so groß wie der Schlusssatz */
+.qb-kl-einstieg h1.v2-h-lg { font-size: clamp(2.4rem, 5.4vw, 5rem); line-height: 1.02; }
+.qb-kl-einstieg-oben { min-height: min(92svh, 960px); }
+.qb-kl-einstieg .qb-start-bew { margin: 0; }
+.qb-kl-einstieg .qb-start-bew, .qb-kl-einstieg .qb-start-bew a { color: var(--linen); }
+.qb-kl-markt h2.v2-h-md { max-width: 36ch; font-size: clamp(1.6rem, 3.6vw, 2.75rem); line-height: 1.18; letter-spacing: -0.025em; }
+.qb-kl-markt h2 + .qb-kl-text { max-width: 72ch; }
+.qb-kl .qb-start-vertrauen .qb-bew-kurz { margin-top: 18px; }
