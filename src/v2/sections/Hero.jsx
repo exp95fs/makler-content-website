@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { Magnetic, gsap, prefersReducedMotion } from '../fx.jsx';
 import { Arrow, Bild } from '../ui.jsx';
 import { images, preisAb, preisNetto } from '../../content/site.js';
+import { BewertungsKurz } from './Bewertungen.jsx';
 
 /**
  * Hero des Onepagers: Optik wie im bisherigen Onepager (Hintergrundbild
@@ -71,6 +72,7 @@ export function Hero() {
             </a>
           </Magnetic>
         </div>
+        <BewertungsKurz className="qb-start-bew on-dark" />
       </div>
       <div className="v2-hero-scroll" aria-hidden="true">
         <span>Scroll</span>

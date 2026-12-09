@@ -3457,7 +3457,7 @@ main section[tabindex="-1"]:focus { outline: none; }
 
 .qb-ort-kopf .v2-hero-media img { height: 100%; object-position: 50% 50%; }
 .qb-ort-kopf .v2-h-sub { margin: 20px 0 0; color: var(--linen); text-wrap: balance; }
-.qb-ort-kopf .qb-start-bew { margin-top: 28px; }
+.v2-hero .qb-start-bew { margin-top: 26px; }
 .qb-ort-ref .bilder button {
   display: block; min-width: 0; padding: 0; border: 0; background: none; cursor: zoom-in;
   border-radius: 6px; overflow: hidden;
@@ -3473,4 +3473,29 @@ main section[tabindex="-1"]:focus { outline: none; }
 @media (max-width: 599px) {
   .qb-kunden-kompakt { --spalten: 3; --luecke: 8px; }
   .qb-kunden-kompakt > li.qb-kunde { min-height: 64px; padding: 4px; }
+}
+
+/* Runde 4: Logoleiste größer, Ortsseiten lebendiger */
+.qb-start-vertrauen { padding: clamp(52px, 6.5vw, 88px) 0; }
+.qb-start-vertrauen-titel { font-size: 13px; }
+.qb-kunden-kompakt { margin-top: clamp(26px, 3vw, 36px); }
+.qb-kunden-kompakt > li.qb-kunde { min-height: clamp(112px, 10.5vw, 150px); }
+.qb-start-vertrauen .qb-bew-kurz { margin-top: clamp(20px, 2.4vw, 28px); }
+@media (max-width: 599px) { .qb-kunden-kompakt > li.qb-kunde { min-height: 72px; } }
+
+.qb-ort-punkte .v2-sec-head h2 { color: var(--linen); }
+.qb-ort-punkte .qb-start-vorteile li {
+  padding: clamp(24px, 2.6vw, 32px); background: rgba(243, 238, 229, 0.05);
+  border: 1px solid var(--line-dark); border-radius: 10px; border-top: 2px solid var(--terra);
+}
+.qb-ort-punkte .qb-start-vorteile .n {
+  display: block; margin-bottom: 14px; font-family: var(--font-display); font-weight: 600;
+  font-size: 13px; letter-spacing: 0.08em; color: var(--terra-soft);
+}
+.qb-ort-punkte .qb-start-vorteile h3 { color: var(--linen); }
+.qb-ort-punkte .qb-start-vorteile p { color: rgba(243, 238, 229, 0.78); }
+.qb-ort-punkte-cta { margin-top: clamp(32px, 4vw, 48px); }
+@media (max-width: 760px) {
+  .qb-ort-punkte .qb-start-vorteile { gap: 12px; border-top: 0; }
+  .qb-ort-punkte .qb-start-vorteile li { padding: 20px; border: 1px solid var(--line-dark); border-top: 2px solid var(--terra); border-radius: 10px; background: rgba(243, 238, 229, 0.05); }
 }

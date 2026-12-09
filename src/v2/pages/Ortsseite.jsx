@@ -1,15 +1,15 @@
-import { useCallback, useRef, useState } from 'react';
+import { useCallback, useEffect, useRef, useState } from 'react';
 import { PageShell } from '../Shell.jsx';
 import { Split, Magnetic } from '../fx.jsx';
-import { Arrow, Bild, PreisNetto } from '../ui.jsx';
+import { Arrow, Bild } from '../ui.jsx';
 import { Faq } from '../sections/Faq.jsx';
 import { Galerie } from '../sections/Referenzen.jsx';
 import { Kontakt } from '../sections/Kontakt.jsx';
 import { AnfrageLeiste } from '../sections/AnfrageLeiste.jsx';
-import { Vertrauensleiste } from '../sections/Vertrauen.jsx';
-import { BewertungsKurz, Sterne, bewertungen } from '../sections/Bewertungen.jsx';
+import { Vertrauensleiste, Stimmen } from '../sections/Vertrauen.jsx';
+import { Preise } from '../sections/Preise.jsx';
+import { BewertungsKurz } from '../sections/Bewertungen.jsx';
 import { ORTE } from '../../content/orte.js';
-import { fotoklassen, ergaenzungen, preisNetto } from '../../content/site.js';
 import { listingZu, klasseZu, altText } from '../../content/beispiele.js';
 
 /**
@@ -65,9 +65,6 @@ function Referenz({ slug, oeffnen, versteckt }) {
 
 export function Ortsseite({ ort }) {
   const o = ORTE[ort];
-  const bewertung = o.bewertung && bewertungen.liste.find((b) => b.name === o.bewertung);
-  const kopf = listingZu(o.referenzen[0]);
-  const kopfbild = kopf && kopf.bilder[kopf.titelbild];
   const [alle, setAlle] = useState(false);
   const [offen, setOffen] = useState(null);
   const ausloeser = useRef(null);
@@ -80,14 +77,19 @@ export function Ortsseite({ ort }) {
     requestAnimationFrame(() => ausloeser.current?.focus({ preventScroll: true }));
   }, []);
   const listing = offen && listingZu(offen.slug);
+
+  // "Beispiel ansehen" in den Preiskacheln öffnet die Galerie auch hier
+  useEffect(() => {
+    const vonAussen = (e) => oeffnen(e.detail.slug, 0, e.detail.ausloeser);
+    window.addEventListener('qb:beispiel', vonAussen);
+    return () => window.removeEventListener('qb:beispiel', vonAussen);
+  }, [oeffnen]);
   return (
     <PageShell seite={ort === 'achern' ? 'achern' : 'badenBaden'}>
       <section className="v2-hero sub qb-ort-kopf" id="top" aria-labelledby="seiten-titel">
-        {kopfbild && (
-          <div className="v2-hero-media">
-            <Bild meta={kopfbild} alt={altText(kopf, kopfbild)} vorrang sizes="100vw" />
-          </div>
-        )}
+        <div className="v2-hero-media">
+          <Bild meta={o.kopfbild} alt={o.kopfbild.raum} vorrang sizes="100vw" />
+        </div>
         <div className="v2-hero-scrim" />
         <div className="v2-hero-content">
           <p className="v2-eyebrow on-dark">Bühl · Baden-Baden · Achern und Umgebung</p>
@@ -127,65 +129,37 @@ export function Ortsseite({ ort }) {
           <p className="qb-ort-mehr" data-reveal>
             <a href="/#referenzen">Alle Beispiel-Inserate auf der Startseite ansehen <Arrow size={14} /></a>
           </p>
-          {bewertung && (
-            <figure className="qb-ort-stimme" data-reveal>
-              <Sterne wert={bewertung.sterne} />
-              <blockquote><p>{bewertung.text}</p></blockquote>
-              <figcaption>{bewertung.name}{bewertung.firma ? `, ${bewertung.firma}` : ''} · Google-Bewertung</figcaption>
-            </figure>
-          )}
         </div>
       </section>
 
-      <section className="v2-sec bg-linen-2" id="ablauf" aria-labelledby="ort-punkte-titel">
+      <Stimmen />
+
+      <section className="v2-sec bg-ink qb-ort-punkte" id="ablauf" aria-labelledby="ort-punkte-titel">
         <div className="v2-wrap">
           <div className="v2-sec-head qb-kopf-abstand">
-            <p className="v2-eyebrow" data-reveal>Zusammenarbeit</p>
+            <p className="v2-eyebrow on-dark" data-reveal>Zusammenarbeit</p>
             <Split as="h2" id="ort-punkte-titel" className="v2-h-display v2-h-lg">
               {`Was Maklerbüros in ${o.name} von uns erwarten können.`}
             </Split>
           </div>
           <ul className="qb-start-vorteile vier">
-            {o.punkte.map((p) => (
-              <li key={p.t} data-reveal>
+            {o.punkte.map((p, i) => (
+              <li key={p.t} data-reveal data-delay={i * 0.06}>
+                <span className="n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
                 <h3>{p.t}</h3>
                 <p>{p.x}</p>
               </li>
             ))}
           </ul>
+          <div className="qb-ort-punkte-cta" data-reveal>
+            <Magnetic>
+              <a className="v2-btn" href="#kontakt" data-cta="ortsseite_punkte">Objekt anfragen <Arrow /></a>
+            </Magnetic>
+          </div>
         </div>
       </section>
 
-      <section className="v2-sec bg-linen" id="preise" aria-labelledby="ort-preise-titel">
-        <div className="v2-wrap">
-          <div className="v2-sec-head qb-kopf-abstand">
-            <p className="v2-eyebrow" data-reveal>Preise</p>
-            <Split as="h2" id="ort-preise-titel" className="v2-h-display v2-h-lg">
-              Ein Festpreis je Objektklasse.
-            </Split>
-          </div>
-          <ul className="qb-ort-preise" data-reveal>
-            {fotoklassen.map((k) => (
-              <li key={k.key}>
-                <span className="name">{k.name}</span>
-                <span className="was">{k.bilder}</span>
-                <span className="betrag"><PreisNetto n={k.foto} /></span>
-              </li>
-            ))}
-            {ergaenzungen.map((e) => (
-              <li key={e.key} className="zusatz">
-                <span className="name">{e.name}</span>
-                <span className="was">zu jeder Objektklasse</span>
-                <span className="betrag">+ {preisNetto(e.preis)}</span>
-              </li>
-            ))}
-          </ul>
-          <p className="qb-pakete-hinweis" data-reveal>
-            Alle Preise zzgl. gesetzlicher USt. Gewerbe- und Sonderobjekte auf Anfrage.{' '}
-            <a href="/#preise">Preise mit allen Details</a>
-          </p>
-        </div>
-      </section>
+      <Preise />
 
       {listing && (
         <Galerie key={listing.slug} listing={listing} start={offen.start}

@@ -21,6 +21,16 @@ const preisAntwort = (ort) => `Der Preis richtet sich nach dem Objekttyp, nicht 
 
 const lieferAntwort = 'Fotos erhalten Sie in der Regel innerhalb von 3 Werktagen nach dem Aufnahmetermin, Videos innerhalb von 10 Werktagen. Gilt für Ihr Objekt eine andere Frist, nennen wir sie mit unserer Bestätigung.';
 
+/**
+ * Kopfbild je Ort: Titelbild der ersten Referenz, eigens bis 2400 px
+ * Breite aus dem Original erzeugt (die Beispiel-Inserate gibt es nur bis
+ * 1600 px, das reicht im Kopf über die volle Breite nicht für scharfe
+ * Darstellung). Dateien in public/images/opt/ort-<ort>-kopf-*.
+ */
+const kopfbild = (ort, width, height, raum) => ({
+  basis: `/images/opt/ort-${ort}-kopf`, breiten: [960, 1600, 2400], fallback: 1600, width, height, raum,
+});
+
 export const ORTE = {
   'baden-baden': {
     name: 'Baden-Baden',
@@ -29,8 +39,7 @@ export const ORTE = {
     referenzTitel: 'Objekte, die wir in Baden-Baden fotografiert haben',
     referenzText: 'Drei Wohnungen aus Baden-Baden, darunter ein Altbau und eine Dachgeschosswohnung. Gerade bei hohen Decken, Dachschrägen und wenig Tageslicht zeigt sich, was gute Aufnahmen ausmachen.',
     referenzen: ['wohnung-baden-baden-altbau', 'wohnung-baden-baden-dg', 'wohnung-baden-baden'],
-    // Bewertung eines Kunden aus Baden-Baden (Name in bewertungen.json)
-    bewertung: 'Dieter Mächtel',
+    kopfbild: kopfbild('baden-baden', 7040, 4692, 'Wohnbereich mit Fensterfront und Klinkerwand einer Altbauwohnung in Baden-Baden'),
     punkte: [
       { t: 'Anfahrt inklusive', x: `Baden-Baden liegt in unserem Anfahrtsradius: Im Umkreis von ${zusatzaufwand.anfahrtKm} km um Bühl ist die Anfahrt im Festpreis enthalten.` },
       { t: 'Festpreis je Objektklasse', x: `Ab ${preisNetto(wohnung.foto)} für eine Wohnung. Der Preis steht vor dem Termin fest und hängt vom Objekttyp ab, nicht von Stunden.` },
@@ -57,7 +66,8 @@ export const ORTE = {
     referenzTitel: 'Objekte aus der Nachbarschaft',
     referenzText: 'Ein Beispiel aus Achern zeigen wir, sobald wir es veröffentlichen dürfen. Bis dahin zwei Objekte aus dem Raum Bühl: eine Wohnung in Lauf und ein Mehrfamilienhaus in Bühlertal.',
     referenzen: ['wohnung-lauf', 'mehrparteienhaus-buehlertal'],
-    bewertung: null,
+    // Kein Achern-Projekt veröffentlicht: Wohnung aus Lauf, im Alt-Text so benannt
+    kopfbild: kopfbild('achern', 3000, 1999, 'Wohnbereich einer Wohnung in Lauf bei Bühl'),
     punkte: [
       { t: 'Anfahrt inklusive', x: `Achern liegt in unserem Anfahrtsradius: Im Umkreis von ${zusatzaufwand.anfahrtKm} km um Bühl ist die Anfahrt im Festpreis enthalten.` },
       { t: 'Festpreis je Objektklasse', x: `Ab ${preisNetto(wohnung.foto)} für eine Wohnung. Der Preis steht vor dem Termin fest und hängt vom Objekttyp ab, nicht von Stunden.` },
