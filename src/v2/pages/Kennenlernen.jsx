@@ -5,6 +5,7 @@ import { track, useKlickTracking } from '../tracking.js';
 import { VorherNachher } from '../sections/VorherNachher.jsx';
 import { KennenlernFormular } from '../sections/KennenlernFormular.jsx';
 import { BewertungsKurz, BewertungsKarten } from '../sections/Bewertungen.jsx';
+import { Entscheidung } from '../sections/Entscheidung.jsx';
 import logoWhite from '../../assets/logo/quadratblick-logo-weiss-400.png';
 import k from '../../content/kennenlernen.json';
 import markt from '../../content/markt.json';
@@ -20,6 +21,7 @@ import { preis, preisAb } from '../../content/site.js';
  * Problem vor Lösung (08.12.2026), sechs Abschnitte:
  *   1. Einstieg (dunkel) mit Hintergrundbild und zwei Vorher-Nachher-Slidern
  *   2. Markt und verpasste Chance (hell, Kennzahlen mit Quellen, Feldversuch)
+ *   2b. Selbst fotografieren oder fotografieren lassen? (dunkel, kompakt)
  *   3. Kurz vorgestellt (hell, Video)
  *   4. Vertrauen (hell, Logos und Bewertungen)
  *   5. Kennenlernpaket (dunkel, Gegenüberstellung, Rechenbeispiel)
@@ -277,6 +279,9 @@ export function Kennenlernen() {
         </section>
 
         {/* 3. Kurz vorgestellt (hell) */}
+        <Entscheidung kompakt klasse="qb-kl-abschnitt dunkel"
+          cta={{ href: '#angebot', text: 'Kennenlernpaket ansehen', id: 'entscheidung' }} />
+
         <section className="qb-kl-abschnitt hell qb-kl-vorstellung" aria-labelledby="kl-video-titel">
           <div className="v2-wrap qb-kl-zwei">
             <div className="text">

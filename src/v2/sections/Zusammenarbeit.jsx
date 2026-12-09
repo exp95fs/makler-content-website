@@ -32,7 +32,7 @@ export function Zusammenarbeit() {
         <div className="v2-sec-head">
           <p className="v2-eyebrow on-dark" data-reveal>Für Maklerbüros und Immobilienabteilungen</p>
           <Split as="h2" id="zusammenarbeit-titel" className="v2-h-display v2-h-lg">
-            Mehrere Objekte im Jahr? Ein Ablauf für alle.
+            <span className="zeile">Mehrere Objekte im Jahr?</span>{' '}<span className="zeile">Ein Ablauf für alle.</span>
           </Split>
           <p className="v2-lead on-dark" data-reveal>
             Wenn Ihr Büro regelmäßig Objekte vermarktet, stimmen wir Ablauf, Ansprechpartner,

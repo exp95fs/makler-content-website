@@ -25,10 +25,12 @@ const lieferAntwort = 'Fotos erhalten Sie in der Regel innerhalb von 3 Werktagen
  * Kopfbild je Ort: Titelbild der ersten Referenz, eigens bis 2400 px
  * Breite aus dem Original erzeugt (die Beispiel-Inserate gibt es nur bis
  * 1600 px, das reicht im Kopf über die volle Breite nicht für scharfe
- * Darstellung). Dateien in public/images/opt/ort-<ort>-kopf-*.
+ * Darstellung). Dateien in public/images/opt/ort-<ort>-<name>-*. Bei einem
+ * neuen Bild immer einen neuen Namen vergeben: Bilder werden 30 Tage im
+ * Browser zwischengespeichert, ein gleicher Dateiname zeigt sonst das alte.
  */
-const kopfbild = (ort, width, height, raum) => ({
-  basis: `/images/opt/ort-${ort}-kopf`, breiten: [960, 1600, 2400], fallback: 1600, width, height, raum,
+const kopfbild = (ort, width, height, raum, name = 'kopf') => ({
+  basis: `/images/opt/ort-${ort}-${name}`, breiten: [960, 1600, 2400], fallback: 1600, width, height, raum,
 });
 
 export const ORTE = {
@@ -67,7 +69,7 @@ export const ORTE = {
     referenzText: 'Ein Beispiel aus Achern zeigen wir, sobald wir es veröffentlichen dürfen. Bis dahin zwei Objekte aus dem Raum Bühl: eine Wohnung in Lauf und ein Mehrfamilienhaus in Bühlertal.',
     referenzen: ['wohnung-lauf', 'mehrparteienhaus-buehlertal'],
     // Kein Achern-Projekt veröffentlicht: Wohnung aus Lauf, im Alt-Text so benannt
-    kopfbild: kopfbild('achern', 7040, 4689, 'Essbereich mit Holzwand und Terrassentür einer Wohnung in Lauf bei Bühl'),
+    kopfbild: kopfbild('achern', 7040, 4689, 'Essbereich mit Holzwand und Terrassentür einer Wohnung in Lauf bei Bühl', 'essbereich'),
     punkte: [
       { t: 'Anfahrt inklusive', x: `Achern liegt in unserem Anfahrtsradius: Im Umkreis von ${zusatzaufwand.anfahrtKm} km um Bühl ist die Anfahrt im Festpreis enthalten.` },
       { t: 'Festpreis je Objektklasse', x: `Ab ${preisNetto(wohnung.foto)} für eine Wohnung. Der Preis steht vor dem Termin fest und hängt vom Objekttyp ab, nicht von Stunden.` },

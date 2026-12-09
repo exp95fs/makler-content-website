@@ -8,6 +8,7 @@ import { Kontakt } from '../sections/Kontakt.jsx';
 import { AnfrageLeiste } from '../sections/AnfrageLeiste.jsx';
 import { Vertrauensleiste, Stimmen } from '../sections/Vertrauen.jsx';
 import { Preise } from '../sections/Preise.jsx';
+import { Entscheidung } from '../sections/Entscheidung.jsx';
 import { BewertungsKurz } from '../sections/Bewertungen.jsx';
 import { ORTE } from '../../content/orte.js';
 import { listingZu, klasseZu, altText } from '../../content/beispiele.js';
@@ -131,6 +132,8 @@ export function Ortsseite({ ort }) {
           </p>
         </div>
       </section>
+
+      <Entscheidung kompakt />
 
       <Stimmen />
 

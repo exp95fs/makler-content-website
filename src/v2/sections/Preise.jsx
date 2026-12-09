@@ -1,8 +1,9 @@
 import { Split, Magnetic } from '../fx.jsx';
-import { Arrow, PreisNetto } from '../ui.jsx';
+import { Arrow, Bild, PreisNetto } from '../ui.jsx';
+import { Haken } from './Hero.jsx';
 import { track } from '../tracking.js';
 import { fotoklassen, ergaenzungen, zusatzaufwand, preis, brutto, preisNetto, preisBrutto } from '../../content/site.js';
-import { beispielFuerPreisklasse, anker } from '../../content/beispiele.js';
+import { beispielFuerPreisklasse, anker, altText } from '../../content/beispiele.js';
 import { oeffneBeispiel } from './Referenzen.jsx';
 import kl from '../../content/kennenlernen.json';
 
@@ -15,8 +16,12 @@ const einstieg = Math.min(...fotoklassen.map((x) => x.foto));
 const anteil = ((einstieg / provision) * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 });
 
 /**
- * Preissektion des Onepagers, Gestaltung wie im bisherigen Onepager:
- * drei gleichwertige Kacheln, ein CTA darunter, Ergänzungen.
+ * Preissektion des Onepagers (auch auf den Ortsseiten): drei gleichwertige
+ * Karten mit dem Titelbild des jeweiligen Beispiel-Inserats, Festpreis und
+ * dem, was in jeder Klasse enthalten ist; darunter Ergänzungen als Karten.
+ *
+ * ENTHALTEN gilt für alle Klassen gleich und stammt aus belegten Angaben:
+ * Lieferzeit wie in den AGB, Anfahrt aus `zusatzaufwand`.
  *
  * Preise netto mit kleinem "netto", darunter der Bruttopreis inkl. USt.
  * Der vollständige Hinweis zur Umsatzsteuer steht im Footer.
@@ -28,6 +33,26 @@ const anteil = ((einstieg / provision) * 100).toLocaleString('de-DE', { maximumF
  * "Für dieses Objekt anfragen" führt zum Anfrageformular und wählt dort
  * die Objektklasse vor (`data-klasse`, ausgewertet in Kontakt.jsx).
  */
+
+const ENTHALTEN = [
+  'Aufnahme und Bearbeitung inklusive',
+  'Lieferung in der Regel in 3 Werktagen',
+  `Anfahrt bis ${zusatzaufwand.anfahrtKm} km um Bühl inklusive`,
+];
+
+const SYMBOLE = {
+  drohne: (
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="12.5" y="12.5" width="7" height="7" rx="2" /><path d="m12.5 12.5-3-3M19.5 12.5l3-3M12.5 19.5l-3 3M19.5 19.5l3 3" />
+      <circle cx="7.5" cy="7.5" r="4" /><circle cx="24.5" cy="7.5" r="4" /><circle cx="7.5" cy="24.5" r="4" /><circle cx="24.5" cy="24.5" r="4" />
+    </svg>
+  ),
+  kurzvideo: (
+    <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <rect x="3" y="9" width="19" height="14" rx="3" /><path d="m22 14 7-4v12l-7-4" />
+    </svg>
+  ),
+};
 
 export function Preise() {
   return (
@@ -47,6 +72,7 @@ export function Preise() {
         <div className="qb-pakete">
           {fotoklassen.map((k, i) => (
             <article className="qb-paket" key={k.key} data-reveal data-delay={i * 0.08}>
+              <BeispielBild klasse={k} />
               <div className="kopf">
                 <h3>{k.name}</h3>
                 <p className="was">{k.beschreibung}</p>
@@ -55,11 +81,13 @@ export function Preise() {
                 <b><PreisNetto n={k.foto} /></b>
                 <small>{preis(brutto(k.foto))} inkl. 19 % USt.</small>
               </p>
-              <p className="menge">{k.bilder}</p>
-              <BeispielLink klasse={k} />
-              <a className="v2-btn ghost sm anfrage" href="#kontakt" data-klasse={k.key}
+              <ul className="inkl">
+                <li className="menge"><Haken />{k.bilder}</li>
+                {ENTHALTEN.map((x) => <li key={x}><Haken />{x}</li>)}
+              </ul>
+              <a className="v2-btn sm anfrage" href="#kontakt" data-klasse={k.key}
                  onClick={() => track('preiskachel_anfrage', { klasse: k.key })}>
-                Objekt anfragen<span className="qb-sr">: {k.name}</span>
+                Objekt anfragen<span className="qb-sr">: {k.name}</span> <Arrow size={14} />
               </a>
             </article>
           ))}
@@ -91,30 +119,29 @@ export function Preise() {
             <h3>Was sich sinnvoll ergänzen lässt</h3>
             <p>
               Nicht jedes Objekt braucht dasselbe. Drohnenaufnahmen und ein Objekt-Kurzvideo
-              lassen sich zu jeder Objektklasse ergänzen. Was für Ihr Objekt sinnvoll ist,
-              stimmen wir nach Ihrer Anfrage kurz mit Ihnen ab.
+              lassen sich zu jeder Objektklasse ergänzen, im selben Termin. Was für Ihr Objekt
+              sinnvoll ist, stimmen wir nach Ihrer Anfrage kurz mit Ihnen ab.
             </p>
-            <ul className="zusatz">
-              <li>
-                <b>Anfahrt:</b> im Umkreis von {zusatzaufwand.anfahrtKm} km um Bühl inklusive,
-                darüber {preisNetto(zusatzaufwand.anfahrtJeKm)} je weiterem Kilometer (einfache Strecke).
-              </li>
-              <li>
-                <b>Erweiterte Retusche und zusätzliche Zeit vor Ort:</b>{' '}
-                {preisNetto(zusatzaufwand.jeStunde)} pro Stunde, mindestens {preisNetto(zusatzaufwand.mindestens)}.
-              </li>
-            </ul>
           </div>
-          <ul className="liste">
+          <ul className="karten">
             {ergaenzungen.map((e) => (
               <li key={e.key}>
-                <span className="kopf">
-                  <b>{e.name}</b>
-                  <span className="betrag">+ {preisNetto(e.preis)} · {preisBrutto(e.preis)}</span>
-                </span>
+                <span className="symbol">{SYMBOLE[e.key]}</span>
+                <span className="name">{e.name}</span>
+                <span className="betrag"><b>+ {preisNetto(e.preis)}</b> {preisBrutto(e.preis)}</span>
                 <span className="x">{e.kurz}</span>
               </li>
             ))}
+          </ul>
+          <ul className="zusatz">
+            <li>
+              <b>Anfahrt:</b> im Umkreis von {zusatzaufwand.anfahrtKm} km um Bühl inklusive,
+              darüber {preisNetto(zusatzaufwand.anfahrtJeKm)} je weiterem Kilometer (einfache Strecke).
+            </li>
+            <li>
+              <b>Erweiterte Retusche und zusätzliche Zeit vor Ort:</b>{' '}
+              {preisNetto(zusatzaufwand.jeStunde)} pro Stunde, mindestens {preisNetto(zusatzaufwand.mindestens)}.
+            </li>
           </ul>
         </div>
 
@@ -123,14 +150,19 @@ export function Preise() {
   );
 }
 
-function BeispielLink({ klasse }) {
+/**
+ * Titelbild des Beispiel-Inserats der Klasse; ein Klick öffnet dessen
+ * Galerie. Klassen ohne freigegebenes Beispiel zeigen keine Bildfläche.
+ */
+function BeispielBild({ klasse }) {
   const l = beispielFuerPreisklasse(klasse.key);
-  if (!l) return null;
-  const slug = l.slug;
+  if (!l) return <span className="bild leer" aria-hidden="true" />;
+  const b = l.bilder[l.titelbild];
   return (
-    <a className="bsp" href={`#${anker(slug)}`} aria-haspopup="dialog"
-       onClick={(e) => { e.preventDefault(); oeffneBeispiel(slug, e.currentTarget, 'preiskachel'); }}>
-      Beispiel ansehen<span className="qb-sr">: {klasse.name}</span> <Arrow size={14} />
+    <a className="bild" href={`#${anker(l.slug)}`} aria-haspopup="dialog"
+       onClick={(e) => { e.preventDefault(); oeffneBeispiel(l.slug, e.currentTarget, 'preiskachel'); }}>
+      <Bild meta={b} alt={altText(l, b)} sizes="(max-width: 900px) calc(100vw - 40px), 30vw" />
+      <span className="bsp">Beispiel ansehen<span className="qb-sr">: {klasse.name}</span> <Arrow size={14} /></span>
     </a>
   );
 }
