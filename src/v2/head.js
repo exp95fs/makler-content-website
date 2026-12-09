@@ -68,6 +68,7 @@ function graph(key) {
       knowsAbout: ['Immobilienfotografie', 'Drohnenaufnahmen', 'Immobilienvideo', 'Exposé-Fotografie'],
       email: kontakt.email,
       telephone: '+49 159 0469 2843',
+      vatID: 'DE333789996',
       address: {
         '@type': 'PostalAddress',
         streetAddress: 'Winkel 8',
