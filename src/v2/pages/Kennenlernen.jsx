@@ -19,9 +19,11 @@ import { preis, preisAb } from '../../content/site.js';
  *
  * Aufbau nach Briefing Version 4.1 (01.12.2026), ergänzt um die Dramaturgie
  * Problem vor Lösung (08.12.2026), sechs Abschnitte:
- *   1. Einstieg (dunkel) mit Hintergrundbild und zwei Vorher-Nachher-Slidern
+ *   1. Einstieg (dunkel) mit Hintergrundbild, ohne Slider (mehr Luft)
  *   2. Markt und verpasste Chance (hell, Kennzahlen mit Quellen, Feldversuch)
- *   2b. Selbst fotografieren oder fotografieren lassen? (dunkel, kompakt)
+ *   2b. Vorher-Nachher (dunkel, zwei Slider)
+ *   2c. Selbst fotografieren oder fotografieren lassen? (hell, Tabelle
+ *       ohne Bilder, damit nicht zwei Bildvergleiche aufeinander folgen)
  *   3. Kurz vorgestellt (hell, Video)
  *   4. Vertrauen (hell, Logos und Bewertungen)
  *   5. Kennenlernpaket (dunkel, Gegenüberstellung, Rechenbeispiel)
@@ -203,21 +205,6 @@ export function Kennenlernen() {
             </div>
           </div>
 
-          <div className="v2-wrap">
-            <div className="qb-kl-slider">
-              {PAARE.map((p, i) => (
-                <div key={p.label}>
-                  <VorherNachher vorher={p.vorher} nachher={p.nachher} beschriftung={p.label}
-                                 vorrang={i === 0} sizes={SLIDER} />
-                </div>
-              ))}
-            </div>
-            <p className="qb-kl-slider-text">
-              {k.vorschauBilder
-                ? 'Beispiel: Die Vorher-Ansichten sind nachgestellt. Nachher: Quadratblick.'
-                : 'Beide Objekte waren bereits inseriert. Links das bisherige Inseratsbild, eine einfache Handyaufnahme. Rechts die Neuaufnahme desselben Raums mit professioneller Kamera.'}
-            </p>
-          </div>
         </section>
 
         {/* 2. Erster Eindruck in Zahlen (hell) */}
@@ -278,11 +265,34 @@ export function Kennenlernen() {
           </div>
         </section>
 
-        {/* 3. Kurz vorgestellt (hell) */}
-        <Entscheidung kompakt klasse="qb-kl-abschnitt dunkel"
+        {/* 3. Vorher-Nachher (dunkel), aus dem Einstieg hierher verschoben */}
+        <section className="qb-kl-abschnitt dunkel qb-kl-vn" aria-labelledby="kl-vn-titel">
+          <div className="v2-wrap">
+            <h2 id="kl-vn-titel" className="v2-h-display v2-h-md">
+              <span className="zeile">Derselbe Raum.</span> <span className="zeile">Ein anderer erster Eindruck.</span>
+            </h2>
+            <div className="qb-kl-slider">
+              {PAARE.map((p) => (
+                <div key={p.label}>
+                  <VorherNachher vorher={p.vorher} nachher={p.nachher} beschriftung={p.label}
+                                 sizes={SLIDER} />
+                </div>
+              ))}
+            </div>
+            <p className="qb-kl-slider-text">
+              {k.vorschauBilder
+                ? 'Beispiel: Die Vorher-Ansichten sind nachgestellt. Nachher: Quadratblick.'
+                : 'Beide Objekte waren bereits inseriert. Links das bisherige Inseratsbild, eine einfache Handyaufnahme. Rechts die Neuaufnahme desselben Raums mit professioneller Kamera.'}
+            </p>
+          </div>
+        </section>
+
+        {/* 4. Selbst fotografieren oder fotografieren lassen? (hell, Tabelle ohne Bilder) */}
+        <Entscheidung tabelle klasse="qb-kl-abschnitt hell"
           cta={{ href: '#angebot', text: 'Kennenlernpaket ansehen', id: 'entscheidung' }} />
 
-        <section className="qb-kl-abschnitt hell qb-kl-vorstellung" aria-labelledby="kl-video-titel">
+        {/* 5. Kurz vorgestellt (hell, abgesetzter Ton) */}
+        <section className="qb-kl-abschnitt hell-2 qb-kl-vorstellung" aria-labelledby="kl-video-titel">
           <div className="v2-wrap qb-kl-zwei">
             <div className="text">
               <h2 id="kl-video-titel" className="v2-h-display v2-h-md">Kurz vorgestellt</h2>
@@ -295,8 +305,8 @@ export function Kennenlernen() {
           </div>
         </section>
 
-        {/* 3. Vertrauen (hell, abgesetzter Ton) */}
-        <section className="qb-kl-abschnitt hell-2 qb-kl-vertrauen" aria-labelledby="kl-vertrauen-titel">
+        {/* 6. Vertrauen (hell) */}
+        <section className="qb-kl-abschnitt hell qb-kl-vertrauen" aria-labelledby="kl-vertrauen-titel">
           <div className="v2-wrap">
             <h2 id="kl-vertrauen-titel" className="v2-h-display v2-h-md">Für diese Immobilienprofis habe ich bereits fotografiert</h2>
             <ul className="qb-kl-logos">

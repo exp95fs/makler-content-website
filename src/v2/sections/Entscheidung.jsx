@@ -78,35 +78,80 @@ function Karte({ wir, zeilen, cta }) {
 
 const CTA_START = { href: '#kontakt', text: 'Objekt anfragen', id: 'entscheidung' };
 
-/**
- * @param kompakt  kleinere Überschrift, weniger Zeilen (Ortsseiten, /kennenlernen/)
- * @param klasse   Abschnittsklassen, Standard: dunkler Abschnitt der Website
- * @param cta      { href, text, id } des Buttons in der Quadratblick-Karte
- */
-export function Entscheidung({ kompakt = false, klasse = 'v2-sec bg-ink', cta = CTA_START }) {
-  const zeilen = kompakt ? ZEILEN.filter((z) => z.kompakt) : ZEILEN;
+/** Inhalt einer Zelle: Aufrufe als Balken, sonst Text. */
+function Wert({ z, wir }) {
+  if (!z.aufrufe) return wir ? z.wir : z.selbst;
   return (
-    <section className={`${klasse} qb-ent${kompakt ? ' kompakt' : ''}`} id="vergleich" aria-labelledby="vergleich-titel">
+    <span className="aufrufe" style={{ '--anteil': wir ? 1 : fv.amateur / fv.profi }}>
+      <span className="balken" aria-hidden="true" />
+      <b>{zahl(wir ? fv.profi : fv.amateur)}</b>
+    </span>
+  );
+}
+
+/** Tabellarische Fassung ohne Bilder (heller Abschnitt, /kennenlernen/). */
+function Tabelle({ zeilen, cta }) {
+  return (
+    <div className="qb-ent-tabelle" data-reveal>
+      <table>
+        <thead>
+          <tr>
+            <td />
+            <th scope="col" className="selbst">Selbst fotografieren</th>
+            <th scope="col" className="wir">Mit Quadratblick <span className="abzeichen">+{plus} % Aufrufe</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {zeilen.map((z) => (
+            <tr key={z.k}>
+              <th scope="row">{z.aufrufe ? <>Aufrufe im Feldversuch<sup>1</sup></> : z.k}</th>
+              <td className="selbst" data-l="Selbst fotografieren"><Wert z={z} /></td>
+              <td className="wir" data-l="Mit Quadratblick"><Wert z={z} wir /></td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <div className="fuss">
+        <a className="v2-btn" href={cta.href} data-cta={cta.id}>{cta.text} <Arrow size={16} /></a>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * @param kompakt  kleinere Überschrift, weniger Zeilen (Ortsseiten)
+ * @param tabelle  Tabelle ohne Bilder auf hellem Grund, kompakte Zeilen (/kennenlernen/)
+ * @param klasse   Abschnittsklassen, Standard: dunkler Abschnitt der Website
+ * @param cta      { href, text, id } des Buttons
+ */
+export function Entscheidung({ kompakt = false, tabelle = false, klasse = 'v2-sec bg-ink', cta = CTA_START }) {
+  const knapp = kompakt || tabelle;
+  const zeilen = knapp ? ZEILEN.filter((z) => z.kompakt) : ZEILEN;
+  const dunkel = tabelle ? '' : ' on-dark';
+  return (
+    <section className={`${klasse} qb-ent${knapp ? ' kompakt' : ''}${tabelle ? ' als-tabelle' : ''}`} id="vergleich" aria-labelledby="vergleich-titel">
       <div className="v2-wrap">
         <div className="v2-sec-head qb-kopf-abstand">
-          <p className="v2-eyebrow on-dark" data-reveal>Die Entscheidung</p>
-          <Split as="h2" id="vergleich-titel" className={`v2-h-display ${kompakt ? 'v2-h-md' : 'v2-h-lg'}`}>
+          <p className={`v2-eyebrow${dunkel}`} data-reveal>Die Entscheidung</p>
+          <Split as="h2" id="vergleich-titel" className={`v2-h-display ${knapp ? 'v2-h-md' : 'v2-h-lg'}`}>
             Selbst fotografieren oder fotografieren lassen?
           </Split>
-          <p className="v2-lead on-dark" data-reveal>
-            {kompakt
-              ? 'Derselbe Raum, zweimal fotografiert. Der Unterschied zeigt sich im Inserat.'
-              : 'Beides kostet etwas: das eine Ihre Zeit, das andere einen Festpreis. Der Unterschied zeigt sich im Inserat.'}
+          <p className={`v2-lead${dunkel}`} data-reveal>
+            {tabelle && 'Beides kostet etwas: das eine Ihre Zeit, das andere Geld. Der Unterschied zeigt sich im Inserat.'}
+            {kompakt && 'Derselbe Raum, zweimal fotografiert. Der Unterschied zeigt sich im Inserat.'}
+            {!knapp && 'Beides kostet etwas: das eine Ihre Zeit, das andere einen Festpreis. Der Unterschied zeigt sich im Inserat.'}
           </p>
         </div>
-        <div className="qb-ent-karten" data-reveal style={{ '--zeilen': zeilen.length + 3 }}>
-          <Karte zeilen={zeilen} cta={cta} />
-          <Karte wir zeilen={zeilen} cta={cta} />
-        </div>
-        <p className="qb-kl-fussnoten on-dark qb-ent-quelle">
+        {tabelle ? <Tabelle zeilen={zeilen} cta={cta} /> : (
+          <div className="qb-ent-karten" data-reveal style={{ '--zeilen': zeilen.length + 3 }}>
+            <Karte zeilen={zeilen} cta={cta} />
+            <Karte wir zeilen={zeilen} cta={cta} />
+          </div>
+        )}
+        <p className={`qb-kl-fussnoten${dunkel} qb-ent-quelle`}>
           <sup>1</sup>{' '}
-          <a href={quelle.link} target="_blank" rel="noopener noreferrer">{quelle.name}</a>: {quelle.text}{' '}
-          Bildbeispiel: derselbe Raum, links selbst fotografiert, rechts von Quadratblick.
+          <a href={quelle.link} target="_blank" rel="noopener noreferrer">{quelle.name}</a>: {quelle.text}
+          {!tabelle && ' Bildbeispiel: derselbe Raum, links selbst fotografiert, rechts von Quadratblick.'}
         </p>
       </div>
     </section>
