@@ -4,6 +4,7 @@ import { Vertrauensleiste, Stimmen } from '../sections/Vertrauen.jsx';
 import { Markt } from '../sections/Markt.jsx';
 import { VorherNachherSektion } from '../sections/VorherNachherSektion.jsx';
 import { Ablauf } from '../sections/Ablauf.jsx';
+import { Entscheidung } from '../sections/Entscheidung.jsx';
 import { Referenzen } from '../sections/Referenzen.jsx';
 import { Preise } from '../sections/Preise.jsx';
 import { Zusammenarbeit } from '../sections/Zusammenarbeit.jsx';
@@ -19,7 +20,8 @@ import { AnfrageLeiste } from '../sections/AnfrageLeiste.jsx';
  *   1 Hero (alte Optik, Nutzenzeilen)   2 Vertrauensleiste
  *   3+4 Erster Eindruck in Zahlen       5 Vorher-Nachher
  *   6 Stimmen                           7 Beispiel-Inserate
- *   8 Ablauf (alter Stand) + Vergleich  9 Preise
+ *   8 Ablauf (alter Stand)              8b Entscheidung (Vergleich)
+ *   9 Preise
  *   10 Mehrere Objekte                  11 FAQ
  *   12 Anfrage
  *
@@ -38,6 +40,7 @@ export function Startseite() {
       <Stimmen />
       <Referenzen />
       <Ablauf />
+      <Entscheidung />
       <Preise />
       <Zusammenarbeit />
       <Faq />

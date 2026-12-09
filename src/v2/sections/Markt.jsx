@@ -2,8 +2,9 @@ import markt from '../../content/markt.json';
 
 /**
  * Erster Eindruck in Zahlen (CRO-Konzept, Abschnitte 3 und 4), kompakt
- * nach dem Vorbild der Kampagnenseite: links Aussage und Schlusssatz,
- * rechts der Feldversuch, darunter die Marktzahlen. Ohne Jahreszahl in der
+ * nach dem Vorbild der Kampagnenseite, am Desktop als 2×2-Raster: oben
+ * Aussage und Feldversuch, unten Schlusssatz und Marktzahlen auf einer
+ * Höhe. Mobil: Aussage, Feldversuch, Marktzahlen, Schlusssatz. Ohne Jahreszahl in der
  * Überschrift; der Stand steht in den Fußnoten. Direkt danach folgt die
  * Vorher-Nachher-Sektion, damit zwischen Problem und Lösung nichts
  * anderes steht.
@@ -35,14 +36,9 @@ export function Markt() {
               wird, entscheidet dann oft das erste Bild. Und was nicht geöffnet wird, wird nicht
               besichtigt.
             </p>
-            <p className="qb-kl-schluss" data-reveal>
-              <span>Den Markt können Sie nicht ändern.</span>
-              <span>Die Aufmerksamkeit, die Ihr Inserat erhält, schon.</span>
-            </p>
           </div>
 
-          <div className="qb-markt-belege">
-            <figure className="qb-kl-karte dunkel qb-kl-beweis" data-reveal>
+          <figure className="qb-kl-karte dunkel qb-kl-beweis" data-reveal>
               <figcaption>
                 <span className="marke">Feldversuch: dieselbe Wohnung, nur andere Fotos<Fn n={1} /></span>
                 <span className="titel">Fast doppelt so viele Aufrufe</span>
@@ -61,8 +57,9 @@ export function Markt() {
                 <span className="abzeichen">+{plus} % Aufrufe</span>
                 <span>Derselbe Text, dieselbe Plattform, jeweils elf Tage online.</span>
               </p>
-            </figure>
+          </figure>
 
+          <div className="qb-markt-zahlen">
             <p className="qb-markt-zwischen">Gleichzeitig wird die Ergebnisliste voller</p>
             <ul className="qb-kl-kennzahlen" data-reveal>
               {KENNZAHLEN.map((z) => (
@@ -73,6 +70,11 @@ export function Markt() {
               ))}
             </ul>
           </div>
+
+          <p className="qb-kl-schluss qb-markt-schluss" data-reveal>
+            <span>Den Markt können Sie nicht ändern.</span>
+            <span>Die Aufmerksamkeit, die Ihr Inserat erhält, schon.</span>
+          </p>
         </div>
 
         <p className="qb-kl-fussnoten">

@@ -1,5 +1,4 @@
 import { Split } from '../fx.jsx';
-import { Arrow } from '../ui.jsx';
 import { ablauf } from '../../content/site.js';
 
 /**
@@ -7,16 +6,9 @@ import { ablauf } from '../../content/site.js';
  * Onepager. Texte der Schritte stehen in site.js (`ablauf`), dort auch die
  * Korrekturen zur Eigentümerkoordination und zur Bereitstellung.
  *
- * Darunter der Vergleich "Selbst fotografieren oder fotografieren lassen?"
- * aus dem CRO-Konzept, ohne Kostenzeile (dafür fehlen eigene Zahlen).
  * #leistungen und #warum bleiben als Anker erhalten, weil Weiterleitungen
  * der früheren Unterseiten und alte Links dorthin zeigen.
  */
-const VERGLEICH = [
-  { k: 'Ihre Zeit', selbst: 'Abstimmung, Fahrt, Termin und Bearbeitung', wir: 'Wenige Minuten für die Weitergabe des Objekts' },
-  { k: 'Ergebnis', selbst: 'Abhängig von Licht, Raum und Ausrüstung', wir: 'Belichtungsreihen, gerade Linien, natürliche Farben' },
-  { k: 'Wirkung beim Eigentümer', selbst: 'Eigenleistung neben dem Tagesgeschäft', wir: 'Sichtbar professionelle Vermarktung' },
-];
 
 export function Ablauf() {
   return (
@@ -49,29 +41,6 @@ export function Ablauf() {
               </li>
             ))}
           </ol>
-        </div>
-
-        <div className="qb-ablauf-vergleich">
-          <h3 className="qb-start-vergleich-titel" data-reveal>Selbst fotografieren oder fotografieren lassen?</h3>
-          <div className="qb-start-vergleich" data-reveal>
-            <table>
-              <thead>
-                <tr><td /><th scope="col">Selbst fotografieren</th><th scope="col">Mit Quadratblick</th></tr>
-              </thead>
-              <tbody>
-                {VERGLEICH.map((z) => (
-                  <tr key={z.k}>
-                    <th scope="row">{z.k}</th>
-                    <td data-l="Selbst fotografieren">{z.selbst}</td>
-                    <td data-l="Mit Quadratblick" className="wir">{z.wir}</td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <a className="v2-btn qb-ablauf-vergleich-cta" href="#kontakt" data-cta="vergleich" data-reveal>
-            Objekt anfragen <Arrow size={16} />
-          </a>
         </div>
       </div>
     </section>

@@ -9,9 +9,7 @@ import bilder from '../../content/kennenlernen-bilder.json';
  * auf /kennenlernen/, alle aus bereits inserierten Objekten. Der Button
  * führt zum Formular und wählt das Anliegen "Bestehendes Inserat neu
  * fotografieren" vor (data-anliegen, Kontakt.jsx).
- *
- * Die Kundenrückmeldung steht ohne Zahl und ohne Namen: eine telefonische
- * Rückmeldung, von Fabian bestätigt (01.12.2026), kein freigegebenes Zitat.
+
  */
 export const PAARE = k.bildpaare.map((p) => ({
   label: p.label,
@@ -41,9 +39,6 @@ export function VorherNachherSektion() {
         <p className="qb-kl-slider-text">
           Beide Objekte waren bereits inseriert. Links das bisherige Inseratsbild, eine einfache
           Handyaufnahme. Rechts die Neuaufnahme desselben Raums mit professioneller Kamera.
-        </p>
-        <p className="qb-start-vn-rueckmeldung" data-reveal>
-          Nach der Neufotografie bestehender Inserate hat uns ein Kunde von deutlich mehr Anfragen berichtet.
         </p>
         <div className="qb-start-vn-cta" data-reveal>
           <Magnetic>
