@@ -12,6 +12,7 @@
 import { SEITEN } from './seiten.js';
 import { SITE_URL, fotoklassen, ergaenzungen, kontakt } from '../content/site.js';
 import { FRAGEN_START } from '../content/faq.js';
+import { ORTE } from '../content/orte.js';
 
 /**
  * Google-Unternehmensprofil als Knowledge-Graph-ID (aus dem Kurzlink des
@@ -140,14 +141,17 @@ function graph(key) {
     })),
   ];
 
-  if (seite.pfad === '/') {
+  // FAQPage aus derselben Quelle wie die sichtbare FAQ: Startseite aus
+  // faq.js, Ortsseiten aus orte.js
+  const fragen = seite.pfad === '/' ? FRAGEN_START : seite.ort && ORTE[seite.ort].faq;
+  if (fragen) {
     knoten.push({
       '@type': 'FAQPage',
-      '@id': `${SITE_URL}/#faq`,
-      url: `${SITE_URL}/#faq`,
+      '@id': `${SITE_URL}${seite.pfad}#faq`,
+      url: `${SITE_URL}${seite.pfad}#faq`,
       inLanguage: 'de-DE',
       isPartOf: { '@id': ID.website },
-      mainEntity: Object.values(FRAGEN_START).map((f) => ({
+      mainEntity: Object.values(fragen).map((f) => ({
         '@type': 'Question',
         name: f.q,
         acceptedAnswer: { '@type': 'Answer', text: f.a },
