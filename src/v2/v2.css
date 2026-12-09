@@ -3590,3 +3590,31 @@ h2 .w.zeile { display: block; }
 .qb-ent.kompakt .qb-ent-karte .v { margin-top: 4px; font-size: 15px; }
 .qb-ent.kompakt .qb-ent-karte .fuss { padding-top: 16px; }
 .qb-kl .qb-ent .v2-sec-head h2 { color: var(--linen); }
+
+/* Runde 7: Preissektion kompakter, Symbol statt Bild in den Karten */
+.qb-preise .v2-sec-head.qb-kopf-abstand + *, .qb-preise .qb-pakete { margin-top: clamp(24px, 3vw, 36px); }
+.qb-preise .v2-lead { max-width: 60ch; }
+.qb-paket { --p: clamp(18px, 1.9vw, 26px); }
+.qb-paket .kopf { display: grid; grid-template-columns: auto 1fr; column-gap: 14px; align-items: center; }
+.qb-paket .kopf .was { grid-column: 1 / -1; margin-top: 10px; }
+.qb-paket .symbol, .qb-ergaenzung .symbol {
+  display: grid; place-items: center; width: 44px; height: 44px; margin: 0;
+  border-radius: 11px; background: rgba(188, 107, 73, 0.1); color: var(--terra-deep);
+}
+.qb-paket .symbol svg, .qb-ergaenzung .symbol svg { width: 26px; height: 26px; }
+.qb-paket .preis { margin-top: 14px; padding-top: 14px; }
+.qb-paket .preis b { font-size: clamp(1.9rem, 2.6vw, 2.4rem); }
+.qb-paket .inkl { margin-top: 14px; gap: 7px; }
+.qb-paket .inkl li { font-size: 14px; }
+.qb-paket .bsp { margin-top: 14px; }
+.qb-paket .anfrage { margin-top: 18px; }
+.qb-preise .qb-pakete-hinweis { margin-top: 14px; }
+/* Ergänzungen: niedrigere Karten, Symbol links */
+.qb-ergaenzung { margin-top: clamp(28px, 3.4vw, 44px); padding-top: clamp(22px, 2.6vw, 32px); }
+.qb-ergaenzung .text p { margin-bottom: 0; }
+.qb-ergaenzung .karten li {
+  grid-template-columns: auto 1fr; column-gap: 14px; row-gap: 2px; padding: 16px 18px;
+}
+.qb-ergaenzung .karten .symbol { grid-row: span 2; align-self: start; }
+.qb-ergaenzung .karten .betrag b { font-size: 1.1rem; }
+.qb-ergaenzung .karten .x { grid-column: 1 / -1; margin-top: 8px; font-size: 13.5px; line-height: 1.55; }

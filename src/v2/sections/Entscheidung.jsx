@@ -27,18 +27,15 @@ const plus = Math.round((fv.profi / fv.amateur - 1) * 100);
 const quelle = markt.fussnoten.find((f) => f.nr === 1);
 
 /*
- * Zeilen nach dem, was ein Büro davon hat (Aufrufe, Interessenten,
- * Eigentümer, Akquise), erst danach Aufwand und Kosten. Keine Zusage einer
- * kürzeren Vermarktungsdauer: dafür gibt es keinen belastbaren Beleg. Die
- * Zeile "Interessenten" beschreibt nur die Möglichkeit, keine Wirkung.
- * `kompakt` (Ortsseiten, /kennenlernen/) zeigt nur die markierten Zeilen.
+ * Zeilen wie im ersten Entwurf (von Fabian bestätigt). Keine Zusage einer
+ * kürzeren Vermarktungsdauer: dafür gibt es keinen belastbaren Beleg.
+ * `kompakt` (Ortsseiten, /kennenlernen/) lässt die Kostenzeile weg.
  */
 const ZEILEN = [
+  { k: 'Ihr Aufwand', selbst: 'Abstimmung, Fahrt, Termin und Bearbeitung', wir: 'Wenige Minuten für die Weitergabe des Objekts', kompakt: true },
+  { k: 'Ergebnis', selbst: 'Abhängig von Licht, Raum und Ausrüstung', wir: 'Belichtungsreihen, gerade Linien, natürliche Farben', kompakt: true },
   { k: 'Aufrufe', aufrufe: true, kompakt: true },
-  { k: 'Interessenten', selbst: 'Weniger Aufrufe, weniger mögliche Interessenten', wir: 'Mehr Käufer öffnen das Inserat und können anfragen' },
-  { k: 'Eindruck beim Eigentümer', selbst: 'Fotos wirken eher nebenbei entstanden', wir: 'Sieht, dass sein Objekt hochwertig vermarktet wird', kompakt: true },
-  { k: 'Akquise neuer Objekte', selbst: 'Ihre Inserate sehen aus wie viele andere', wir: 'Jedes Inserat wirbt bei künftigen Eigentümern für Ihr Büro', kompakt: true },
-  { k: 'Ihr Aufwand', selbst: 'Termin, Fotos und Bearbeitung neben dem Tagesgeschäft', wir: 'Objekt weitergeben, Bilder in der Regel nach 3 Werktagen', kompakt: true },
+  { k: 'Eindruck beim Eigentümer', selbst: 'Eigenleistung neben dem Tagesgeschäft', wir: 'Sichtbar professionelle Vermarktung', kompakt: true },
   { k: 'Kosten', selbst: 'Ihre Arbeitszeit, bei jedem Objekt aufs Neue', wir: `Festpreis ab ${preisNetto(preisAb)} je Objekt` },
 ];
 
@@ -98,8 +95,8 @@ export function Entscheidung({ kompakt = false, klasse = 'v2-sec bg-ink', cta = 
           </Split>
           <p className="v2-lead on-dark" data-reveal>
             {kompakt
-              ? 'Derselbe Raum, zweimal fotografiert. Der Unterschied zeigt sich bei den Aufrufen, beim Eigentümer und bei der Akquise.'
-              : 'Beides kostet etwas: das eine Ihre Zeit, das andere einen Festpreis. Der Unterschied zeigt sich bei den Aufrufen, beim Eigentümer und im nächsten Akquisegespräch.'}
+              ? 'Derselbe Raum, zweimal fotografiert. Der Unterschied zeigt sich im Inserat.'
+              : 'Beides kostet etwas: das eine Ihre Zeit, das andere einen Festpreis. Der Unterschied zeigt sich im Inserat.'}
           </p>
         </div>
         <div className="qb-ent-karten" data-reveal style={{ '--zeilen': zeilen.length + 3 }}>
