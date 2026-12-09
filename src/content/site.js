@@ -60,23 +60,12 @@ export const images = {
 // aus src/content/beispiele.json, erzeugt von scripts/referenzen.py.
 
 /* ------------------------------------------------------------------ *
- * Kennzahlen unter dem Hero
- * Werte und Quellenhinweis wörtlich wie im bisherigen Onepager, auf
- * ausdrücklichen Wunsch von Fabian wieder eingesetzt. Das kurze erste
- * Label ist bewusst zweizeilig (\n), damit alle vier Zellen gleich
- * gefüllt sind und Zahl und Label in jeder Zelle mittig sitzen.
- * TODO: Angabe durch Fabian bestätigen - Primärquellen der Werte
- * dokumentieren (KB: keine Wirkungsclaims ohne verifizierbare Quelle).
+ * Kennzahlen unter dem Hero: entfernt (Dezember 2026, Phase 1).
+ * Die vier Werte (+403 %, ~32 %, 73 %, 9 %) hatten keine Einzelquelle,
+ * waren überwiegend international und betrafen meist Video. KB-Regel:
+ * Wirkungsaussagen nur mit verifizierbarer Primärquelle. Belegte Werte
+ * mit Fußnote kommen in Phase 2 aus src/content/kennenlernen.json.
  * ------------------------------------------------------------------ */
-export const kennzahlen = [
-  { wert: 403, prefix: '+', suffix: ' %', label: 'mehr Anfragen\nmit Video' },
-  { wert: 32, prefix: '~', suffix: ' %', label: 'schnellere Vermittlung mit Profi-Fotos' },
-  { wert: 73, prefix: '', suffix: ' %', label: 'der Verkäufer bevorzugen Makler, die Video nutzen' },
-  { wert: 9, prefix: 'nur ', suffix: ' %', label: 'der Makler machen objektspezifische Videos' },
-];
-
-export const kennzahlenQuelle = 'Quellen: NAR, Redfin/VHT, Branchenstudien (überwiegend international). '
-  + 'Die Größenordnung ist auf den deutschen Markt übertragbar, in dem Video noch kaum genutzt wird.';
 
 /* ------------------------------------------------------------------ *
  * Foto-Objektklassen
@@ -85,9 +74,9 @@ export const kennzahlenQuelle = 'Quellen: NAR, Redfin/VHT, Branchenstudien (übe
  * schützt den Produktionsaufwand, nicht die Bildqualität. Keine Trennung
  * in Basis- und Premiumqualität.
  *
- * Eingeordnet wird nach Objekttyp. `richtwert` dient nur der groben
- * Orientierung. Preise, Hero, Konfigurator, FAQ und strukturierte Daten
- * lesen alle von hier.
+ * Eingeordnet wird nur nach Objekttyp. Öffentliche Quadratmeterangaben
+ * sind auf Wunsch von Fabian entfallen (09.12.2026). Preise, Hero,
+ * Konfigurator, FAQ und strukturierte Daten lesen alle von hier.
  *
  * `stunden` steuert nur die Terminplanung im Buchungsworkflow.
  * ------------------------------------------------------------------ */
@@ -95,7 +84,6 @@ export const fotoklassen = [
   {
     key: 'wohnung',
     name: 'Wohnung',
-    richtwert: 'bis ca. 120 m²',
     beschreibung: 'Eine Wohnung innerhalb eines Mehrparteiengebäudes.',
     bilder: 'ca. 15 bis 20 Bilder',
     foto: 350,
@@ -106,7 +94,6 @@ export const fotoklassen = [
   {
     key: 'einfamilienhaus',
     name: 'Einfamilienhaus',
-    richtwert: 'ca. 120–250 m²',
     beschreibung: 'Inklusive Doppelhaushälfte und Reihenhaus.',
     bilder: 'ca. 20 bis 30 Bilder',
     foto: 450,
@@ -118,8 +105,7 @@ export const fotoklassen = [
     // Schlüssel dieser Klasse im Referenz-Manifest (Beispiel-Inserate)
     manifestKlasse: 'mehrparteienhaus',
     name: 'Mehrparteienhaus & große Objekte',
-    richtwert: 'ab ca. 250 m² oder mehrere Wohneinheiten',
-    beschreibung: 'Zum Beispiel Mehrfamilienhaus, Villa oder Haus mit Einliegerwohnung.',
+    beschreibung: 'Mehrere Wohneinheiten oder ein großes Objekt, zum Beispiel Mehrfamilienhaus, Villa oder Haus mit Einliegerwohnung.',
     bilder: 'ca. 30 bis 45 Bilder',
     foto: 550,
     stunden: 4,

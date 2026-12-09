@@ -12,9 +12,10 @@ import { images } from '../../content/site.js';
  */
 const vorteile = [
   {
-    t: 'Nachweislich schneller vermittelt',
-    x: 'Ein Inserat, das aus der Masse heraussticht, wird häufiger geöffnet, bringt '
-      + 'qualifiziertere Anfragen und wird nachweislich schneller vermittelt.',
+    // Ohne Wirkungsclaim (KB: nur mit verifizierbarer Primärquelle).
+    t: 'Inserate, die auffallen',
+    x: 'Auf den Portalen sehen Interessenten zuerst das Titelbild. Aufnahmen, die Raum, '
+      + 'Licht und Zustand klar zeigen, sorgen dort für einen guten ersten Eindruck.',
   },
   {
     t: 'Zeit, die in Ihrem Büro bleibt',

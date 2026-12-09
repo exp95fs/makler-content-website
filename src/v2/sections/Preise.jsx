@@ -27,12 +27,11 @@ export function Preise() {
         <div className="v2-sec-head">
           <p className="v2-eyebrow" data-reveal>Pakete und Preise</p>
           <Split as="h2" id="preise-titel" className="v2-h-display v2-h-lg">
-            Ein Festpreis. Alles inkludiert. Ohne Überraschungen.
+            Ein Festpreis je Objektklasse. Zusatzaufwand nur nach Absprache.
           </Split>
           <p className="v2-lead" data-reveal>
-            Jedes Paket enthält alle Bilder, die Sie für eine erfolgreiche Vermarktung
-            brauchen. Die Preise unterscheiden sich allein nach Objekttyp und damit
-            nach der Anzahl der Bilder.
+            Jede Klasse erhält dieselbe Sorgfalt bei Aufnahme und Bearbeitung. Die Klasse
+            richtet sich nach dem Objekttyp und damit nach dem Aufwand vor Ort.
           </p>
         </div>
 
@@ -42,7 +41,6 @@ export function Preise() {
               <div className="kopf">
                 <h3>{k.name}</h3>
                 <p className="was">{k.beschreibung}</p>
-                <p className="richtwert">{k.richtwert}</p>
               </div>
               <p className="preis">
                 <b><PreisNetto n={k.foto} /></b>
@@ -59,8 +57,8 @@ export function Preise() {
         </div>
 
         <p className="qb-pakete-hinweis" data-reveal>
-          Die Einordnung erfolgt nach Objekttyp. Die Quadratmeterangaben dienen nur der groben
-          Orientierung. Gewerbe- und Sonderobjekte auf Anfrage. Alle Preise zzgl. gesetzlicher USt.
+          Die Einordnung erfolgt nach Objekttyp. Gewerbe- und Sonderobjekte auf Anfrage.
+          Alle Preise zzgl. gesetzlicher USt.
         </p>
 
         <div className="qb-pakete-fuss" data-reveal>

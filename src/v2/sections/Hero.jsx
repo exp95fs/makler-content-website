@@ -38,9 +38,8 @@ export function Hero() {
         </h1>
         <p className="v2-lead v2-hero-lead">
           Professionelle Immobilienfotografie für Maklerbüros im Raum Bühl,
-          Baden-Baden, Achern und Umgebung. Hochwertiger Content, der qualifizierte
-          Anfragen bringt, Ihre Objekte schneller vermittelt und Ihre Marke
-          sichtbar macht.
+          Baden-Baden, Achern und Umgebung. Fotos, Drohnenaufnahmen und Objektvideos
+          für Exposé und Portale, zum Festpreis je Objektklasse.
         </p>
         <p className="v2-hero-preis">ab {preisNetto(preisAb)}</p>
         <div className="v2-hero-ctas">

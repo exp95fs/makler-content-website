@@ -1,6 +1,5 @@
 import { PageShell } from '../Shell.jsx';
 import { Hero } from '../sections/Hero.jsx';
-import { StatBar } from '../sections/StatBar.jsx';
 import { LeistungenVorschau } from '../sections/LeistungenVorschau.jsx';
 import { LogoSektion } from '../sections/LogoBand.jsx';
 import { Referenzen } from '../sections/Referenzen.jsx';
@@ -22,7 +21,6 @@ export function Startseite() {
   return (
     <PageShell seite="start">
       <Hero />
-      <StatBar />
       <LeistungenVorschau />
       <LogoSektion />
       <Referenzen />

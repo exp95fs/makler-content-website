@@ -2872,7 +2872,6 @@ main section[tabindex="-1"]:focus { outline: none; }
 /* ---------- Preise: Preisanker, Richtwert, Hinweis, Zusatzaufwand ---------- */
 .v2-hero-preis { margin: 18px 0 0; font-family: var(--font-display); font-weight: 600; font-size: clamp(1.05rem, 1.5vw, 1.25rem); letter-spacing: -0.01em; color: var(--linen); }
 .v2-hero-preis + .v2-hero-ctas { margin-top: 26px; }
-.qb-paket .richtwert { margin: 8px 0 0; font-size: 13px; font-weight: 700; line-height: 1.45; color: var(--text); }
 .qb-pakete-hinweis { margin: clamp(16px, 2vw, 22px) 0 0; max-width: 78ch; font-size: 13.5px; line-height: 1.65; color: var(--text-soft); }
 .qb-ergaenzung .zusatz { list-style: none; margin: 0; padding: 14px 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: 13.5px; line-height: 1.6; color: var(--text-soft); }
 .qb-ergaenzung .zusatz b { color: var(--text); font-weight: 700; }
