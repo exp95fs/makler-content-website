@@ -7,6 +7,7 @@ import { KennenlernFormular } from '../sections/KennenlernFormular.jsx';
 import { BewertungsKurz, BewertungsKarten } from '../sections/Bewertungen.jsx';
 import logoWhite from '../../assets/logo/quadratblick-logo-weiss-400.png';
 import k from '../../content/kennenlernen.json';
+import markt from '../../content/markt.json';
 import bilder from '../../content/kennenlernen-bilder.json';
 import beispiele from '../../content/beispiele.json';
 import { preis, preisAb } from '../../content/site.js';
@@ -46,7 +47,9 @@ const SLIDER = '(max-width: 760px) calc(100vw - 40px), 33vw';
 const bsp = k.beispielRechnung;
 const provision = Math.round((bsp.kaufpreis * bsp.provisionProzent) / 100);
 const anteil = ((k.preisPaket / provision) * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 });
-const fv = k.markt.feldversuch;
+const fv = markt.feldversuch;
+const KENNZAHLEN = markt.kennenlernen.map((key) => markt.werte[key]);
+const FUSSNOTEN = markt.fussnoten.filter((f) => f.nr <= 3);
 const zahl = (n) => n.toLocaleString('de-DE');
 const plus = Math.round((fv.profi / fv.amateur - 1) * 100);
 
@@ -250,7 +253,7 @@ export function Kennenlernen() {
 
             <h3 className="qb-kl-zwischen">Gleichzeitig wird die Ergebnisliste voller</h3>
             <ul className="qb-kl-kennzahlen">
-              {k.markt.kennzahlen.map((z) => (
+              {KENNZAHLEN.map((z) => (
                 <li key={z.wert}>
                   <p className="wert">{z.wert}</p>
                   <p className="text">{z.text}<Fn n={z.fn} /></p>
@@ -264,7 +267,7 @@ export function Kennenlernen() {
             </p>
 
             <p className="qb-kl-fussnoten">
-              {k.markt.fussnoten.map((f) => (
+              {FUSSNOTEN.map((f) => (
                 <span key={f.nr}>
                   <sup>{f.nr}</sup> <a href={f.link} target="_blank" rel="noopener noreferrer">{f.name}</a>: {f.text}{' '}
                 </span>
