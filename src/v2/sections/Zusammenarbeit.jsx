@@ -8,7 +8,7 @@ import { Arrow } from '../ui.jsx';
  *
  * "Zusammenarbeit besprechen" wählt im Anfrageformular das Anliegen
  * "Regelmäßig mehrere Objekte" vor (`data-anliegen`, Kontakt.jsx). Der
- * Textlink darunter führt bestehende Kunden zur Seite /objekt-anfragen.
+ * Link für bestehende Kunden (/objekt-anfragen) steht im Footer.
  */
 const punkte = [
   {
@@ -57,9 +57,6 @@ export function Zusammenarbeit() {
               Zusammenarbeit besprechen <Arrow size={15} />
             </a>
           </Magnetic>
-          <a className="qb-bestand-link" href="/objekt-anfragen/">
-            Bereits Kunde? Neues Objekt direkt anfragen →
-          </a>
         </div>
       </div>
     </section>

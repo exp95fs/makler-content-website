@@ -3,7 +3,7 @@ import { Split } from '../fx.jsx';
 import { Arrow, InstagramGlyph } from '../ui.jsx';
 import { track } from '../tracking.js';
 import { sendeFormular, emailGueltig } from '../formular.js';
-import { kontakt, fotoklassen, ergaenzungen } from '../../content/site.js';
+import { kontakt, fotoklassen } from '../../content/site.js';
 
 /**
  * Anfrageformular der Startseite: der eine Anfrageweg für Neukunden.
@@ -12,18 +12,23 @@ import { kontakt, fotoklassen, ergaenzungen } from '../../content/site.js';
  * Eingaben und erneutem Senden, kein Doppelversand. Formular- und
  * Feldnamen entsprechen dem statischen Formular "kontakt" in index.html.
  *
- * Ergänzende Leistungen (Drohne, Kurzvideo) kommen aus site.js, damit
- * eine Anfrage alle Angaben für die Kalkulation enthält.
+ * Fünf sichtbare Felder (CRO-Konzept, Entscheidung E5): Name, Maklerbüro,
+ * Telefon oder E-Mail, Anliegen, Nachricht. Objektklasse und Ergänzungen
+ * klärt die Rückmeldung. Das Kontaktfeld wird beim Senden auf die
+ * bisherigen Netlify-Felder "email" bzw. "telefon" verteilt, damit die
+ * Auswertung der Anfragen unverändert bleibt.
  *
  * Vorauswahl: Links mit `data-klasse` (Preiskacheln) bzw. `data-anliegen`
- * (Zusammenarbeit) setzen beim Klick Objektklasse bzw. Anliegen. Der Link
+ * (Vorher-Nachher, Zusammenarbeit) setzen beim Klick Objektklasse (als
+ * unsichtbare Angabe) bzw. Anliegen. Der Link
  * selbst führt per Anker zu #kontakt, ohne JavaScript also ohne Vorauswahl.
  *
  * Wer mit dem alten Anker #booking kommt, landet hier (Shell.jsx und der
  * Anker unten, der auch ohne JavaScript greift).
  */
 export const ANLIEGEN = [
-  { key: 'einzeln', label: 'Einzelnes Objekt' },
+  { key: 'einzeln', label: 'Neues Objekt' },
+  { key: 'bestand', label: 'Bestehendes Inserat neu fotografieren' },
   { key: 'regelmaessig', label: 'Regelmäßig mehrere Objekte' },
   { key: 'sonstiges', label: 'Sonstiges' },
 ];
@@ -34,16 +39,14 @@ export const OBJEKTKLASSEN = [
   { key: 'unklar', label: 'Weiß ich noch nicht' },
 ];
 
-const ERREICHBAR = ['Vormittags', 'Nachmittags', 'Egal'];
+const LEER = { name: '', firma: '', erreichbar: '', anliegen: '', objektklasse: '', nachricht: '' };
 
-const LEER = {
-  name: '', firma: '', email: '', telefon: '',
-  anliegen: '', objektklasse: '', ergaenzungen: [], rueckruf: false, erreichbarkeit: 'Egal', nachricht: '',
-};
+/** Telefonnummer: mindestens sechs Ziffern, sonst nur Ziffern und Trennzeichen. */
+const telefonGueltig = (v) => /^[+()\d\s/.-]+$/.test(v.trim()) && v.replace(/\D/g, '').length >= 6;
 
 const labelZu = (liste, key) => liste.find((x) => x.key === key)?.label || '';
 
-export function Kontakt() {
+export function Kontakt({ quelle = 'startseite', titel = 'Erzählen Sie uns kurz von Ihrem Objekt.' }) {
   const [daten, setDaten] = useState(LEER);
   const [versucht, setVersucht] = useState(false);
   const [status, setStatus] = useState('bereit');
@@ -71,21 +74,13 @@ export function Kontakt() {
 
   const fehler = {
     name: daten.name.trim() ? null : 'Bitte geben Sie Ihren Namen an.',
-    email: emailGueltig(daten.email) ? null : 'Bitte geben Sie eine gültige E-Mail-Adresse an.',
+    erreichbar: emailGueltig(daten.erreichbar) || telefonGueltig(daten.erreichbar)
+      ? null : 'Bitte geben Sie eine Telefonnummer oder E-Mail-Adresse an.',
     anliegen: daten.anliegen ? null : 'Bitte wählen Sie Ihr Anliegen.',
   };
   const offeneFehler = Object.keys(fehler).filter((k) => fehler[k]);
 
-  const setFeld = (feld) => (e) => {
-    const wert = e.target.type === 'checkbox' ? e.target.checked : e.target.value;
-    setDaten((d) => ({ ...d, [feld]: wert }));
-  };
-  const umschaltenErgaenzung = (key) => () => setDaten((d) => ({
-    ...d,
-    ergaenzungen: d.ergaenzungen.includes(key) ? d.ergaenzungen.filter((k) => k !== key) : [...d.ergaenzungen, key],
-  }));
-  // In der Reihenfolge aus site.js, unabhängig von der Klickfolge
-  const gewaehlteErgaenzungen = ergaenzungen.filter((e) => daten.ergaenzungen.includes(e.key));
+  const setFeld = (feld) => (e) => setDaten((d) => ({ ...d, [feld]: e.target.value }));
 
   async function senden(e) {
     e.preventDefault();
@@ -100,16 +95,13 @@ export function Kontakt() {
     const ergebnis = await sendeFormular({
       'form-name': 'kontakt',
       'bot-field': e.target.elements['bot-field']?.value || '',
-      quelle: 'startseite',
+      quelle,
       name: daten.name,
       firma: daten.firma,
-      email: daten.email,
-      telefon: daten.telefon,
+      email: emailGueltig(daten.erreichbar) ? daten.erreichbar.trim() : '',
+      telefon: emailGueltig(daten.erreichbar) ? '' : daten.erreichbar.trim(),
       anliegen: labelZu(ANLIEGEN, daten.anliegen),
       objektklasse: labelZu(OBJEKTKLASSEN, daten.objektklasse),
-      ergaenzungen: gewaehlteErgaenzungen.map((e) => e.name).join(', ') || 'keine',
-      rueckruf: daten.rueckruf ? 'ja' : 'nein',
-      erreichbarkeit: daten.rueckruf ? daten.erreichbarkeit : '',
       nachricht: daten.nachricht,
     });
     sendet.current = false;
@@ -117,8 +109,7 @@ export function Kontakt() {
       track('anfrage_gesendet', {
         anliegen: daten.anliegen,
         objektklasse: daten.objektklasse || 'keine',
-        ergaenzungen: gewaehlteErgaenzungen.map((e) => e.key).join(',') || 'keine',
-        rueckruf: daten.rueckruf ? 'ja' : 'nein',
+        quelle,
       });
       setDaten(LEER); setVersucht(false);
       setStatus('erfolg');
@@ -144,11 +135,11 @@ export function Kontakt() {
           <div className="v2-contact-info">
             <p className="v2-eyebrow on-dark" data-reveal>Jetzt anfragen</p>
             <Split as="h2" id="kontakt-titel" className="v2-h-display v2-h-lg">
-              Erzählen Sie uns kurz von Ihrem Objekt.
+              {titel}
             </Split>
             <p className="v2-lead on-dark" data-reveal>
-              Wir melden uns in der Regel innerhalb eines Werktags – per E-Mail oder, wenn
-              Sie möchten, telefonisch.
+              Wir melden uns innerhalb eines Werktags, telefonisch oder per E-Mail, je nachdem,
+              was Sie angeben.
             </p>
             <div className="v2-contact-meta" data-reveal>
               <a href={`mailto:${kontakt.email}`}><span className="k">E-Mail</span>{kontakt.email}</a>
@@ -176,7 +167,7 @@ export function Kontakt() {
             ) : (
               <form className="v2-form" name="kontakt" onSubmit={senden} noValidate aria-busy={status === 'sendet'}>
                 <input type="hidden" name="form-name" value="kontakt" />
-                <input type="hidden" name="quelle" value="startseite" />
+                <input type="hidden" name="quelle" value={quelle} />
                 <p className="qb-hp" aria-hidden="true">
                   <label>Nicht ausfüllen <input type="text" name="bot-field" tabIndex={-1} autoComplete="off" /></label>
                 </p>
@@ -188,66 +179,32 @@ export function Kontakt() {
                     {fehlerText('name')}
                   </div>
                   <div className="v2-field">
-                    <label htmlFor="k-firma">Firma / Büro</label>
+                    <label htmlFor="k-firma">Maklerbüro</label>
                     <input type="text" autoComplete="organization" {...feldProps('firma')} />
                   </div>
                 </div>
-                <div className="v2-field-reihe">
-                  <div className="v2-field">
-                    <label htmlFor="k-email">E-Mail *</label>
-                    <input type="email" autoComplete="email" inputMode="email" required {...feldProps('email')} />
-                    {fehlerText('email')}
-                  </div>
-                  <div className="v2-field">
-                    <label htmlFor="k-telefon">Telefon</label>
-                    <input type="tel" autoComplete="tel" inputMode="tel" {...feldProps('telefon')} />
-                  </div>
+                <div className="v2-field">
+                  <label htmlFor="k-erreichbar">Telefon oder E-Mail *</label>
+                  <input type="text" autoComplete="tel" required {...feldProps('erreichbar')}
+                         aria-describedby={versucht && fehler.erreichbar ? 'k-erreichbar-fehler' : 'k-erreichbar-hilfe'} />
+                  <small className="hilfe" id="k-erreichbar-hilfe">Eines genügt. Wir melden uns auf dem Weg, den Sie angeben.</small>
+                  {fehlerText('erreichbar')}
                 </div>
                 <div className="v2-field">
                   <label htmlFor="k-anliegen">Anliegen *</label>
                   <select required {...feldProps('anliegen')}>
                     <option value="" disabled>Bitte wählen</option>
-                    {ANLIEGEN.map((a) => <option key={a.key} value={a.key}>{a.label}</option>)}
+                    {ANLIEGEN.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}
                   </select>
                   {fehlerText('anliegen')}
                 </div>
-                <div className="v2-field">
-                  <label htmlFor="k-objektklasse">Objektklasse</label>
-                  <select {...feldProps('objektklasse')}>
-                    <option value="">Keine Angabe</option>
-                    {OBJEKTKLASSEN.map((k) => <option key={k.key} value={k.key}>{k.label}</option>)}
-                  </select>
-                </div>
-                <fieldset className="v2-field v2-wahl">
-                  <legend>Ergänzende Leistungen anfragen</legend>
-                  <div className="optionen">
-                    {ergaenzungen.map((e) => (
-                      <label key={e.key}>
-                        <input type="checkbox" name="ergaenzungen" value={e.name}
-                               checked={daten.ergaenzungen.includes(e.key)} onChange={umschaltenErgaenzung(e.key)} />
-                        {e.name}
-                      </label>
-                    ))}
-                  </div>
-                </fieldset>
-                <div className="v2-field v2-check">
-                  <input type="checkbox" id="k-rueckruf" name="rueckruf" value="ja"
-                         checked={daten.rueckruf} onChange={setFeld('rueckruf')} />
-                  <label htmlFor="k-rueckruf">Bitte rufen Sie mich zurück</label>
-                </div>
-                {daten.rueckruf && (
-                  <fieldset className="v2-field v2-wahl">
-                    <legend>Am besten erreichbar</legend>
-                    <div className="optionen">
-                      {ERREICHBAR.map((z) => (
-                        <label key={z}>
-                          <input type="radio" name="erreichbarkeit" value={z}
-                                 checked={daten.erreichbarkeit === z} onChange={setFeld('erreichbarkeit')} />
-                          {z}
-                        </label>
-                      ))}
-                    </div>
-                  </fieldset>
+                {daten.objektklasse && (
+                  <p className="v2-form-auswahl">
+                    Gewählt: {labelZu(OBJEKTKLASSEN, daten.objektklasse)}{' '}
+                    <button type="button" className="qb-link-knopf" onClick={() => setDaten((d) => ({ ...d, objektklasse: '' }))}>
+                      entfernen
+                    </button>
+                  </p>
                 )}
                 <div className="v2-field">
                   <label htmlFor="k-nachricht">Nachricht</label>
@@ -264,7 +221,7 @@ export function Kontakt() {
                   )}
                 </div>
                 <button type="submit" className="v2-btn" disabled={status === 'sendet'}>
-                  {status === 'sendet' ? 'Wird gesendet …' : status === 'fehler' ? 'Erneut senden' : 'Unverbindlich anfragen'}
+                  {status === 'sendet' ? 'Wird gesendet …' : status === 'fehler' ? 'Erneut senden' : 'Anfrage senden'}
                   {status !== 'sendet' && <Arrow />}
                 </button>
                 <p className="v2-form-note">

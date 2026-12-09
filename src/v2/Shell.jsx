@@ -14,11 +14,19 @@ const REGION = 'Bühl · Baden-Baden · Achern';
  * auf den Unterseiten Links auf die Startseite mit Anker (/#preise).
  */
 export const ANKER = [
-  { id: 'leistungen', label: 'Leistungen' },
+  { id: 'markt', label: 'Markt' },
+  { id: 'vorher-nachher', label: 'Vorher-Nachher' },
+  { id: 'ablauf', label: 'Ablauf' },
   { id: 'referenzen', label: 'Referenzen' },
-  { id: 'warum', label: 'Warum wir' },
   { id: 'preise', label: 'Preise' },
   { id: 'faq', label: 'FAQ' },
+];
+
+/** Ortsseiten und Bestandskunden-Seite, verlinkt im Footer. */
+const WEITERE = [
+  { href: '/immobilienfotograf-baden-baden/', label: 'Immobilienfotograf Baden-Baden' },
+  { href: '/immobilienfotograf-achern/', label: 'Immobilienfotograf Achern' },
+  { href: '/objekt-anfragen/', label: 'Bereits Kunde? Neues Objekt anfragen' },
 ];
 
 const ankerHref = (start, id) => (start ? `#${id}` : `/#${id}`);
@@ -94,7 +102,7 @@ function Nav({ start }) {
           <div className="v2-nav-aktionen">
             <Magnetic strength={0.25}>
               <a className="v2-btn sm v2-nav-cta" href={cta} data-cta="navigation">
-                Unverbindlich anfragen <Arrow size={15} />
+                Objekt anfragen <Arrow size={15} />
               </a>
             </Magnetic>
             <button
@@ -122,7 +130,7 @@ function Nav({ start }) {
         </nav>
         <div className="v2-menu-foot">
           <a className="v2-btn" href={cta} data-cta="navigation" onClick={() => setOpen(false)}>
-            Unverbindlich anfragen <Arrow />
+            Objekt anfragen <Arrow />
           </a>
           <p>{REGION}</p>
         </div>
@@ -146,6 +154,9 @@ function Footer({ start }) {
           </div>
           <nav className="v2-footer-links" aria-label="Sektionen der Startseite">
             {ANKER.map((p) => <a key={p.id} href={ankerHref(start, p.id)}>{p.label}</a>)}
+          </nav>
+          <nav className="v2-footer-links" aria-label="Orte und Bestandskunden">
+            {WEITERE.map((w) => <a key={w.href} href={w.href}>{w.label}</a>)}
           </nav>
           <div className="v2-footer-links">
             <a href={`mailto:${kontakt.email}`}>{kontakt.email}</a>

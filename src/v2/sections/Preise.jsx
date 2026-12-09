@@ -4,6 +4,15 @@ import { track } from '../tracking.js';
 import { fotoklassen, ergaenzungen, zusatzaufwand, preis, brutto, preisNetto, preisBrutto } from '../../content/site.js';
 import { beispielFuerPreisklasse, anker } from '../../content/beispiele.js';
 import { oeffneBeispiel } from './Referenzen.jsx';
+import kl from '../../content/kennenlernen.json';
+
+// Rechenbeispiel Provision (CRO-Konzept, Entscheidung E6): dieselben
+// angenommenen Werte wie auf /kennenlernen/, bezogen auf den regulären
+// Einstiegspreis. Ausdrücklich nur illustrativ.
+const bsp = kl.beispielRechnung;
+const provision = Math.round((bsp.kaufpreis * bsp.provisionProzent) / 100);
+const einstieg = Math.min(...fotoklassen.map((x) => x.foto));
+const anteil = ((einstieg / provision) * 100).toLocaleString('de-DE', { maximumFractionDigits: 1 });
 
 /**
  * Preissektion des Onepagers, Gestaltung wie im bisherigen Onepager:
@@ -50,21 +59,28 @@ export function Preise() {
               <BeispielLink klasse={k} />
               <a className="v2-btn ghost sm anfrage" href="#kontakt" data-klasse={k.key}
                  onClick={() => track('preiskachel_anfrage', { klasse: k.key })}>
-                Für dieses Objekt anfragen<span className="qb-sr">: {k.name}</span>
+                Objekt anfragen<span className="qb-sr">: {k.name}</span>
               </a>
             </article>
           ))}
         </div>
 
+        <p className="qb-pakete-provision" data-reveal>
+          Zum Vergleich: {preisNetto(einstieg)} entsprechen rund {anteil}{' '}% einer Nettoprovision
+          von {preis(provision)}.*
+        </p>
+
         <p className="qb-pakete-hinweis" data-reveal>
           Die Einordnung erfolgt nach Objekttyp. Gewerbe- und Sonderobjekte auf Anfrage.
-          Alle Preise zzgl. gesetzlicher USt.
+          Alle Preise zzgl. gesetzlicher USt.{' '}
+          * Rechenbeispiel mit angenommenen Werten ({preis(bsp.kaufpreis)} Kaufpreis,{' '}
+          {bsp.provisionProzent}{' '}% Nettoprovision), keine Aussage über Ihre Provision oder einen Verkaufserfolg.
         </p>
 
         <div className="qb-pakete-fuss" data-reveal>
           <Magnetic strength={0.18}>
             <a className="v2-btn" href="#kontakt" data-cta="preise">
-              Unverbindlich anfragen <Arrow size={16} />
+              Objekt anfragen <Arrow size={16} />
             </a>
           </Magnetic>
         </div>

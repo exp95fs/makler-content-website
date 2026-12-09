@@ -28,9 +28,29 @@ export const FRAGEN_START = {
     q: 'Wer spricht mit dem Eigentümer?',
     a: 'Das legen wir gemeinsam fest. Bei eingespielter Zusammenarbeit übernehmen wir auf Wunsch die Abstimmung direkt. Vor Ort treten wir als Teil Ihrer Vermarktung auf, nicht als unabhängiger Dienstleister. Der Verkauf einer Immobilie ist für Eigentümer ein sensibler Vorgang, entsprechend verhalten wir uns: angekündigt, pünktlich, zurückhaltend und im Namen Ihres Büros.',
   },
+  // Einwand-Fragen aus dem Kampagnenkonzept v1 (Notion), auf "wir" und die
+  // Startseite umgestellt, ohne Bezug auf das Kennenlernpaket. Statt "3 bis 4
+  // Stunden" (Schätzung eines Kunden) bewusst "mehrere Stunden".
+  vorOrt: {
+    q: 'Ich bin ohnehin vor Ort. Warum sollte ich dafür bezahlen?',
+    a: 'Weil ein Fototermin selten nur ein Fototermin ist. Abstimmung mit dem Eigentümer, Fahrt, Aufnahmen und Bearbeitung summieren sich schnell auf mehrere Stunden. Diese Zeit bekommen Sie zurück, und Ihr Inserat bekommt Bilder, die auch bei schwierigem Licht überzeugen.',
+  },
+  guenstig: {
+    q: 'Lohnt sich das auch bei günstigeren Objekten?',
+    a: 'Gerade dort, wo ein Objekt schwer zu fotografieren ist oder schon länger online steht, ist der Unterschied oft am größten. Der Preis richtet sich nach dem Objekttyp, nicht nach dem Kaufpreis.',
+  },
+  fotograf: {
+    q: 'Wir arbeiten bereits mit einem Fotografen.',
+    a: 'Dann wissen Sie, was gute Bilder bewirken. Ein zweiter Partner hilft, wenn es in Spitzenzeiten eng wird. Am einfachsten testen Sie uns an einem einzelnen Objekt, ohne Abo und ohne Bindung.',
+  },
   vorbereitung: {
     q: 'Wie muss die Immobilie vorbereitet sein?',
     a: 'Aufgeräumt, zugänglich, persönliche Gegenstände entfernt, Außenbereiche in ordentlichem Zustand. Die Checkliste dazu geht vorab an Sie und auf Wunsch direkt an den Eigentümer. Ist ein Objekt nicht so weit, kostet das Zeit vor Ort, die wir dann gemeinsam einplanen müssen.',
+  },
+  nachTermin: {
+    q: 'Was passiert nach dem Termin?',
+    // Technische Details aus dem früheren Ablauf (Schritte 04 und 05)
+    a: 'Wir fotografieren jeden Raum in Belichtungsreihen, abgestimmt auf Licht und Ausblick. In der Bearbeitung setzen wir die Reihen von Hand zusammen, gleichen Fensterausblicke aus und stimmen Farbe und Kontrast je Bild ab. Danach erhalten Sie die fertigen Aufnahmen digital, einsatzfertig für Exposé, Portale und Ihre Kanäle.',
   },
   lieferung: {
     q: 'Wann erhalte ich die Bilder?',

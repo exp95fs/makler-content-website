@@ -1,35 +1,48 @@
 import { PageShell } from '../Shell.jsx';
 import { Hero } from '../sections/Hero.jsx';
-import { LeistungenVorschau } from '../sections/LeistungenVorschau.jsx';
-import { LogoSektion } from '../sections/LogoBand.jsx';
+import { Vertrauensleiste, Stimmen } from '../sections/Vertrauen.jsx';
+import { Markt } from '../sections/Markt.jsx';
+import { VorherNachherSektion } from '../sections/VorherNachherSektion.jsx';
+import { Entlastung } from '../sections/Entlastung.jsx';
 import { Referenzen } from '../sections/Referenzen.jsx';
-import { WarumQuadratblick } from '../sections/WarumQuadratblick.jsx';
 import { Preise } from '../sections/Preise.jsx';
-import { Ablauf } from '../sections/Ablauf.jsx';
 import { Zusammenarbeit } from '../sections/Zusammenarbeit.jsx';
 import { Faq } from '../sections/Faq.jsx';
 import { Kontakt } from '../sections/Kontakt.jsx';
+import { AnfrageLeiste } from '../sections/AnfrageLeiste.jsx';
 
 /**
- * Startseite als Onepager. Ein Anfrageweg für Neukunden: alle Anfrage-
- * Buttons führen zum Formular in #kontakt. Der mehrstufige Konfigurator
- * steht für bestehende Kunden auf /objekt-anfragen.
- * Die früheren Unterseiten leiten per 301 auf die passenden Abschnitte
- * weiter (netlify.toml).
+ * Startseite als Onepager, Dramaturgie nach dem CRO-Konzept vom 09.12.2026:
+ * erst "Betrifft mich das?", dann "Kann ich etwas tun?", erst danach
+ * "Was kostet es?".
+ *
+ *   1 Hero (Problem + Vorher-Nachher)   2 Vertrauensleiste
+ *   3+4 Markt und Feldversuch           5 Vorher-Nachher
+ *   6 Entlastung (Ablauf, Vergleich)    7 Beispiel-Inserate
+ *   8 Stimmen                           9 Preise
+ *   10 Mehrere Objekte                  11 FAQ
+ *   12 Anfrage
+ *
+ * Abschnitte 3 bis 5 stehen direkt hintereinander, damit der Druck aus dem
+ * Markt nicht verpufft, bevor die Lösung sichtbar wird. Ein Anfrageweg für
+ * Neukunden: alle Anfrage-Buttons führen zum Formular in #kontakt; der
+ * Konfigurator für bestehende Kunden steht auf /objekt-anfragen/.
  */
 export function Startseite() {
   return (
     <PageShell seite="start">
       <Hero />
-      <LeistungenVorschau />
-      <LogoSektion />
+      <Vertrauensleiste />
+      <Markt />
+      <VorherNachherSektion />
+      <Entlastung />
       <Referenzen />
-      <WarumQuadratblick />
+      <Stimmen />
       <Preise />
-      <Ablauf />
       <Zusammenarbeit />
       <Faq />
       <Kontakt />
+      <AnfrageLeiste />
     </PageShell>
   );
 }

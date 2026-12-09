@@ -43,17 +43,6 @@ export const images = {
     { src: '/images/logos/kunde-04.png', alt: 'Logo Arkade-Immobilien Baden-Baden' },
     { src: '/images/logos/kunde-05.png', alt: 'Logo Schwarzwaldschick' },
   ],
-  // Bildstrecke im Leistungsversprechen: ein Hauptbild und zwei kleinere,
-  // versetzt darüber gelegt, von Fabian gewählt (Bild 1 groß, Bild 2
-  // rechts, Bild 3 unten). 3:2, 1800 px.
-  strecke: {
-    label: 'Beispiel-Bildstrecke',
-    bilder: [
-      { src: '/images/referenzen/ref-23.jpg', alt: 'Essplatz mit Eckbank und Balkontür, Wohnung in Lauf (Bühl), Beispiel-Inserat' },
-      { src: '/images/referenzen/ref-17.jpg', alt: 'Schlafzimmer mit Einbauschrank, Wohnung in Lauf (Bühl), Beispiel-Inserat' },
-      { src: '/images/referenzen/ref-16.jpg', alt: 'Küche mit grünen Fronten, Wohnung in Lauf (Bühl), Beispiel-Inserat' },
-    ],
-  },
 };
 
 // Die Beispiel-Inserate (Referenz-Sektion) kommen nicht von hier, sondern
@@ -115,27 +104,6 @@ export const fotoklassen = [
 
 /** Kleinster Fotopreis, Preisanker im Hero. */
 export const preisAb = Math.min(...fotoklassen.map((k) => k.foto));
-
-/**
- * Der Ablauf einer Produktion in sechs Schritten, wie im bisherigen
- * Onepager. Alle Texte bewusst gleich lang (Überschrift und zwei Zeilen
- * auf dem Desktop), damit die Abstände gleich bleiben. Korrigiert: keine
- * Eigentümerkoordination als Standard (erst bei eingespielter
- * Zusammenarbeit und auf Wunsch), kein zugesagter Liefertermin.
- *
- * TODO: Angabe durch Fabian bestätigen - die technischen Angaben in 04
- * und 05 (Belichtungsreihen, manuelles Blending, Ausblicksoptimierung)
- * beschreiben den dokumentierten HDR-Workflow. Bitte gegenprüfen, damit
- * nichts zugesagt wird, was nicht immer gilt.
- */
-export const ablauf = [
-  { t: 'Anfrage', x: 'Sie nennen uns Objekt, Objektklasse und Ihren Wunschtermin. Wir bestätigen Umfang, Preis und Termin persönlich.' },
-  { t: 'Terminabstimmung', x: 'Den Aufnahmetermin stimmen wir mit Ihnen ab. Optional übernehmen wir die Abstimmung direkt mit dem Eigentümer.' },
-  { t: 'Checkliste zur Vorbereitung', x: 'Vorab erhalten Sie eine verständliche Anleitung, auf Wunsch auch für den Eigentümer. So hält vor Ort nichts auf.' },
-  { t: 'Aufnahmen vor Ort', x: 'Alle Räume inkl. Keller, Nebenräume und Außenanlagen. Belichtungsreihen je Raum, abgestimmt auf Licht und Ausblick.' },
-  { t: 'High-End-Postproduktion', x: 'Manuelles Blending der Belichtungsreihen, Optimierung der Fensterausblicke, Farb- und Kontrastabstimmung je Bild.' },
-  { t: 'Digitale Bereitstellung', x: 'Die fertigen Aufnahmen erhalten Sie zum vereinbarten Zeitpunkt, einsatzfertig für Exposé, Portale und Ihre Kanäle.' },
-];
 
 /* ------------------------------------------------------------------ *
  * Zusatzleistungen
