@@ -2,10 +2,10 @@
   "_hinweis": "Belegte Marktzahlen für Startseite und /kennenlernen/. Geprüft am Original am 08.12.2026. Pflegeregel: Sobald Scout24 und GREIX die Werte für Q4/2026 veröffentlichen, hier aktualisieren; beide Seiten lesen von hier. Fußnoten-Nummern sind fest und gelten auf beiden Seiten.",
   "stand": "Q3/2026",
   "werte": {
-    "inserate": { "wert": "+19,7 %", "text": "Angebote auf ImmoScout24", "textStart": "Inserate auf ImmoScout24", "fn": 2 },
-    "nutzer": { "wert": "−1,4 %", "text": "Nutzer im selben Zeitraum", "fn": 2 },
+    "inserate": { "wert": "+19,7 %", "text": "Immobilienangebote auf ImmoScout24", "textStart": "Inserate auf ImmoScout24", "fn": 2 },
+    "nutzer": { "wert": "−1,4 %", "text": "Website-Nutzer im selben Vergleichszeitraum", "fn": 2 },
     "jeNutzer": { "wert": "ca. +21 %", "textStart": "Inserate je Website-Nutzer", "fn": 4 },
-    "angebotsdauer": { "wert": "95 Tage", "text": "Vermarktungsdauer Einfamilienhaus", "textStart": "Angebotsdauer bei Einfamilienhäusern, vierter Anstieg in Folge", "fn": 3 }
+    "angebotsdauer": { "wert": "95 Tage", "text": "Durchschnittliche Inseratsdauer bei Einfamilienhäusern", "textStart": "Angebotsdauer bei Einfamilienhäusern, vierter Anstieg in Folge", "fn": 3 }
   },
   "kennenlernen": ["inserate", "nutzer", "angebotsdauer"],
   "startseite": ["inserate", "jeNutzer", "angebotsdauer"],

@@ -1,6 +1,5 @@
 import { Split, Magnetic } from '../fx.jsx';
 import { Arrow, Bild } from '../ui.jsx';
-import { preisAb, preisNetto } from '../../content/site.js';
 import markt from '../../content/markt.json';
 
 /**
@@ -27,16 +26,19 @@ const plus = Math.round((fv.profi / fv.amateur - 1) * 100);
 const quelle = markt.fussnoten.find((f) => f.nr === 1);
 
 /*
- * Zeilen wie im ersten Entwurf (von Fabian bestätigt). Keine Zusage einer
- * kürzeren Vermarktungsdauer: dafür gibt es keinen belastbaren Beleg.
- * `kompakt` (Ortsseiten, /kennenlernen/) lässt die Kostenzeile weg.
+ * Zeilen nach Fabians Textfassung vom 09.12.2026 (gilt für Tabelle und
+ * Karten). Die Aufrufe aus dem Feldversuch stehen als letzte Zeile.
+ * Keine Zusage einer kürzeren Vermarktungsdauer: dafür gibt es keinen
+ * belastbaren Beleg. Die Karten mit Bildern (Ortsseiten, `kompakt`)
+ * lassen "Außenwirkung" weg.
  */
+const SELBST = 'Fotografie in Eigenregie';
 const ZEILEN = [
-  { k: 'Ihr Aufwand', selbst: 'Abstimmung, Fahrt, Termin und Bearbeitung', wir: 'Wenige Minuten für die Weitergabe des Objekts', kompakt: true },
-  { k: 'Ergebnis', selbst: 'Abhängig von Licht, Raum und Ausrüstung', wir: 'Belichtungsreihen, gerade Linien, natürliche Farben', kompakt: true },
+  { k: 'Zeitaufwand', selbst: 'Eigene Terminorganisation, Anfahrt, Aufnahme und Bildbearbeitung', wir: 'Auslagerung des fotografischen Prozesses', kompakt: true },
+  { k: 'Bildqualität', selbst: 'Abhängig von Ausstattung, Erfahrung und Aufnahmebedingungen', wir: 'Professionelle Bildkomposition, ausgewogene Belichtung und natürliche Raumwirkung', kompakt: true },
+  { k: 'Außenwirkung', selbst: 'Abhängig von der fotografischen Umsetzung', wir: 'Hochwertiger und konsistenter Vermarktungsauftritt' },
+  { k: 'Auftritt gegenüber Eigentümern', selbst: 'Fotografie als interne Leistung', wir: 'Spezialisierte Fotografie als sichtbares Qualitätsmerkmal Ihrer Vermarktung', kompakt: true },
   { k: 'Aufrufe', aufrufe: true, kompakt: true },
-  { k: 'Eindruck beim Eigentümer', selbst: 'Eigenleistung neben dem Tagesgeschäft', wir: 'Sichtbar professionelle Vermarktung', kompakt: true },
-  { k: 'Kosten', selbst: 'Ihre Arbeitszeit, bei jedem Objekt aufs Neue', wir: `Festpreis ab ${preisNetto(preisAb)} je Objekt` },
 ];
 
 function Karte({ wir, zeilen, cta }) {
@@ -45,12 +47,12 @@ function Karte({ wir, zeilen, cta }) {
   return (
     <article className={`qb-ent-karte ${wir ? 'wir' : 'selbst'}`} aria-labelledby={id}>
       <header className="kopf">
-        <h3 id={id}>{wir ? 'Mit Quadratblick' : 'Selbst fotografieren'}</h3>
+        <h3 id={id}>{wir ? 'Mit Quadratblick' : SELBST}</h3>
         {wir && <span className="abzeichen">+{plus} % Aufrufe</span>}
       </header>
       <figure className="bild">
         <Bild meta={bild.meta} alt={bild.alt} sizes="(max-width: 860px) calc(100vw - 40px), 44vw" />
-        <figcaption>{wir ? 'Derselbe Raum, von Quadratblick fotografiert' : 'Selbst fotografiert'}</figcaption>
+        <figcaption>{wir ? 'Derselbe Raum, von Quadratblick fotografiert' : SELBST}</figcaption>
       </figure>
       {zeilen.map((z) => (
         <div className="zeile" key={z.k}>
@@ -89,15 +91,15 @@ function Wert({ z, wir }) {
   );
 }
 
-/** Tabellarische Fassung ohne Bilder (heller Abschnitt, /kennenlernen/). */
-function Tabelle({ zeilen, cta }) {
+/** Tabellarische Fassung ohne Bilder (Startseite dunkel, /kennenlernen/ hell). */
+function Tabelle({ zeilen }) {
   return (
     <div className="qb-ent-tabelle" data-reveal>
       <table>
         <thead>
           <tr>
             <td />
-            <th scope="col" className="selbst">Selbst fotografieren</th>
+            <th scope="col" className="selbst">{SELBST}</th>
             <th scope="col" className="wir">Mit Quadratblick <span className="abzeichen">+{plus} % Aufrufe</span></th>
           </tr>
         </thead>
@@ -105,50 +107,55 @@ function Tabelle({ zeilen, cta }) {
           {zeilen.map((z) => (
             <tr key={z.k}>
               <th scope="row">{z.aufrufe ? <>Aufrufe im Feldversuch<sup>1</sup></> : z.k}</th>
-              <td className="selbst" data-l="Selbst fotografieren"><Wert z={z} /></td>
+              <td className="selbst" data-l={SELBST}><Wert z={z} /></td>
               <td className="wir" data-l="Mit Quadratblick"><Wert z={z} wir /></td>
             </tr>
           ))}
         </tbody>
       </table>
-      <div className="fuss">
-        <a className="v2-btn" href={cta.href} data-cta={cta.id}>{cta.text} <Arrow size={16} /></a>
-      </div>
     </div>
   );
 }
 
 /**
- * @param kompakt  kleinere Überschrift, weniger Zeilen (Ortsseiten)
- * @param tabelle  Tabelle ohne Bilder auf hellem Grund, kompakte Zeilen (/kennenlernen/)
+ * @param kompakt  kleinere Überschrift und Abstände; in der Kartenfassung weniger Zeilen
+ * @param tabelle  Tabelle ohne Bilder, Button darunter (Startseite, /kennenlernen/)
+ * @param dunkel   dunkler Abschnitt (Standard) oder heller (/kennenlernen/)
  * @param klasse   Abschnittsklassen, Standard: dunkler Abschnitt der Website
  * @param cta      { href, text, id } des Buttons
  */
-export function Entscheidung({ kompakt = false, tabelle = false, klasse = 'v2-sec bg-ink', cta = CTA_START }) {
-  const knapp = kompakt || tabelle;
-  const zeilen = knapp ? ZEILEN.filter((z) => z.kompakt) : ZEILEN;
-  const dunkel = tabelle ? '' : ' on-dark';
+export function Entscheidung({ kompakt = false, tabelle = false, dunkel = true, klasse = 'v2-sec bg-ink', cta = CTA_START }) {
+  const zeilen = kompakt && !tabelle ? ZEILEN.filter((z) => z.kompakt) : ZEILEN;
+  const aufDunkel = dunkel ? ' on-dark' : '';
   return (
-    <section className={`${klasse} qb-ent${knapp ? ' kompakt' : ''}${tabelle ? ' als-tabelle' : ''}`} id="vergleich" aria-labelledby="vergleich-titel">
+    <section className={`${klasse} qb-ent${kompakt ? ' kompakt' : ''}${tabelle ? ' als-tabelle' : ''}${dunkel ? '' : ' hell'}`} id="vergleich" aria-labelledby="vergleich-titel">
       <div className="v2-wrap">
         <div className="v2-sec-head qb-kopf-abstand">
-          <p className={`v2-eyebrow${dunkel}`} data-reveal>Die Entscheidung</p>
-          <Split as="h2" id="vergleich-titel" className={`v2-h-display ${knapp ? 'v2-h-md' : 'v2-h-lg'}`}>
-            Selbst fotografieren oder fotografieren lassen?
+          <p className={`v2-eyebrow${aufDunkel}`} data-reveal>Immobilienfotografie im Vergleich</p>
+          <Split as="h2" id="vergleich-titel" className={`v2-h-display ${kompakt ? 'v2-h-md' : 'v2-h-lg'}`}>
+            Eigenleistung oder professionelle Immobilienfotografie?
           </Split>
-          <p className={`v2-lead${dunkel}`} data-reveal>
-            {tabelle && 'Beides kostet etwas: das eine Ihre Zeit, das andere Geld. Der Unterschied zeigt sich im Inserat.'}
-            {kompakt && 'Derselbe Raum, zweimal fotografiert. Der Unterschied zeigt sich im Inserat.'}
-            {!knapp && 'Beides kostet etwas: das eine Ihre Zeit, das andere einen Festpreis. Der Unterschied zeigt sich im Inserat.'}
+          <p className={`v2-lead${aufDunkel}`} data-reveal>
+            Die Qualität Ihrer Immobilienpräsentation beeinflusst nicht nur die Wahrnehmung Ihrer Objekte
+            am Markt, sondern auch Ihren eigenen Zeitaufwand und Ihren Auftritt gegenüber Eigentümern.
           </p>
         </div>
-        {tabelle ? <Tabelle zeilen={zeilen} cta={cta} /> : (
+        {tabelle ? (
+          <>
+            <Tabelle zeilen={zeilen} />
+            <div className="qb-ent-cta" data-reveal>
+              <Magnetic strength={0.18}>
+                <a className="v2-btn" href={cta.href} data-cta={cta.id}>{cta.text} <Arrow size={16} /></a>
+              </Magnetic>
+            </div>
+          </>
+        ) : (
           <div className="qb-ent-karten" data-reveal style={{ '--zeilen': zeilen.length + 3 }}>
             <Karte zeilen={zeilen} cta={cta} />
             <Karte wir zeilen={zeilen} cta={cta} />
           </div>
         )}
-        <p className={`qb-kl-fussnoten${dunkel} qb-ent-quelle`}>
+        <p className={`qb-kl-fussnoten${aufDunkel} qb-ent-quelle`}>
           <sup>1</sup>{' '}
           <a href={quelle.link} target="_blank" rel="noopener noreferrer">{quelle.name}</a>: {quelle.text}
           {!tabelle && ' Bildbeispiel: derselbe Raum, links selbst fotografiert, rechts von Quadratblick.'}

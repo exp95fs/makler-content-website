@@ -5,22 +5,22 @@
   "preisPaket": 249,
   "wertpositionen": [
     {
-      "leistung": "Immobilien-Shooting für ein Objekt",
+      "leistung": "Professionelle Immobilienfotografie",
       "wert": 350,
       "art": "regulaer"
     },
     {
-      "leistung": "2 bis 3 Team- bzw. Porträtaufnahmen",
+      "leistung": "2–3 Team- oder Porträtaufnahmen",
       "wert": 150,
       "art": "gegenwert"
     },
     {
-      "leistung": "3 bis 4 Aufnahmen Ihres Büros",
+      "leistung": "3–4 Aufnahmen Ihrer Geschäftsräume",
       "wert": 100,
       "art": "gegenwert"
     },
     {
-      "leistung": "Persönliches Kennenlernen vor Ort",
+      "leistung": "Persönliches Kennenlerngespräch",
       "wert": null,
       "art": "inklusive"
     }

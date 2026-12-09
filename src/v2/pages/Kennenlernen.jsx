@@ -72,11 +72,11 @@ const beispielBild = (kennung) => {
 };
 
 const NUTZEN = [
-  'Mehr Aufmerksamkeit und Anfragen für Ihre Inserate',
-  'Weniger Besichtigungen ohne Ergebnis',
-  'Ein starkes Argument im Gespräch mit Eigentümern',
+  'Mehr Aufmerksamkeit für Ihre Immobilieninserate',
+  'Mehr Freiraum für Ihre eigentliche Maklertätigkeit',
+  'Ein überzeugender Vermarktungsauftritt gegenüber Eigentümern',
 ];
-const SCHRITTE = ['Anfrage senden', 'Kurzer Rückruf von mir', 'Kennenlernen vor Ort und Shooting'];
+const SCHRITTE = ['Unverbindliche Anfrage', 'Persönliches Abstimmungsgespräch', 'Kennenlernen vor Ort und fotografische Umsetzung'];
 
 /** Kampagnenwelle aus ?welle=XX, nur kurze, unkritische Kennungen. */
 function useWelle() {
@@ -93,9 +93,9 @@ const Haken = () => (
 );
 
 function Wert({ w }) {
-  if (w.art === 'regulaer') return <>regulär <s>ab {preis(w.wert)}</s></>;
-  if (w.art === 'gegenwert') return <>Gegenwert ab {preis(w.wert)}*</>;
-  return 'inklusive';
+  if (w.art === 'regulaer') return <>ab {preis(w.wert)}</>;
+  if (w.art === 'gegenwert') return <>Wert ab {preis(w.wert)}*</>;
+  return 'Inklusive';
 }
 
 /**
@@ -188,20 +188,21 @@ export function Kennenlernen() {
             </div>
             <div className="v2-wrap qb-kl-einstieg-text">
               <div>
-                <p className="v2-eyebrow on-dark">Für Maklerbüros in Bühl, Baden-Baden, Achern und Umgebung</p>
-                <h1 id="kl-titel" className="v2-h-display v2-h-lg">Die wichtigste Besichtigung findet ohne Sie statt.</h1>
+                <p className="v2-eyebrow on-dark">Für Immobilienmakler in Bühl, Baden-Baden, Achern und Umgebung</p>
+                <h1 id="kl-titel" className="v2-h-display v2-h-lg">Die wichtigste Besichtigung findet online statt.</h1>
                 <p className="v2-lead on-dark">
-                  Ob ein Interessent Ihr Objekt besichtigt, entscheidet er heute am Bildschirm, oft schon in
-                  der Ergebnisliste. Professionelle Fotos geben Ihrem Inserat dort die bessere Chance.
+                  Ob eine Immobilie in die engere Auswahl potenzieller Käufer gelangt, entscheidet sich häufig
+                  bereits bei der Online-Suche. Professionelle Immobilienfotografie macht die Qualitäten Ihrer
+                  Objekte sichtbar und hebt Ihre Präsentation vom Wettbewerb ab.
                 </p>
               </div>
               <div className="qb-kl-einstieg-handlung">
                 <ul className="qb-kl-haken">
                   {NUTZEN.map((n) => <li key={n}><Haken />{n}</li>)}
                 </ul>
-                <a className="v2-btn" href="#angebot" data-cta="einstieg">Kennenlernpaket ansehen <Arrow /></a>
+                <a className="v2-btn" href="#angebot" data-cta="einstieg">Kennenlernpaket entdecken <Arrow /></a>
                 <p className="qb-kl-preiszeile">
-                  {preis(k.preisPaket)} netto statt Gesamtwert ab {preis(gesamt)}
+                  Exklusive Einstiegskonditionen: {preis(k.preisPaket)} netto bei einem Leistungswert ab {preis(gesamt)}
                 </p>
                 <BewertungsKurz className="qb-start-bew on-dark" />
               </div>
@@ -221,32 +222,32 @@ export function Kennenlernen() {
               Der richtige Käufer sollte nicht einfach an Ihrem Inserat vorbeiscrollen.
             </h2>
             <p className="qb-kl-text">
-              Die Suche filtert nach Ort, Größe und Preis. Welches der passenden Inserate geöffnet wird,
-              entscheidet dann oft das erste Bild.
+              Lage, Größe und Preis bestimmen, welche Immobilien in der Ergebnisliste erscheinen. Die visuelle
+              Präsentation beeinflusst maßgeblich, welche davon die Aufmerksamkeit potenzieller Käufer gewinnen.
             </p>
 
             <figure className="qb-kl-karte dunkel qb-kl-beweis">
               <figcaption>
-                <span className="marke">Feldversuch: dieselbe Wohnung, nur andere Fotos<Fn n={1} /></span>
-                <span className="titel">Fast doppelt so viele Aufrufe</span>
+                <span className="marke">Feldversuch: identische Immobilie, unterschiedliche Aufnahmen<Fn n={1} /></span>
+                <span className="titel">Fast doppelt so viele Inseratsaufrufe</span>
               </figcaption>
               <dl className="balken">
                 <div style={{ '--anteil': 1 }}>
-                  <dt>Mit Profifotos</dt>
+                  <dt>Professionelle Immobilienaufnahmen</dt>
                   <dd><span className="balken-fill" aria-hidden="true" /><span className="zahl">{zahl(fv.profi)}</span></dd>
                 </div>
                 <div style={{ '--anteil': fv.amateur / fv.profi }}>
-                  <dt>Mit Amateurfotos</dt>
+                  <dt>Amateuraufnahmen</dt>
                   <dd><span className="balken-fill" aria-hidden="true" /><span className="zahl">{zahl(fv.amateur)}</span></dd>
                 </div>
               </dl>
               <p className="fuss">
-                <span className="abzeichen">+{plus} % Aufrufe</span>
-                <span>Derselbe Text, dieselbe Plattform, jeweils elf Tage online. <strong>Was nicht geklickt wird, wird nicht besichtigt.</strong></span>
+                <span className="abzeichen">+{plus} % Inseratsaufrufe</span>
+                <span>Identischer Inseratstext, dieselbe Plattform und jeweils elf Tage Angebotsdauer in unterschiedlichen Zeiträumen.</span>
               </p>
             </figure>
 
-            <h3 className="qb-kl-zwischen">Gleichzeitig wird die Ergebnisliste voller</h3>
+            <h3 className="qb-kl-zwischen">Gleichzeitig nimmt der Wettbewerb um Aufmerksamkeit zu</h3>
             <ul className="qb-kl-kennzahlen">
               {KENNZAHLEN.map((z) => (
                 <li key={z.wert}>
@@ -255,10 +256,14 @@ export function Kennenlernen() {
                 </li>
               ))}
             </ul>
+            <p className="qb-kl-text qb-kl-markt-folge">
+              Mehr Angebote, längere Inseratslaufzeiten und ein intensiverer Wettbewerb um die Aufmerksamkeit
+              potenzieller Käufer. Umso wichtiger ist eine Immobilienpräsentation, die sich vom Wettbewerb abhebt.
+            </p>
 
             <p className="qb-kl-schluss">
               <span>Den Markt können Sie nicht ändern.</span>
-              <span>Die Aufmerksamkeit, die Ihr Inserat erhält, schon.</span>
+              <span>Wie Sie Ihre Immobilien darin präsentieren, schon.</span>
             </p>
 
             <p className="qb-kl-fussnoten">
@@ -274,28 +279,29 @@ export function Kennenlernen() {
         {/* 3. Vorher-Nachher (dunkel), aus dem Einstieg hierher verschoben */}
         <section className="qb-kl-abschnitt dunkel qb-kl-vn" aria-labelledby="kl-vn-titel">
           <div className="v2-wrap">
+            <p className="v2-eyebrow on-dark">Immobilienfotografie im direkten Vergleich</p>
             <h2 id="kl-vn-titel" className="v2-h-display v2-h-md">
-              <span className="zeile">Derselbe Raum.</span> <span className="zeile">Ein anderer erster Eindruck.</span>
+              <span className="zeile">Derselbe Raum.</span> <span className="zeile">Eine andere Wirkung.</span>
             </h2>
             <div className="qb-kl-slider">
               {PAARE.map((p) => (
                 <div key={p.label}>
                   <VorherNachher vorher={p.vorher} nachher={p.nachher} beschriftung={p.label}
-                                 sizes={SLIDER} />
+                                 sizes={SLIDER} labelVorher="Ursprüngliches Inseratsbild" labelNachher="Quadratblick" />
                 </div>
               ))}
             </div>
             <p className="qb-kl-slider-text">
               {k.vorschauBilder
                 ? 'Beispiel: Die Vorher-Ansichten sind nachgestellt. Nachher: Quadratblick.'
-                : 'Beide Objekte waren bereits inseriert. Links das bisherige Inseratsbild, eine einfache Handyaufnahme. Rechts die Neuaufnahme desselben Raums mit professioneller Kamera.'}
+                : 'Beide Immobilien waren bereits mit den ursprünglichen Aufnahmen am Markt präsent. Der direkte Vergleich verdeutlicht, wie professionelle Immobilienfotografie die Wahrnehmung ein und desselben Raumes verändern kann.'}
             </p>
           </div>
         </section>
 
         {/* 4. Selbst fotografieren oder fotografieren lassen? (hell, Tabelle ohne Bilder) */}
-        <Entscheidung tabelle klasse="qb-kl-abschnitt hell"
-          cta={{ href: '#angebot', text: 'Kennenlernpaket ansehen', id: 'entscheidung' }} />
+        <Entscheidung tabelle kompakt dunkel={false} klasse="qb-kl-abschnitt hell"
+          cta={{ href: '#angebot', text: 'Kennenlernpaket entdecken', id: 'entscheidung' }} />
 
         {/* 5. Kurz vorgestellt (hell, abgesetzter Ton) */}
         <section className="qb-kl-abschnitt hell-2 qb-kl-vorstellung" aria-labelledby="kl-video-titel">
@@ -322,50 +328,56 @@ export function Kennenlernen() {
         {/* 4. Kennenlernpaket (dunkel) */}
         <section className="qb-kl-abschnitt dunkel qb-kl-paket" id="angebot" aria-labelledby="kl-angebot-titel">
           <div className="v2-wrap">
-            <h2 id="kl-angebot-titel" className="v2-h-display v2-h-md">Ihr Kennenlernpaket</h2>
+            <p className="v2-eyebrow on-dark">Der Einstieg in unsere Zusammenarbeit</p>
+            <h2 id="kl-angebot-titel" className="v2-h-display v2-h-md">Ihr exklusives Kennenlernpaket</h2>
             <p className="qb-kl-text on-dark">
-              Testen Sie den Unterschied an einem eigenen Objekt, gern an einem, das schon länger online
-              ist. Dazu Aufnahmen Ihres Teams und Ihres Büros und ein persönliches Kennenlernen vor Ort.
+              Lernen Sie die Qualität unserer Arbeit und die Abläufe einer möglichen Zusammenarbeit anhand
+              eines Ihrer eigenen Objekte kennen. Ergänzend erhalten Sie professionelle Aufnahmen für die
+              Präsentation Ihres Teams und Ihres Unternehmens.
             </p>
 
             <div className="qb-kl-gegenueber">
               <div className="qb-kl-karte dunkel">
-                <h3>Einzeln gebucht</h3>
+                <h3>Leistungsübersicht</h3>
                 <ul className="zeilen">
                   {k.wertpositionen.map((w) => (
                     <li key={w.leistung}><span>{w.leistung}</span><span className="wert"><Wert w={w} /></span></li>
                   ))}
                 </ul>
                 <div className="preisbereich">
-                  <p className="gesamt">Gesamtwert ab {preis(gesamt)}</p>
+                  <p className="gesamt-label">Kalkulierter Gesamtwert</p>
+                  <p className="gesamt">ab {preis(gesamt)}</p>
                 </div>
               </div>
 
               <div className="qb-kl-karte hell akzent">
-                <h3>Ihr Kennenlernpaket</h3>
+                <h3>Ihr Kennenlernangebot</h3>
                 <ul className="zeilen">
                   {k.wertpositionen.map((w) => <li key={w.leistung}><Haken /><span>{w.leistung}</span></li>)}
                 </ul>
                 <div className="preisbereich">
+                  <p className="preis-label">Einmaliger Paketpreis</p>
                   <div className="preis-reihe">
                     <p className="preis">{preis(k.preisPaket)}<span className="netto"> netto</span></p>
-                    <p className="abzeichen">Sie sparen ab {preis(vorteil)}*</p>
+                    <p className="abzeichen">Preisvorteil von mindestens {preis(vorteil)}*</p>
                   </div>
                   <p className="relation">
                     <span className="anteil">≈ {anteil}{' '}%</span>
-                    <span>einer Nettoprovision von {preis(provision)}<br />
-                      (Beispiel: {preis(bsp.kaufpreis)} Kaufpreis, {bsp.provisionProzent}{' '}%)**</span>
+                    <span>einer beispielhaften Nettomaklerprovision von {preis(provision)} bei einem Kaufpreis
+                      von {preis(bsp.kaufpreis)} und {bsp.provisionProzent}{' '}% Provision.**</span>
                   </p>
                 </div>
               </div>
             </div>
 
             <p className="qb-kl-fussnoten on-dark">
-              Einmalig pro Maklerbüro · Objekt bis {k.radiusKm} km um Bühl · Anfrage innerhalb von 30 Tagen nach
-              Erhalt Ihrer Karte · Shooting bis 8 Wochen nach dem Kennenlernen · Danach reguläre Preise
-              ab {preis(preisAb)} netto, kein Abo, keine Bindung.{' '}
-              <span>* Team- und Büroaufnahmen gibt es nur im Kennenlernpaket, der Gegenwert ist kalkulatorisch.</span>{' '}
-              <span>** Rechenbeispiel mit angenommenen Werten, keine Aussage über Ihre Provision oder einen Verkaufserfolg.</span>
+              Das Angebot gilt einmalig pro Maklerbüro für ein Objekt im Umkreis von {k.radiusKm} km um Bühl.
+              Voraussetzung ist eine Anfrage innerhalb von 30 Tagen nach Erhalt Ihrer Einladung. Die
+              fotografische Umsetzung erfolgt innerhalb von acht Wochen nach dem Kennenlerngespräch. Keine
+              vertragliche Bindung und keine Verpflichtung zu Folgeaufträgen. Anschließende Beauftragungen zu
+              regulären Konditionen ab {preis(preisAb)} netto.{' '}
+              <span>* Kalkulatorischer Leistungswert. Team- und Unternehmensaufnahmen sind exklusiver Bestandteil des Kennenlernpakets.</span>{' '}
+              <span>** Beispielrechnung auf Basis angenommener Werte, keine Aussage über Ihre Provision oder einen Verkaufserfolg.</span>
             </p>
           </div>
         </section>
@@ -374,15 +386,20 @@ export function Kennenlernen() {
         <section className="qb-kl-abschnitt hell-2 qb-kl-anfrage" id="anfrage" aria-labelledby="kl-anfrage-titel">
           <div className="v2-wrap qb-kl-zwei oben">
             <div className="text">
-              <h2 id="kl-anfrage-titel" className="v2-h-display v2-h-md">Kennenlernpaket anfragen</h2>
+              <p className="v2-eyebrow">Der erste Schritt zur Zusammenarbeit</p>
+              <h2 id="kl-anfrage-titel" className="v2-h-display v2-h-md">Ihr Kennenlernpaket anfragen</h2>
               <p className="qb-kl-text">
-                Tragen Sie kurz Ihre Daten ein. Ich rufe Sie innerhalb eines Werktags zurück, und wir stimmen
-                gemeinsam ab, welches Objekt wir zuerst fotografieren.
+                Senden Sie uns Ihre unverbindliche Anfrage. Innerhalb eines Werktags melden wir uns persönlich
+                bei Ihnen, um den weiteren Ablauf unserer ersten Zusammenarbeit gemeinsam abzustimmen.
               </p>
               <ol className="qb-kl-schritte">
                 {SCHRITTE.map((s) => <li key={s}>{s}</li>)}
               </ol>
-              <p className="qb-kl-direkt">Lieber direkt anrufen: <a href={telHref}>{k.telefon}</a></p>
+              <p className="qb-kl-hinweis">Zum Zeitpunkt Ihrer Anfrage muss noch kein konkretes Objekt feststehen.</p>
+              <div className="qb-kl-direkt">
+                <p className="frage">Sie bevorzugen den direkten Austausch?</p>
+                <p>Sie erreichen uns persönlich unter <a href={telHref}>{k.telefon}</a>.</p>
+              </div>
             </div>
             <KennenlernFormular welle={welle} titelId="kl-anfrage-titel" />
           </div>

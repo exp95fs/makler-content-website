@@ -40,7 +40,7 @@ export function Startseite() {
       <Stimmen />
       <Referenzen />
       <Ablauf />
-      <Entscheidung />
+      <Entscheidung tabelle />
       <Preise />
       <Zusammenarbeit />
       <Faq />

@@ -3632,7 +3632,7 @@ h2 .w.zeile { display: block; }
 .qb-kl-vn .qb-kl-slider { margin-top: var(--kl-luft); }
 
 /* Runde 8: Vergleich als Tabelle ohne Bilder (heller Grund) */
-.qb-ent.als-tabelle .v2-sec-head h2 { color: var(--text); }
+.qb-ent.hell .v2-sec-head h2 { color: var(--text); }
 .qb-ent-tabelle {
   background: #FFFDF9; border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
   box-shadow: 0 24px 50px -36px rgba(42, 42, 34, 0.35);
@@ -3674,3 +3674,38 @@ h2 .w.zeile { display: block; }
 .qb-kl-markt h2.v2-h-md { max-width: 36ch; font-size: clamp(1.6rem, 3.6vw, 2.75rem); line-height: 1.18; letter-spacing: -0.025em; }
 .qb-kl-markt h2 + .qb-kl-text { max-width: 72ch; }
 .qb-kl .qb-start-vertrauen .qb-bew-kurz { margin-top: 18px; }
+
+/* Runde 10: Vergleichstabelle, Button unter der Tabelle; dunkle Fassung (Startseite) */
+.qb-ent-cta { display: flex; justify-content: flex-end; margin-top: clamp(18px, 2.2vw, 26px); }
+@media (max-width: 700px) { .qb-ent-cta { justify-content: stretch; } .qb-ent-cta .v2-btn { width: 100%; justify-content: center; } }
+.qb-ent.als-tabelle .qb-ent-quelle { margin-top: clamp(16px, 2vw, 24px); }
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle {
+  background: rgba(243, 238, 229, 0.04); border-color: var(--line-dark); box-shadow: none;
+}
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle th,
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle td { border-top-color: var(--line-dark); }
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle thead th,
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle td.wir { color: var(--linen); }
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle tbody th,
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle td.selbst { color: var(--text-inv-soft); }
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle .wir { background: rgba(188, 107, 73, 0.14); }
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle .aufrufe .balken { background: rgba(243, 238, 229, 0.3); }
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle .wir .aufrufe .balken { background: var(--terra); }
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle .aufrufe b { color: var(--linen); }
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle td.wir::before { color: var(--terra-soft); }
+.qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle td::before { color: var(--text-inv-soft); }
+@media (max-width: 700px) {
+  .qb-ent.als-tabelle:not(.hell) .qb-ent-tabelle tr { border-top-color: var(--line-dark); }
+}
+
+/* Runde 10: /kennenlernen/ Texte nach Fabians Fassung */
+.qb-kl-markt-folge { margin-top: clamp(18px, 2.2vw, 26px); max-width: 72ch; }
+.qb-kl-vn .v2-eyebrow, .qb-kl-paket .v2-eyebrow, .qb-kl-anfrage .v2-eyebrow { margin-bottom: 14px; }
+.qb-kl-karte .gesamt-label, .qb-kl-karte .preis-label {
+  margin: 0 0 6px; font-size: 13px; font-weight: 600; letter-spacing: 0.02em; opacity: 0.72;
+}
+.qb-kl-karte .gesamt { font-size: clamp(1.9rem, 3.2vw, 2.6rem); color: var(--linen); }
+.qb-kl-hinweis { margin: 16px 0 0; font-size: 14px; line-height: 1.6; color: var(--text-soft); }
+.qb-kl-direkt { margin-top: 22px; padding-top: 18px; border-top: 1px solid var(--line); }
+.qb-kl-direkt p { margin: 0; }
+.qb-kl-direkt .frage { margin-bottom: 4px; font-weight: 700; }
