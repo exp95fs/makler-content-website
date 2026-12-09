@@ -3072,7 +3072,7 @@ main section[tabindex="-1"]:focus { outline: none; }
 .qb-kl-slider figure { margin: 0; }
 .qb-kl-slider figcaption { margin-top: 12px; font-size: 14.5px; font-weight: 600; color: var(--linen); }
 .qb-kl-einstieg .qb-kl-klein { margin-top: 24px; }
-@media (min-width: 760px) { .qb-kl-slider { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 2vw, 24px); } }
+@media (min-width: 760px) { .qb-kl-slider { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(16px, 2.4vw, 32px); } }
 
 /* Vorher-Nachher-Slider */
 .qb-vn {
@@ -3434,8 +3434,9 @@ main section[tabindex="-1"]:focus { outline: none; }
 @media (min-width: 1000px) {
   .qb-markt-raster { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 5vw, 80px); align-items: start; }
 }
-.qb-markt-text h2 { margin: 18px 0 0; max-width: 18ch; text-wrap: balance; }
-.qb-start-markt .qb-kl-schluss { margin-top: clamp(24px, 3vw, 36px); font-size: clamp(1.25rem, 2vw, 1.6rem); }
+.qb-markt-text h2 { margin: 20px 0 0; max-width: 16ch; font-size: clamp(1.9rem, 3.4vw, 3rem); line-height: 1.08; text-wrap: balance; }
+.qb-start-markt .qb-markt-text .qb-kl-text { margin-top: 22px; max-width: 46ch; font-size: clamp(1rem, 1.3vw, 1.18rem); line-height: 1.65; }
+.qb-start-markt .qb-kl-schluss { margin-top: clamp(28px, 3.4vw, 44px); font-size: clamp(1.45rem, 2.5vw, 2.15rem); }
 .qb-markt-zwischen {
   margin: clamp(22px, 2.6vw, 30px) 0 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em;
   text-transform: uppercase; color: var(--text-soft);

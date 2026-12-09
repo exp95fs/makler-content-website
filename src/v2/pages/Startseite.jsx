@@ -18,8 +18,8 @@ import { AnfrageLeiste } from '../sections/AnfrageLeiste.jsx';
  *
  *   1 Hero (alte Optik, Nutzenzeilen)   2 Vertrauensleiste
  *   3+4 Erster Eindruck in Zahlen       5 Vorher-Nachher
- *   6 Ablauf (alter Stand) + Vergleich  7 Beispiel-Inserate
- *   8 Stimmen                           9 Preise
+ *   6 Beispiel-Inserate                 7 Stimmen
+ *   8 Ablauf (alter Stand) + Vergleich  9 Preise
  *   10 Mehrere Objekte                  11 FAQ
  *   12 Anfrage
  *
@@ -35,9 +35,9 @@ export function Startseite() {
       <Vertrauensleiste />
       <Markt />
       <VorherNachherSektion />
-      <Ablauf />
       <Referenzen />
       <Stimmen />
+      <Ablauf />
       <Preise />
       <Zusammenarbeit />
       <Faq />

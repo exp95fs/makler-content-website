@@ -5,7 +5,7 @@ import k from '../../content/kennenlernen.json';
 import bilder from '../../content/kennenlernen-bilder.json';
 
 /**
- * Vorher-Nachher (CRO-Konzept, Abschnitt 5): dieselben drei Bildpaare wie
+ * Vorher-Nachher (CRO-Konzept, Abschnitt 5): dieselben zwei Bildpaare wie
  * auf /kennenlernen/, alle aus bereits inserierten Objekten. Der Button
  * führt zum Formular und wählt das Anliegen "Bestehendes Inserat neu
  * fotografieren" vor (data-anliegen, Kontakt.jsx).
@@ -19,7 +19,7 @@ export const PAARE = k.bildpaare.map((p) => ({
   nachher: { meta: bilder[p.nachher], alt: p.altNachher },
 }));
 
-const SLIDER = '(max-width: 760px) calc(100vw - 40px), 33vw';
+const SLIDER = '(max-width: 760px) calc(100vw - 40px), 46vw';
 
 export function VorherNachherSektion() {
   return (
@@ -39,7 +39,7 @@ export function VorherNachherSektion() {
           ))}
         </div>
         <p className="qb-kl-slider-text">
-          Alle drei Objekte waren bereits inseriert. Links das bisherige Inseratsbild, eine einfache
+          Beide Objekte waren bereits inseriert. Links das bisherige Inseratsbild, eine einfache
           Handyaufnahme. Rechts die Neuaufnahme desselben Raums mit professioneller Kamera.
         </p>
         <p className="qb-start-vn-rueckmeldung" data-reveal>

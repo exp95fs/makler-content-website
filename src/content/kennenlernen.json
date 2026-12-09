@@ -67,14 +67,7 @@
       "altNachher": "Nachher: Neuaufnahme von Quadratblick, Wohnzimmer mit Kamin und Fensterfront"
     },
     {
-      "label": "Vergleich 2: Wohnraum im Dachgeschoss",
-      "vorher": "paar-2-vorher",
-      "nachher": "paar-2-nachher",
-      "altVorher": "Vorher: Bild aus dem bisherigen Inserat, Wohnraum im Dachgeschoss mit Holzdecke",
-      "altNachher": "Nachher: Neuaufnahme von Quadratblick, Wohnraum im Dachgeschoss mit Holzdecke"
-    },
-    {
-      "label": "Vergleich 3: Wohnzimmer mit Balkontür",
+      "label": "Vergleich 2: Wohnzimmer mit Balkontür",
       "vorher": "paar-3-vorher",
       "nachher": "paar-3-nachher",
       "altVorher": "Vorher: Bild aus dem bisherigen Inserat, Wohnzimmer mit Fernsehwand und Balkontür",

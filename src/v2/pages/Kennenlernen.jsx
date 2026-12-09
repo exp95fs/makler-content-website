@@ -18,7 +18,7 @@ import { preis, preisAb } from '../../content/site.js';
  *
  * Aufbau nach Briefing Version 4.1 (01.12.2026), ergänzt um die Dramaturgie
  * Problem vor Lösung (08.12.2026), sechs Abschnitte:
- *   1. Einstieg (dunkel) mit Hintergrundbild und drei Vorher-Nachher-Slidern
+ *   1. Einstieg (dunkel) mit Hintergrundbild und zwei Vorher-Nachher-Slidern
  *   2. Markt und verpasste Chance (hell, Kennzahlen mit Quellen, Feldversuch)
  *   3. Kurz vorgestellt (hell, Video)
  *   4. Vertrauen (hell, Logos und Bewertungen)
@@ -41,7 +41,7 @@ const PAARE = k.bildpaare.map((p) => ({
   vorher: { meta: bilder[p.vorher], alt: p.altVorher },
   nachher: { meta: bilder[p.nachher], alt: p.altNachher },
 }));
-const SLIDER = '(max-width: 760px) calc(100vw - 40px), 33vw';
+const SLIDER = '(max-width: 760px) calc(100vw - 40px), 46vw';
 
 // Rechenbeispiel Provision (Abschnitt 5), ausdrücklich nur illustrativ
 const bsp = k.beispielRechnung;
@@ -213,7 +213,7 @@ export function Kennenlernen() {
             <p className="qb-kl-slider-text">
               {k.vorschauBilder
                 ? 'Beispiel: Die Vorher-Ansichten sind nachgestellt. Nachher: Quadratblick.'
-                : 'Alle drei Objekte waren bereits inseriert. Links das bisherige Inseratsbild, eine einfache Handyaufnahme. Rechts die Neuaufnahme desselben Raums mit professioneller Kamera.'}
+                : 'Beide Objekte waren bereits inseriert. Links das bisherige Inseratsbild, eine einfache Handyaufnahme. Rechts die Neuaufnahme desselben Raums mit professioneller Kamera.'}
             </p>
           </div>
         </section>

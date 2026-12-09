@@ -21,30 +21,6 @@
   "width": 1184,
   "height": 788
  },
- "paar-2-nachher": {
-  "basis": "/images/opt/kennenlernen-paar-2-nachher",
-  "breiten": [
-   640,
-   960,
-   1440,
-   1920
-  ],
-  "fallback": 1440,
-  "width": 7038,
-  "height": 4692
- },
- "paar-2-vorher": {
-  "basis": "/images/opt/kennenlernen-paar-2-vorher",
-  "breiten": [
-   640,
-   960,
-   1440,
-   1920
-  ],
-  "fallback": 1440,
-  "width": 2048,
-  "height": 1364
- },
  "paar-3-nachher": {
   "basis": "/images/opt/kennenlernen-paar-3-nachher",
   "breiten": [

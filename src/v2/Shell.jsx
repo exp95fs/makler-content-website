@@ -16,8 +16,8 @@ const REGION = 'Bühl · Baden-Baden · Achern';
 export const ANKER = [
   { id: 'markt', label: 'Markt' },
   { id: 'vorher-nachher', label: 'Vorher-Nachher' },
-  { id: 'ablauf', label: 'Ablauf' },
   { id: 'referenzen', label: 'Referenzen' },
+  { id: 'ablauf', label: 'Ablauf' },
   { id: 'preise', label: 'Preise' },
   { id: 'faq', label: 'FAQ' },
 ];
