@@ -67,7 +67,7 @@ export const ORTE = {
     referenzText: 'Ein Beispiel aus Achern zeigen wir, sobald wir es veröffentlichen dürfen. Bis dahin zwei Objekte aus dem Raum Bühl: eine Wohnung in Lauf und ein Mehrfamilienhaus in Bühlertal.',
     referenzen: ['wohnung-lauf', 'mehrparteienhaus-buehlertal'],
     // Kein Achern-Projekt veröffentlicht: Wohnung aus Lauf, im Alt-Text so benannt
-    kopfbild: kopfbild('achern', 3000, 1999, 'Wohnbereich einer Wohnung in Lauf bei Bühl'),
+    kopfbild: kopfbild('achern', 7040, 4689, 'Essbereich mit Holzwand und Terrassentür einer Wohnung in Lauf bei Bühl'),
     punkte: [
       { t: 'Anfahrt inklusive', x: `Achern liegt in unserem Anfahrtsradius: Im Umkreis von ${zusatzaufwand.anfahrtKm} km um Bühl ist die Anfahrt im Festpreis enthalten.` },
       { t: 'Festpreis je Objektklasse', x: `Ab ${preisNetto(wohnung.foto)} für eine Wohnung. Der Preis steht vor dem Termin fest und hängt vom Objekttyp ab, nicht von Stunden.` },

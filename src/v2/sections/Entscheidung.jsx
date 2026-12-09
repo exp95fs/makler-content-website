@@ -2,7 +2,6 @@ import { Split, Magnetic } from '../fx.jsx';
 import { Arrow, Bild } from '../ui.jsx';
 import { preisAb, preisNetto } from '../../content/site.js';
 import markt from '../../content/markt.json';
-import bilder from '../../content/kennenlernen-bilder.json';
 
 /**
  * Entscheidungs-Sektion "Selbst fotografieren oder fotografieren lassen?"
@@ -15,12 +14,13 @@ import bilder from '../../content/kennenlernen-bilder.json';
  * Keine Kostenzeile mit geschätzten Stundensätzen (E6: nur mit eigenen
  * Zahlen); "Kosten" nennt deshalb nur Ihre Arbeitszeit bzw. den Festpreis.
  *
- * BILDER: vorläufig das Paar "Wohnzimmer mit Kamin" aus dem Vorher-
- * Nachher. Fabian benennt zwei eigene Bilder für den direkten Vergleich;
- * dann hier die Schlüssel tauschen (Varianten in kennenlernen-bilder.json).
+ * BILDER: dasselbe Dachgeschosszimmer, links selbst fotografiert (aus
+ * einem früheren Inserat), rechts von Quadratblick. Originale liegen nicht
+ * im Repository; Varianten in public/images/opt/entscheidung-*.
  */
-const BILD_SELBST = { meta: bilder['paar-1-vorher'], alt: 'Handyaufnahme aus einem bisherigen Inserat: Wohnzimmer mit Kamin und Fensterfront' };
-const BILD_PROFI = { meta: bilder['paar-1-nachher'], alt: 'Neuaufnahme von Quadratblick: dasselbe Wohnzimmer mit Kamin und Fensterfront' };
+const bild = (basis, breiten, width, height) => ({ basis: `/images/opt/${basis}`, breiten, fallback: 1100, width, height });
+const BILD_SELBST = { meta: bild('entscheidung-selbst', [640, 1100], 1182, 788), alt: 'Selbst fotografiertes Dachgeschosszimmer mit Einbauschränken und Balkontür' };
+const BILD_PROFI = { meta: bild('entscheidung-profi', [640, 1100, 1600], 7040, 4692), alt: 'Dasselbe Dachgeschosszimmer mit Einbauschränken und Balkontür, fotografiert von Quadratblick' };
 
 const fv = markt.feldversuch;
 const zahl = (n) => n.toLocaleString('de-DE');
@@ -45,7 +45,7 @@ function Karte({ wir }) {
       </header>
       <figure className="bild">
         <Bild meta={bild.meta} alt={bild.alt} sizes="(max-width: 860px) calc(100vw - 40px), 44vw" />
-        <figcaption>{wir ? 'Neuaufnahme desselben Raums' : 'Handyaufnahme aus dem bisherigen Inserat'}</figcaption>
+        <figcaption>{wir ? 'Derselbe Raum, von Quadratblick fotografiert' : 'Selbst fotografiert'}</figcaption>
       </figure>
       {ZEILEN.map((z) => (
         <div className="zeile" key={z.k}>
@@ -92,7 +92,7 @@ export function Entscheidung() {
         <p className="qb-kl-fussnoten on-dark qb-ent-quelle">
           <sup>1</sup>{' '}
           <a href={quelle.link} target="_blank" rel="noopener noreferrer">{quelle.name}</a>: {quelle.text}{' '}
-          Bildbeispiel: derselbe Raum, links das Bild aus dem bisherigen Inserat, rechts unsere Neuaufnahme.
+          Bildbeispiel: derselbe Raum, links selbst fotografiert, rechts von Quadratblick.
         </p>
       </div>
     </section>
