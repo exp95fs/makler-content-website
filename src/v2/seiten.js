@@ -11,8 +11,8 @@ export const SEITEN = {
   start: {
     pfad: '/',
     name: 'Startseite',
-    title: 'Immobilienfotograf Mittelbaden | Quadratblick',
-    description: 'Professionelle Immobilienfotografie für Makler in Bühl, Baden-Baden, Achern und Mittelbaden. Klare Preise nach Objektklasse und direkte Projektanfrage.',
+    title: 'Immobilienfotograf Bühl, Baden-Baden & Achern | Quadratblick',
+    description: 'Immobilienfotografie für Maklerbüros in Bühl, Baden-Baden und Achern. Festpreis je Objektklasse, Drohnenaufnahmen und Objekt-Kurzvideo zubuchbar.',
   },
   // Für bestehende Kunden: nicht in Navigation und Sitemap, noindex, kein
   // Canonical (head.js setzt beides nur für indexierbare Seiten).
