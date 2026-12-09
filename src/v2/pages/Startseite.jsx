@@ -3,7 +3,7 @@ import { Hero } from '../sections/Hero.jsx';
 import { Vertrauensleiste, Stimmen } from '../sections/Vertrauen.jsx';
 import { Markt } from '../sections/Markt.jsx';
 import { VorherNachherSektion } from '../sections/VorherNachherSektion.jsx';
-import { Entlastung } from '../sections/Entlastung.jsx';
+import { Ablauf } from '../sections/Ablauf.jsx';
 import { Referenzen } from '../sections/Referenzen.jsx';
 import { Preise } from '../sections/Preise.jsx';
 import { Zusammenarbeit } from '../sections/Zusammenarbeit.jsx';
@@ -16,9 +16,9 @@ import { AnfrageLeiste } from '../sections/AnfrageLeiste.jsx';
  * erst "Betrifft mich das?", dann "Kann ich etwas tun?", erst danach
  * "Was kostet es?".
  *
- *   1 Hero (Problem + Vorher-Nachher)   2 Vertrauensleiste
- *   3+4 Markt und Feldversuch           5 Vorher-Nachher
- *   6 Entlastung (Ablauf, Vergleich)    7 Beispiel-Inserate
+ *   1 Hero (alte Optik, Nutzenzeilen)   2 Vertrauensleiste
+ *   3+4 Erster Eindruck in Zahlen       5 Vorher-Nachher
+ *   6 Ablauf (alter Stand) + Vergleich  7 Beispiel-Inserate
  *   8 Stimmen                           9 Preise
  *   10 Mehrere Objekte                  11 FAQ
  *   12 Anfrage
@@ -35,7 +35,7 @@ export function Startseite() {
       <Vertrauensleiste />
       <Markt />
       <VorherNachherSektion />
-      <Entlastung />
+      <Ablauf />
       <Referenzen />
       <Stimmen />
       <Preise />

@@ -47,11 +47,6 @@ export const FRAGEN_START = {
     q: 'Wie muss die Immobilie vorbereitet sein?',
     a: 'Aufgeräumt, zugänglich, persönliche Gegenstände entfernt, Außenbereiche in ordentlichem Zustand. Die Checkliste dazu geht vorab an Sie und auf Wunsch direkt an den Eigentümer. Ist ein Objekt nicht so weit, kostet das Zeit vor Ort, die wir dann gemeinsam einplanen müssen.',
   },
-  nachTermin: {
-    q: 'Was passiert nach dem Termin?',
-    // Technische Details aus dem früheren Ablauf (Schritte 04 und 05)
-    a: 'Wir fotografieren jeden Raum in Belichtungsreihen, abgestimmt auf Licht und Ausblick. In der Bearbeitung setzen wir die Reihen von Hand zusammen, gleichen Fensterausblicke aus und stimmen Farbe und Kontrast je Bild ab. Danach erhalten Sie die fertigen Aufnahmen digital, einsatzfertig für Exposé, Portale und Ihre Kanäle.',
-  },
   lieferung: {
     q: 'Wann erhalte ich die Bilder?',
     // AGB § 3 Abs. 6. Offene Entscheidung E2: vor dem Merge bestätigen,
@@ -66,10 +61,6 @@ export const FRAGEN_START = {
   wetter: {
     q: 'Was passiert bei schlechtem Wetter?',
     a: 'Die Innenaufnahmen sind weitgehend wetterunabhängig. Ob Außen- und Drohnenaufnahmen wie geplant möglich sind, hängt von Witterung und Standort ab. Das stimmen wir vor dem Termin mit Ihnen ab, ebenso, ob am Standort geflogen werden darf.',
-  },
-  ergaenzen: {
-    q: 'Was lässt sich ergänzen?',
-    a: `Zu jeder Objektklasse lassen sich Drohnenaufnahmen für ${preisVoll(drohne.preis)} und ein Objekt-Kurzvideo für ${preisVoll(kurzvideo.preis)} ergänzen. Was für ein Objekt sinnvoll ist, unterscheidet sich stark, deshalb stimmen wir das in einem kurzen Gespräch ab, statt es pauschal mitzuverkaufen.`,
   },
   social: {
     q: 'Liefern Sie auch Inhalte für Social Media?',

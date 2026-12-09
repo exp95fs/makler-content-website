@@ -18,9 +18,9 @@ export function Vertrauensleiste() {
     <section className="qb-start-vertrauen bg-linen-2" id="kunden" aria-label="Kunden und Bewertungen">
       <div className="v2-wrap">
         <p className="qb-start-vertrauen-titel">Für diese Immobilienprofis haben wir bereits fotografiert</p>
-        <ul className="qb-start-logos">
+        <ul className="qb-kunden qb-kunden-kompakt">
           {images.logos.map((l) => (
-            <li key={l.src}>
+            <li key={l.src} className="qb-kunde">
               <img src={l.src} alt={l.alt} loading="lazy" decoding="async" width="420" height="180" />
             </li>
           ))}

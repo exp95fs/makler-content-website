@@ -3308,56 +3308,26 @@ main section[tabindex="-1"]:focus { outline: none; }
   --kl-luft: clamp(28px, 3.4vw, 44px);
 }
 
-/* 1. Hero: Keyword-H1 als Dachzeile, Leitsatz groß, Slider rechts */
-.qb-start-hero {
-  position: relative; background: var(--ink); color: var(--linen);
-  padding: clamp(112px, 14vh, 150px) 0 clamp(56px, 7vw, 96px);
-}
-.qb-start-hero-raster { display: grid; gap: clamp(32px, 5vw, 56px); align-items: center; }
-@media (min-width: 900px) {
-  .qb-start-hero-raster { grid-template-columns: minmax(0, 11fr) minmax(0, 10fr); column-gap: clamp(40px, 5vw, 88px); }
-}
-.qb-start-hero-h1 { margin: 0; line-height: 1.5; }
-.qb-start-leitsatz { margin: 18px 0 0; color: var(--linen); text-wrap: balance; }
-.qb-start-hero-lead { margin: 22px 0 0; max-width: 54ch; color: rgba(243, 238, 229, 0.88); }
-.qb-start-nutzen { margin-top: 24px; }
-.qb-start-nutzen li { color: var(--linen); }
-.qb-start-nutzen .haken { flex: none; margin-top: 2px; color: var(--terra-soft); }
-.qb-start-hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 26px; margin-top: 30px; }
-.qb-start-textlink {
-  color: var(--linen); font-weight: 600; font-size: 15px; text-underline-offset: 4px;
-  min-height: 44px; display: inline-flex; align-items: center;
-}
-.qb-start-textlink:hover { color: var(--terra-soft); }
-.qb-start-textlink:focus-visible { outline: 2px solid var(--terra-soft); outline-offset: 3px; border-radius: 2px; }
-.qb-start-hero-zeile { margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: rgba(243, 238, 229, 0.78); }
-.qb-start-hero-bild { margin: 0; }
-.qb-start-hero-bild figcaption { margin-top: 12px; font-size: 13.5px; line-height: 1.5; color: rgba(243, 238, 229, 0.72); }
-.qb-ort-kopf h1 { margin: 18px 0 0; color: var(--linen); max-width: 22ch; text-wrap: balance; }
+/* Hero (alte Optik) mit Nutzenzeilen; H1 als Dachzeile */
+.qb-hero-dach { margin: 0; }
+.qb-hero-nutzen { margin-top: 24px; }
+.qb-hero-nutzen li { color: var(--linen); }
+.qb-hero-nutzen .haken { flex: none; margin-top: 2px; color: var(--terra-soft); }
 .qb-start-bew.on-dark, .qb-start-bew.on-dark a { color: var(--linen); }
-.qb-ort-kopf .qb-start-bew { margin-top: 28px; }
+
+/* Abstand zwischen Abschnittskopf und Inhalt (neue Abschnitte) */
+.v2-sec-head.qb-kopf-abstand + * { margin-top: clamp(36px, 4.5vw, 60px); }
 
 /* 2. Vertrauensleiste */
-.qb-start-vertrauen { padding: clamp(28px, 4vw, 44px) 0; background: var(--linen-2); color: var(--text); border-bottom: 1px solid var(--line); }
+.qb-start-vertrauen { padding: clamp(40px, 5vw, 64px) 0; background: var(--linen-2); color: var(--text); border-bottom: 1px solid var(--line); }
 .qb-start-vertrauen-titel {
   margin: 0; text-align: center; font-size: 12px; font-weight: 700; letter-spacing: 0.14em;
   text-transform: uppercase; color: var(--text-soft);
 }
-.qb-start-logos {
-  list-style: none; margin: 18px 0 0; padding: 0;
-  display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px clamp(18px, 3vw, 44px);
-}
-.qb-start-logos img { display: block; height: clamp(46px, 5vw, 62px); width: auto; }
 .qb-start-vertrauen .qb-bew-kurz { justify-content: center; margin-top: 14px; }
 
 /* 3+4. Markt und Feldversuch */
 .qb-start-markt .qb-kl-kennzahlen { margin-top: clamp(8px, 1.5vw, 20px); }
-.qb-start-markt-text { margin: var(--kl-luft) 0 0; max-width: 60ch; }
-.qb-start-markt-zwischen {
-  margin: clamp(44px, 5vw, 72px) 0 0; max-width: 30ch;
-  font-family: var(--font-display); font-weight: 600; font-size: clamp(1.3rem, 2.6vw, 1.9rem);
-  line-height: 1.2; letter-spacing: -0.02em; color: var(--text); text-wrap: balance;
-}
 .qb-kl-karte { border: 1px solid var(--line); border-radius: var(--kl-radius); }
 @media (max-width: 600px) {
   .qb-start-markt .qb-kl-kennzahlen { grid-template-columns: minmax(0, 1fr); }
@@ -3369,24 +3339,15 @@ main section[tabindex="-1"]:focus { outline: none; }
 .qb-start-vn-rueckmeldung { margin: 18px 0 0; max-width: 70ch; font-size: 15.5px; font-weight: 600; line-height: 1.55; color: var(--linen); }
 .qb-start-vn-cta { margin-top: 28px; }
 
-/* 6. Entlastung */
-.qb-start-schritte, .qb-start-vorteile { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(20px, 2.6vw, 32px); }
-.qb-start-schritte { counter-reset: none; }
-.qb-start-schritte li { border-top: 2px solid var(--terra); padding-top: 18px; }
-.qb-start-schritte .n { font-family: var(--font-display); font-weight: 600; font-size: 13px; letter-spacing: 0.08em; color: var(--terra-deep); }
-.qb-start-schritte h3, .qb-start-vorteile h3 {
-  margin: 8px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.25; color: var(--text);
-}
-.qb-start-schritte p, .qb-start-vorteile p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--text-soft); }
-.qb-start-vorteile { margin-top: clamp(40px, 5vw, 64px); }
+/* Vier Punkte zur Zusammenarbeit (Ortsseiten) */
+.qb-start-vorteile { list-style: none; margin: 0; padding: 0; display: grid; gap: clamp(20px, 2.6vw, 32px); }
+.qb-start-vorteile h3 { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.2rem; line-height: 1.25; color: var(--text); }
+.qb-start-vorteile p { margin: 8px 0 0; font-size: 15.5px; line-height: 1.6; color: var(--text-soft); }
 .qb-start-vorteile li { padding: clamp(20px, 2.4vw, 28px); background: var(--linen); border: 1px solid var(--line); border-radius: 10px; }
-.qb-start-vorteile li h3 { margin-top: 0; }
 @media (min-width: 820px) {
-  .qb-start-schritte, .qb-start-vorteile { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .qb-start-vorteile.vier { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (min-width: 1200px) { .qb-start-vorteile.vier { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
-.qb-ort-kopf ~ .v2-sec .qb-start-vorteile.vier { margin-top: 0; }
 .qb-start-vergleich-titel {
   margin: clamp(48px, 6vw, 80px) 0 0; font-family: var(--font-display); font-weight: 600;
   font-size: clamp(1.3rem, 2.6vw, 1.9rem); line-height: 1.2; letter-spacing: -0.02em; color: var(--text);
@@ -3407,7 +3368,6 @@ main section[tabindex="-1"]:focus { outline: none; }
   .qb-start-vergleich td::before { content: attr(data-l) ': '; font-weight: 700; color: var(--text-soft); }
   .qb-start-vergleich td.wir { background: none; }
 }
-.qb-start-entlastung-cta { margin-top: clamp(32px, 4vw, 48px); }
 
 /* 9. Preise: Rechenbeispiel Provision */
 .qb-pakete-provision { margin: 22px 0 0; font-size: 15.5px; font-weight: 600; line-height: 1.55; color: var(--text); }
@@ -3426,9 +3386,7 @@ main section[tabindex="-1"]:focus { outline: none; }
 @media (min-width: 900px) { .qb-ort-refs { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .qb-ort-ref .bilder { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .qb-ort-ref .bilder picture { display: block; min-width: 0; }
-.qb-ort-ref .bilder picture:first-child { grid-column: 1 / -1; }
 .qb-ort-ref img { display: block; width: 100%; height: auto; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 6px; }
-.qb-ort-ref .titel { margin: 14px 0 0; font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; color: var(--text); }
 .qb-ort-ref .meta { margin: 4px 0 0; font-size: 14px; color: var(--text-soft); }
 .qb-ort-mehr { margin: 28px 0 0; }
 .qb-ort-mehr a { color: var(--terra-deep); font-weight: 600; display: inline-flex; align-items: center; gap: 6px; }
@@ -3454,7 +3412,6 @@ main section[tabindex="-1"]:focus { outline: none; }
 @media (max-width: 760px) {
   .v2-sec { padding: 64px 0; }
   .v2-sec.tight { padding: 52px 0; }
-  .qb-start-schritte { gap: 18px; }
   .qb-start-vorteile { gap: 0; margin-top: 36px; border-top: 1px solid var(--line); }
   .qb-start-vorteile li { padding: 16px 0; background: none; border: 0; border-bottom: 1px solid var(--line); border-radius: 0; }
   .qb-start-vergleich-titel { margin-top: 40px; }
@@ -3465,4 +3422,54 @@ main section[tabindex="-1"]:focus { outline: none; }
     margin-right: calc(var(--pad) * -1); padding-right: var(--pad);
   }
   #bewertungen .qb-bew-karten > li { scroll-snap-align: start; }
+}
+
+
+/* Überarbeitung nach Durchsicht (09.12.2026) */
+.qb-kunden-kompakt { margin-top: clamp(20px, 2.4vw, 28px); }
+.qb-kunden-kompakt > li.qb-kunde { min-height: clamp(92px, 8.5vw, 120px); }
+.qb-start-vn h2 .w.zeile { display: block; }
+
+.qb-markt-raster { display: grid; gap: clamp(32px, 4vw, 48px); }
+@media (min-width: 1000px) {
+  .qb-markt-raster { grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: clamp(40px, 5vw, 80px); align-items: start; }
+}
+.qb-markt-text h2 { margin: 18px 0 0; max-width: 18ch; text-wrap: balance; }
+.qb-start-markt .qb-kl-schluss { margin-top: clamp(24px, 3vw, 36px); font-size: clamp(1.25rem, 2vw, 1.6rem); }
+.qb-markt-zwischen {
+  margin: clamp(22px, 2.6vw, 30px) 0 0; font-size: 12.5px; font-weight: 700; letter-spacing: 0.12em;
+  text-transform: uppercase; color: var(--text-soft);
+}
+.qb-start-markt .qb-kl-kennzahlen { margin-top: 12px; }
+.qb-start-markt .qb-kl-fussnoten { margin-top: clamp(28px, 3vw, 40px); }
+
+.qb-ablauf-vergleich { margin-top: clamp(56px, 7vw, 96px); }
+.qb-ablauf-vergleich .qb-start-vergleich-titel { margin-top: 0; }
+.qb-ablauf-vergleich-cta { margin-top: clamp(28px, 3.4vw, 40px); }
+
+.v2-faq-spalten { max-width: 860px; margin: clamp(40px, 5vw, 64px) auto 0; }
+.v2-faq-spalten .v2-faq { margin: 0; max-width: none; }
+@media (min-width: 1000px) {
+  .v2-faq-spalten { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(32px, 4vw, 64px); max-width: 1240px; align-items: start; }
+}
+@media (max-width: 999px) { .v2-faq-spalten .v2-faq + .v2-faq { border-top: 0; } }
+
+.qb-ort-kopf .v2-hero-media img { height: 100%; object-position: 50% 50%; }
+.qb-ort-kopf .v2-h-sub { margin: 20px 0 0; color: var(--linen); text-wrap: balance; }
+.qb-ort-kopf .qb-start-bew { margin-top: 28px; }
+.qb-ort-ref .bilder button {
+  display: block; min-width: 0; padding: 0; border: 0; background: none; cursor: zoom-in;
+  border-radius: 6px; overflow: hidden;
+}
+.qb-ort-ref .bilder button.gross { grid-column: 1 / -1; }
+.qb-ort-ref .bilder button img { border-radius: 0; transition: transform 0.6s var(--ease-out); }
+.qb-ort-ref .bilder button:hover img { transform: scale(1.03); }
+.qb-ort-ref .bilder button:focus-visible { outline: 2px solid var(--terra); outline-offset: 3px; }
+.qb-ort-ref .unter { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 16px; margin-top: 14px; }
+.qb-ort-ref .titel { margin: 0; font-family: var(--font-display); font-weight: 600; font-size: 1.1rem; color: var(--text); }
+.qb-ort-weitere { margin-top: clamp(28px, 3.4vw, 40px); }
+@media (prefers-reduced-motion: reduce) { .qb-ort-ref .bilder button img { transition: none; } }
+@media (max-width: 599px) {
+  .qb-kunden-kompakt { --spalten: 3; --luecke: 8px; }
+  .qb-kunden-kompakt > li.qb-kunde { min-height: 64px; padding: 4px; }
 }

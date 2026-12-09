@@ -6,6 +6,10 @@ import { FRAGEN_START } from '../../content/faq.js';
  * Häufige Fragen als semantisches HTML (Button + Region). Die Inhalte
  * stehen in src/content/faq.js; dieselbe Quelle speist das FAQPage-Schema
  * in head.js.
+ *
+ * Am Desktop zwei Spalten (erste Hälfte links, zweite rechts), damit die
+ * Sektion nicht zwei Bildschirme lang wird; mobil eine Spalte in derselben
+ * Reihenfolge.
  */
 export { FRAGEN_START };
 
@@ -36,6 +40,7 @@ function Eintrag({ id, q, a, offen, umschalten }) {
 
 export function Faq({ fragen = Object.keys(FRAGEN_START), titel = 'Damit keine Fragen offen bleiben.', eyebrow = 'Häufige Fragen', quelle = FRAGEN_START, id = 'faq', bg = 'bg-linen-2' }) {
   const [offen, setOffen] = useState(0);
+  const mitte = Math.ceil(fragen.length / 2);
   return (
     <section className={`v2-sec ${bg}`} id={id} aria-labelledby={`${id}-titel`}>
       <div className="v2-wrap">
@@ -43,10 +48,17 @@ export function Faq({ fragen = Object.keys(FRAGEN_START), titel = 'Damit keine F
           {eyebrow && <p className="v2-eyebrow" data-reveal>{eyebrow}</p>}
           <Split as="h2" id={`${id}-titel`} className="v2-h-display v2-h-lg">{titel}</Split>
         </div>
-        <div className="v2-faq" data-reveal>
-          {fragen.map((key, i) => (
-            <Eintrag key={key} id={`${id}-${key}`} q={quelle[key].q} a={quelle[key].a}
-                     offen={offen === i} umschalten={() => setOffen(offen === i ? -1 : i)} />
+        <div className="v2-faq-spalten" data-reveal>
+          {[fragen.slice(0, mitte), fragen.slice(mitte)].map((spalte, s) => (
+            <div className="v2-faq" key={s}>
+              {spalte.map((key, j) => {
+                const i = s * mitte + j;
+                return (
+                  <Eintrag key={key} id={`${id}-${key}`} q={quelle[key].q} a={quelle[key].a}
+                           offen={offen === i} umschalten={() => setOffen(offen === i ? -1 : i)} />
+                );
+              })}
+            </div>
           ))}
         </div>
       </div>

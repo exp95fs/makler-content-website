@@ -23,12 +23,12 @@ const SLIDER = '(max-width: 760px) calc(100vw - 40px), 33vw';
 
 export function VorherNachherSektion() {
   return (
-    <section className="v2-sec bg-ink qb-start-vn" id="vorher-nachher" aria-labelledby="vn-titel">
+    <section className="v2-sec tight bg-ink qb-start-vn" id="vorher-nachher" aria-labelledby="vn-titel">
       <div className="v2-wrap">
-        <div className="v2-sec-head">
+        <div className="v2-sec-head qb-kopf-abstand">
           <p className="v2-eyebrow on-dark" data-reveal>Vorher und nachher</p>
           <Split as="h2" id="vn-titel" className="v2-h-display v2-h-lg">
-            Derselbe Raum. Ein anderer erster Eindruck.
+            <span className="zeile">Derselbe Raum.</span>{' '}<span className="zeile">Ein anderer erster Eindruck.</span>
           </Split>
         </div>
         <div className="qb-kl-slider">

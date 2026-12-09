@@ -105,6 +105,27 @@ export const fotoklassen = [
 /** Kleinster Fotopreis, Preisanker im Hero. */
 export const preisAb = Math.min(...fotoklassen.map((k) => k.foto));
 
+/**
+ * Der Ablauf einer Produktion in sechs Schritten, wie im bisherigen
+ * Onepager. Alle Texte bewusst gleich lang (Überschrift und zwei Zeilen
+ * auf dem Desktop), damit die Abstände gleich bleiben. Eigentümerabstimmung
+ * nur bei eingespielter Zusammenarbeit und auf Wunsch; Lieferzeit wie in
+ * den AGB (Fotos in der Regel 3 Werktage).
+ *
+ * TODO: Angabe durch Fabian bestätigen - die technischen Angaben in 04
+ * und 05 (Belichtungsreihen, manuelles Blending, Ausblicksoptimierung)
+ * beschreiben den dokumentierten HDR-Workflow. Bitte gegenprüfen, damit
+ * nichts zugesagt wird, was nicht immer gilt.
+ */
+export const ablauf = [
+  { t: 'Anfrage', x: 'Sie nennen uns Objekt, Objektklasse und Ihren Wunschtermin. Wir bestätigen Umfang, Preis und Termin persönlich.' },
+  { t: 'Terminabstimmung', x: 'Den Aufnahmetermin stimmen wir mit Ihnen ab. Ist die Zusammenarbeit eingespielt, stimmen wir auf Wunsch direkt mit dem Eigentümer ab.' },
+  { t: 'Checkliste zur Vorbereitung', x: 'Vorab erhalten Sie eine verständliche Anleitung, auf Wunsch auch für den Eigentümer. So hält vor Ort nichts auf.' },
+  { t: 'Aufnahmen vor Ort', x: 'Alle Räume inkl. Keller, Nebenräume und Außenanlagen. Belichtungsreihen je Raum, abgestimmt auf Licht und Ausblick.' },
+  { t: 'High-End-Postproduktion', x: 'Manuelles Blending der Belichtungsreihen, Optimierung der Fensterausblicke, Farb- und Kontrastabstimmung je Bild.' },
+  { t: 'Digitale Bereitstellung', x: 'Die fertigen Fotos erhalten Sie in der Regel innerhalb von 3 Werktagen, einsatzfertig für Exposé, Portale und Ihre Kanäle.' },
+];
+
 /* ------------------------------------------------------------------ *
  * Zusatzleistungen
  *
