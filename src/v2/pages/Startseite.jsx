@@ -9,6 +9,7 @@ import { Referenzen } from '../sections/Referenzen.jsx';
 import { Preise } from '../sections/Preise.jsx';
 import { Zusammenarbeit } from '../sections/Zusammenarbeit.jsx';
 import { Faq } from '../sections/Faq.jsx';
+import { HinterQuadratblick } from '../sections/HinterQuadratblick.jsx';
 import { Kontakt } from '../sections/Kontakt.jsx';
 import { AnfrageLeiste } from '../sections/AnfrageLeiste.jsx';
 
@@ -43,6 +44,7 @@ export function Startseite() {
       <Entscheidung tabelle />
       <Preise />
       <Zusammenarbeit />
+      <HinterQuadratblick />
       <Faq />
       <Kontakt />
       <AnfrageLeiste />
