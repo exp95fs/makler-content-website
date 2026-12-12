@@ -7,6 +7,7 @@ import { KennenlernFormular } from '../sections/KennenlernFormular.jsx';
 import { BewertungsKurz, BewertungsKarten } from '../sections/Bewertungen.jsx';
 import { Vertrauensleiste } from '../sections/Vertrauen.jsx';
 import { Entscheidung } from '../sections/Entscheidung.jsx';
+import { HinterQuadratblick } from '../sections/HinterQuadratblick.jsx';
 import logoWhite from '../../assets/logo/quadratblick-logo-weiss-400.png';
 import k from '../../content/kennenlernen.json';
 import markt from '../../content/markt.json';
@@ -26,7 +27,8 @@ import { preis, preisAb } from '../../content/site.js';
  *   2b. Vorher-Nachher (dunkel, zwei Slider)
  *   2c. Selbst fotografieren oder fotografieren lassen? (hell, Tabelle
  *       ohne Bilder, damit nicht zwei Bildvergleiche aufeinander folgen)
- *   3. Kurz vorgestellt (hell, Video)
+ *   3. Hinter Quadratblick (hell, Porträt, Logos, Google-Wert); das Video
+ *      "Kurz vorgestellt" erscheint erst, wenn k.video.vorhanden true ist
  *   4. Kundenstimmen (hell, Bewertungskarten; Logos stehen jetzt in 1b)
  *   5. Kennenlernpaket (dunkel, Gegenüberstellung, Rechenbeispiel)
  *   6. Anfrage (hell, Text links, Formular rechts)
@@ -303,8 +305,12 @@ export function Kennenlernen() {
         <Entscheidung tabelle kompakt dunkel={false} klasse="qb-kl-abschnitt hell"
           cta={{ href: '#angebot', text: 'Kennenlernpaket entdecken', id: 'entscheidung' }} />
 
-        {/* 5. Kurz vorgestellt (hell, abgesetzter Ton) */}
-        <section className="qb-kl-abschnitt hell-2 qb-kl-vorstellung" aria-labelledby="kl-video-titel">
+        {/* 3. Hinter Quadratblick (hell, abgesetzter Ton) */}
+        <HinterQuadratblick klasse="qb-kl-abschnitt hell-2"
+          cta={{ href: '#anfrage', text: 'Kennenlernpaket anfragen', id: 'hinter' }} />
+
+        {/* 3b. Kurz vorgestellt, nur mit fertigem Video */}
+        {k.video.vorhanden && <section className="qb-kl-abschnitt hell-2 qb-kl-vorstellung" aria-labelledby="kl-video-titel">
           <div className="v2-wrap qb-kl-zwei">
             <div className="text">
               <h2 id="kl-video-titel" className="v2-h-display v2-h-md">Kurz vorgestellt</h2>
@@ -315,7 +321,7 @@ export function Kennenlernen() {
             </div>
             <Video welle={welle} />
           </div>
-        </section>
+        </section>}
 
         {/* 6. Vertrauen (hell) */}
         <section className="qb-kl-abschnitt hell qb-kl-vertrauen" aria-labelledby="kl-vertrauen-titel">
